@@ -182,7 +182,7 @@ namespace ForgottenVillage.Editor {
             }
             HorizontalPlate("Material shelf", parent, new Vector3(0, .844f, -.035f), new Vector2(3.65f, .78f), .065f, wood, .04f);
             WorkshopArt.Box("Shelf brass front strip", parent, new Vector3(0, .866f, -.43f), new Vector3(3.55f, .018f, .016f), brass);
-            WorkshopArt.Label(parent, "DRAG  /  GRIP     •     ROTATE Q / E     •     SPACE: TEST", new Vector3(0, .72f, -.51f), new Vector2(2.7f, .12f), .32f, Ivory);
+            WorkshopArt.Label(parent, "GRIP TO MOVE / ROTATE     •     SELECT TEST", new Vector3(0, .72f, -.51f), new Vector2(2.7f, .12f), .32f, Ivory);
             for (int tick = 0; tick <= 30; tick++)
                 WorkshopArt.Box("Bench ruler engraving", parent, new Vector3(-1.5f + tick * .1f, .883f, -.36f), new Vector3(.005f, .003f, tick % 5 == 0 ? .055f : .025f), brass);
         }

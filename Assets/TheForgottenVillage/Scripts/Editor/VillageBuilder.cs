@@ -60,7 +60,7 @@ public static class VillageBuilder {
  }
  var elder=Cube("Village Elder meeting point",center+new Vector3(2,.9f,2),new Vector3(.7f,1.8f,.6f),amber);DecorateNPC(elder,0);Action(elder,"dialogue",0,"Speak to the Village Elder");Label("VILLAGE ELDER\nBegin your investigation",elder.transform.position+Vector3.up*1.5f,3);
  var journal=Cube("Field journal stand",center+new Vector3(-2,.9f,2),new Vector3(.65f,1.2f,.65f),teal);Action(journal,"menu",0,"Open field journal / settings");
- ui.transform.position=game.villageSpawn.position+new Vector3(0,1.65f,2.4f);ui.heading.text="THE FORGOTTEN VILLAGE";ui.body.text="Press Play to begin your investigation.";
+ ui.transform.position=game.villageSpawn.position+new Vector3(0,1.65f,2.4f);ui.heading.text="THE FORGOTTEN VILLAGE";ui.body.text="Begin your investigation in the village.";
  EditorSceneManager.SaveScene(scene,Root+"Scenes/ForgottenVillage.unity");
  EditorBuildSettings.scenes=new[]{new EditorBuildSettingsScene(Root+"Scenes/ForgottenVillage.unity",true)}.Concat(EditorBuildSettings.scenes.Where(s=>s.path!=Root+"Scenes/ForgottenVillage.unity").Select(s=>new EditorBuildSettingsScene(s.path,false))).ToArray();
  PlayerSettings.SetApiCompatibilityLevel(UnityEditor.Build.NamedBuildTarget.Standalone,ApiCompatibilityLevel.NET_Unity_4_8);

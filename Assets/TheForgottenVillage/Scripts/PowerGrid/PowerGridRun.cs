@@ -60,7 +60,7 @@ namespace ForgottenVillage {
         public void PauseMenu(){
             if(!Running)return;if(Session.RoundComplete){ShowNext();return;}
             sound.Silence();var ui=house.game.ui;
-            ui.Show("Power-grid / Paused","Heat, machines and the emergency timer are paused.\nA/S selects a generator; 1-5 connects or disconnects machines.\nSpace: main power | R: selected breaker reset | B: backup");
+            ui.Show("Power-grid / Paused","Heat, machines and the emergency timer are paused.\nVR: select a generator, then a machine socket.\nUse the POWER, RESET and BACKUP controls.");
             ui.Button("Resume",()=>{lastTime=Time.realtimeSinceStartupAsDouble;ui.Close();});
             ui.Button("Retry circuit",Retry);ui.Button("Restart all",Begin);ui.Button("Leave panel",()=>{Stop();ui.Close();});
         }
