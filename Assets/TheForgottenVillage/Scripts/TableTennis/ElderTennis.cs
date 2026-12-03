@@ -19,7 +19,7 @@ public class ElderTennis : MonoBehaviour {
  }
  public void StartMatch(){if(!game||!game.playing||game.house!=0)return;rules.BeginMatch();Running=true;game.player.ActivityLocksMovement=true;paused=false;timer=3;rallyTime=0;
   game.player.Teleport(playerStanding.position,playerStanding.eulerAngles.y);playerPaddle.gameObject.SetActive(true);playerPaddle.ResetTracking();elderPaddle.ResetTracking();
-  ball.Park(transform.TransformPoint(new Vector3(0,1.25f,.9f)));game.ui.Close();Feedback("GET READY",3);RefreshScore();
+  ball.Park(transform.TransformPoint(new Vector3(0,tuning.elderServeHeight,1.15f)));game.ui.Close();Feedback("GET READY",3);RefreshScore();
  }
  public void StopMatch(){Running=false;if(game)game.player.ActivityLocksMovement=false;paused=false;rules.phase=TennisRules.Phase.Idle;ball.Park(transform.TransformPoint(new Vector3(0,1.2f,0)));playerPaddle.gameObject.SetActive(false);if(game)game.ui.Close();RefreshScore();}
  void Update(){if(!game)return;if(feedbackTime>0){feedbackTime-=Time.unscaledDeltaTime;if(feedbackTime<=0&&feedback)feedback.text="";}
@@ -34,7 +34,7 @@ public class ElderTennis : MonoBehaviour {
   RefreshScore();
  }
  void Serve(){rules.BeginRally();lastPlayer=false;landed=false;bounces=0;rallyTime=0;
-  var at=new Vector3(0,1.2f,1.15f);var velocity=TennisShots.ToTarget(at,new Vector3(0,.79f,-.85f),.85f);
+  var at=new Vector3(0,tuning.elderServeHeight,1.15f);var velocity=TennisShots.ElderShot(tuning,at,true);
   ball.Serve(transform.TransformPoint(at),transform.TransformDirection(velocity));Feedback("PLAY",1);
  }
  public bool PaddleContact(TennisPaddle paddle,Vector3 worldPosition,Vector3 worldIncoming){if(!RallyActive)return false;
@@ -50,7 +50,7 @@ public class ElderTennis : MonoBehaviour {
   if(!landed||bounces!=1)return false;
   if(player&&(at.z>=0||Vector3.Dot(swing-incoming,normal)*normal.z<=0))return false;
   if(!player&&at.z<=0)return false;
-  Vector3 outgoing=player?TennisShots.PlayerReturn(tuning,at,incoming,swing,normal,smash):TennisShots.ToTarget(at,new Vector3(Mathf.Clamp(at.x*.25f,-.3f,.3f),.79f,-.85f),.82f);
+  Vector3 outgoing=player?TennisShots.PlayerReturn(tuning,at,incoming,swing,normal,smash):TennisShots.ElderShot(tuning,at,false);
   if(!rules.Contact(player,smash))return false;lastPlayer=player;landed=false;bounces=0;rallyTime=0;
   ball.Strike(transform.TransformDirection(Vector3.ClampMagnitude(outgoing,tuning.maximumBallSpeed)));
   if(smash)Feedback("SMASH!  "+rules.smashes+" / 2",1.4f);

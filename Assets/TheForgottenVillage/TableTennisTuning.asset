@@ -23,6 +23,12 @@ MonoBehaviour:
   smashMinimumForwardSpeed: 0.6
   smashMaximumRisingSpeed: 0.6
   smashMinimumFaceAlignment: 0.35
+  elderServeHeight: 0.98
+  elderServeArcHeight: 0.18
+  elderServeSpeed: 5.5
+  elderReturnArcHeight: 0.2
+  elderReturnSpeed: 5
+  netClearance: 0.04
   elderSpeed: 2.8
   elderReactionTime: 0.12
   elderError: 0.045
