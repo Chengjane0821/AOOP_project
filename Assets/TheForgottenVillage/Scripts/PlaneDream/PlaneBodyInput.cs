@@ -20,7 +20,7 @@ public class PlaneBodyInput : MonoBehaviour {
  Vector3 originPosition;Quaternion originRotation;bool calibrated;
  public bool Calibrate(VillagePlayer player){
   Command=Vector2.zero;desktopX=0;Ready=calibrated=false;
-  if(!player.IsVR){calibrated=Ready=true;Status="Desktop controls ready";return true;}
+  if(!player.IsVR){calibrated=Ready=true;Status="Ready";return true;}
   if(!TrackedPosition(out var position)){Status="Headset tracking unavailable";return false;}
   mapper.Calibrate(position);originPosition=player.origin.transform.position;originRotation=player.origin.transform.rotation;
   calibrated=Ready=true;Status=controllerMode?"Seated / controller controls":"Body tracking calibrated";return true;
