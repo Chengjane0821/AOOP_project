@@ -152,18 +152,21 @@ public class VillageUI : MonoBehaviour {
  public void CameraSettings(){
   game.recognition.Cancel();
   Show("Object camera connection","Mode: "+(game.recognition.simulation?"SIMULATION - no camera evidence":"LIVE Raspberry Pi camera")+"\nEnter the Pi service URL and its access token. The token is kept only for this session. Switch modes in the village.\n"+game.recognition.status+"");
-  var address=ConnectionField("Camera URL",game.recognition.endpoint,15,false);
-  var token=ConnectionField("Access token",game.recognition.accessToken,-60,true);
+  // Reserve separate bands for explanatory text, text paging, and both input fields.
+  body.rectTransform.sizeDelta=new Vector2(920,150);body.rectTransform.anchoredPosition=new Vector2(0,115);
+  textPages.anchoredPosition=new Vector2(0,14);
+  var address=ConnectionField("Camera URL",game.recognition.endpoint,-44,false);
+  var token=ConnectionField("Access token",game.recognition.accessToken,-108,true);
   Button("Apply connection",()=>{game.recognition.endpoint=address.text.Trim().TrimEnd('/');game.recognition.accessToken=token.text;Settings();});
   Button("Simulation / Live",()=>{game.recognition.endpoint=address.text.Trim().TrimEnd('/');game.recognition.accessToken=token.text;game.recognition.SetSimulation(!game.recognition.simulation);CameraSettings();});
   Button("Test connection",()=>{game.recognition.endpoint=address.text.Trim().TrimEnd('/');game.recognition.accessToken=token.text;game.recognition.TestConnection();});
   Button("Back",Settings);
  }
  TMP_InputField ConnectionField(string name,string value,float y,bool secret){
-  var rect=Rect(name,buttons,new Vector2(880,48),new Vector2(0,200+y));
+  var rect=Rect(name,buttons,new Vector2(880,48),new Vector2(0,y-buttons.anchoredPosition.y));
   var background=rect.gameObject.AddComponent<UnityEngine.UI.Image>();background.color=new Color(.12f,.2f,.24f);if(panelMaterial)background.material=panelMaterial;
   var input=rect.gameObject.AddComponent<TMP_InputField>();var label=Text("Value",rect,new Vector2(850,44),Vector2.zero,23);label.alignment=TextAlignmentOptions.MidlineLeft;
-  input.textViewport=rect;input.textComponent=label;input.contentType=secret?TMP_InputField.ContentType.Password:TMP_InputField.ContentType.Standard;input.characterLimit=256;input.text=value;
+  rect.gameObject.AddComponent<UnityEngine.UI.RectMask2D>();input.lineType=TMP_InputField.LineType.SingleLine;input.textViewport=rect;input.textComponent=label;input.contentType=secret?TMP_InputField.ContentType.Password:TMP_InputField.ContentType.Standard;input.characterLimit=256;input.text=value;
   return input;
  }
  public void Ending(){Show("THE FORGOTTEN VILLAGE   /   REMEMBERED","The researcher who disappeared was never a stranger.\n\nThe missing researcher... was you.\n\nA letter in your handwriting reads: \"If I forget, follow the five records back here. I built the Memory Interface Controller. I am the missing researcher.\"\n\nYour student ID and signed letter in the archive chest identify you as the missing researcher. Deployed software and runtime logs confirm the object-slicing failure. Negative setup slack remains a separate engineering risk.\n\n"+game.hardware.status);Button("Return to Menu",Menu);Button("Replay",game.NewGame);Button("Retry chest latch",()=>{game.hardware.RequestGate(game.state);Ending();});}
