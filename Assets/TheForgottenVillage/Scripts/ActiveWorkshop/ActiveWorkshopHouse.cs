@@ -10,7 +10,7 @@ namespace ForgottenVillage {
             if (run.Running) { run.PauseMenu(); return; }
             if (game.state.carpenterArcadeWon && !game.state.carpenterMemoryRecovered) { Recovery(); return; }
             game.ui.Show("Carpenter / Quick Hands Workshop", "The targets are set up in my practice shed. Hit the lights, use both hands on pairs, and dodge the incoming tools.\n60 seconds / " + ActiveWorkshopSession.Goal + " points and " + ActiveWorkshopSession.MinimumAccuracyPercent + "% accuracy / best " + game.state.carpenterBestScore +
-                "\nVR: touch targets with controllers; lean left/right or lower your head at the warning.\nDesktop: mouse left/right = hands; A/D = lean; S = duck. Press both mouse buttons on a glowing pair.");
+                "\nVR: touch targets with controllers; lean left/right or lower your head at the warning.");
             game.ui.Button("Enter shed and practice", () => run.EnterShed(true));
             game.ui.Button("Start challenge", () => run.EnterShed(false));
             if (game.state.carpenterMemoryRecovered) game.ui.Button("Investigate record", () => game.ui.ObjectQuest(2));
