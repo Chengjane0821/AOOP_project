@@ -12527,7 +12527,7 @@ MonoBehaviour:
   ActivityLocksMovement: 0
   ActivityUsesPointer: 0
   ActivityConsumesJournalKey: 0
-  ActivityPrompt: 'Mouse: paddle | F: forward swing | Space: Grip | Esc: pause'
+  ActivityPrompt: ''
 --- !u!143 &594147039
 CharacterController:
   m_ObjectHideFlags: 0
