@@ -106,7 +106,7 @@ namespace ForgottenVillage.Editor {
             var instructions = Panel("Quick Hands instructions", parent, new Vector3(-2.0f, 1.02f, 1.75f), new Vector2(340, 345));
             Text(instructions.transform, "Instructions heading", "HOW TO PLAY", new Vector2(310, 45), new Vector2(0, 133), 30, White);
             view.legend = Text(instructions.transform, "Controls",
-                "REACH for targets\nBOTH HANDS for pairs\nLEAN or DUCK to dodge\n\nMOUSE L / R: hands\nA / D: lean  |  S: duck\nESC: pause",
+                "REACH for targets\nBOTH HANDS for pairs\nLEAN or DUCK to dodge\nMenu: pause",
                 new Vector2(310, 265), new Vector2(0, -20), 27, White);
         }
 
