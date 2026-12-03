@@ -307,7 +307,7 @@ namespace ForgottenVillage {
             if (!Running || !Allowed()) return;
             if (sound) sound.Silence();
             var ui = house.game.ui;
-            ui.Show("Quick Hands / Paused", "Time and targets are frozen.\nReach for lit targets; use two hands on a pair. Follow LEFT / RIGHT / DUCK warnings.\nDesktop: left/right mouse = hands; both buttons = pair; A/D = lean; S = duck.\nRecenter while sitting or standing comfortably to adjust your neutral pose.");
+            ui.Show("Quick Hands / Paused", "Time and targets are frozen.\nReach for lit targets; use two hands on a pair. Follow LEFT / RIGHT / DUCK warnings.\nRecenter while sitting or standing comfortably to adjust your neutral pose.");
             ui.Button("Resume", () => { lastTime = Time.realtimeSinceStartupAsDouble; ui.Close(); });
             ui.Button("Recenter reach", Recalibrate); ui.Button("Restart", () => StartRound(Session.Practice));
             ui.Button("Leave workshop", () => ReturnToCarpenter(ui.Close));
