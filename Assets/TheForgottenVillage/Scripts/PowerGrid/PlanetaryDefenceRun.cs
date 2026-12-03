@@ -39,7 +39,7 @@ namespace ForgottenVillage {
             if (!Allowed) return;
             if (Running) { PauseMenu(); return; }
             var ui = house.game.ui;
-            ui.Show("Planetary Defence", "Travel to the orbital defence arena and protect the large planet from 20 incoming enemy ships.\nAim at a ship and use your normal XR Select control to launch a homing interceptor. Desktop: click a ship.\nThe planet has 5 integrity. Clear the wave before five impacts.\nStay comfortably in place; Menu pauses. Leave or finish to return to this house.");
+            ui.Show("Planetary Defence", "Travel to the orbital defence arena and protect the large planet from 20 incoming enemy ships.\nAim at a ship and use your normal XR Select control to launch a homing interceptor.\nThe planet has 5 integrity. Clear the wave before five impacts.\nStay comfortably in place; Menu pauses. Leave or finish to return to this house.");
             ui.Button("Defend planet", Begin); ui.Button("Maybe later", ui.Close);
             if (house.game.state.technicianMemoryRecovered) ui.Button("Investigate record", () => ui.ObjectQuest(3));
         }
