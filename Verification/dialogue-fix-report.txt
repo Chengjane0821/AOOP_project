@@ -1,0 +1,74 @@
+Quest 對話框定位修復 — 2026-12-03
+
+根因與事件鏈
+VillageInteractable / XRSimpleInteractable -> VillageAction.Use -> VillageUI.Dialogue。
+Button.OnPointerClick -> onClick -> advance / ObjectQuest / 各房屋 Offer、Recovery -> VillageUI.Show。
+原本 Show 每次換頁都呼叫 Place，重新以當下 HMD position + 水平 forward * 2.4m 計算 Canvas 的世界座標與旋轉。
+第一個按鈕的 anchored X = -310。玩家朝左看向按鈕後按下 Next，新的 HMD 朝向會把整塊面板重新放到左側。
+這是重新取樣視角造成的跳位，並非 X offset 累加。Show 也會每次重播 .975 -> 1 的入場縮放，造成外框額外變動。
+方向取決於按下時的頭部姿態；在實機上是否另有輸入或渲染問題，仍待實機驗證。
+
+修復
+VillageUI.BeginPresentation 僅在首次顯示、關閉後重開，或定位狀態失效時定位並播放入場動畫。
+同一個開啟期間，Show 更新標題、內文及選項，不再重取 HMD 姿態，也不再重播縮放。
+Close / OnDisable 清除定位狀態並停止入場動畫；正常關閉後的 HUD Update 跟隨行為保留。
+VillagePlayer.Teleport 僅使定位狀態失效，讓傳送後的下一個畫面在目的地定位；一般 HMD 轉頭／移動不會使其失效。
+使用獨立狀態旗標處理 Scene 內 panel 原本就是 active 的首次啟動情況。
+沒有固定 X 補償、沒有新增每幀重設 Transform、沒有改動 Quest 內容或獎勵條件。
+
+資產與元件檢查
+詳見 dialogue-layout-audit.txt。
+啟用中的主村莊 Scene：Assets/Scenes/rpgpp_lt_scene_1.0.unity。
+EldersHouse、AlchemistsHouse、CarpentersHouse、TechniciansHouse、ClockmakersHouse 都透過 HouseSceneRoot.Bind 共用主村莊 VillageGame.ui。
+五間房屋 Content Prefab 沒有獨立 VillageUI；AbandonedHouse 共用相同 UI 顯示證據。
+停用的舊 ForgottenVillage.unity 也使用同一腳本，故一起受益。
+Canvas 是 World Space、根物件、非 XR Origin 或 Camera 子物件。Canvas / panel / buttons anchor 與 pivot 都是 (0.5, 0.5)，尺寸固定。
+執行時斷言確認共用 UI 無 LayoutGroup 或 ContentSizeFitter；文字及選項不會驅動外框大小。
+按鈕換頁會停用舊按鈕並延後 Destroy，新按鈕各註冊一次 onClick；測試確認每個 pointer click 只執行一次 callback。
+Update 只在對話關閉時跟隨相機；對話開啟時原設計為固定世界座標，沒有持續 Follow / Billboard。
+沒有修改 Scene 或 Prefab。工作區原有的主 Scene、ProjectSettings 修改保留且未納入本次提交。
+
+實際測試
+Unity 6000.0.80f1，Windows Editor，Unity Test Framework：130 passed / 0 failed / 0 skipped。
+完整結果：dialogue-regression-results.xml；場景回歸步驟：dialogue-position-playmode.txt。
+新增 DialoguePositionTests.PagesRemainStableAcrossDesktopAndSimulatedVR：
+- 真實 Elder Next 與 Finish conversation 回呼，確認開始任務仍正常。
+- 每個模式連續 24 次 pointer click，前 12 次固定相機姿態、後 12 次移動並轉頭。
+- 長短文字、1~6 個回答選項、不同答案按鈕、Canvas layout rebuild。
+- 同時比較 Canvas、panel、buttons 的世界／區域位置、旋轉、縮放、parent、anchor、pivot、size、anchored position 與世界四角。
+- 關閉／重開、UI 停用／重啟、玩家傳送、關閉後 HUD 跟隨。
+- Desktop 與模擬 VR 均進出五間房屋，實際 VillageAction 開啟 NPC 對話。
+- 每間房屋透過 UI 測試錯誤物件失敗與正確物件成功，再實際按 Collect clue。
+- 五線索保存後解鎖第六間房屋，並測試證據頁切換。
+- 原有任務模型、物件辨識、存檔等 ForgottenVillage.Tests 一併通過。
+編譯：Verification/Compile.ps1 的 Runtime 與 Editor 編譯通過；既有課程程式仍有 obsolete API 警告。
+該腳本原先可能拿到最近 Android Player 的 response file，造成 Editor-only 測試欄位缺失的假性錯誤；已限定 UNITY_EDITOR 參數。
+初次新增測試受 Desktop 實際滑鼠／重力影響，已在測試 fixture 停用 VillagePlayer.Update 與 HMD pose driver，以明確控制測試姿態；遊戲正式程式的輸入未停用。
+
+測試限制
+未進行實體 Quest 頭盔測試，未聲稱硬體通過，也未建立或安裝新的 APK。
+模擬 VR 使用原本 XR camera 與定位分支，並送入 TrackedDeviceEventData 到真實 Button.OnPointerClick。
+此方法驗證事件處理及版面穩定性，不等於實體控制器追蹤、射線命中、按下／放開與 OpenXR 裝置渲染已通過。
+房屋小遊戲完成條件由測試 fixture 準備；未在此次 UI 修復測試中實際玩完五個小遊戲。
+所謂正確／錯誤測試對應現行任務的 mock 物件驗證，並非新增或更改 NPC 的答案內容。
+未新增持續輸出的 Runtime Debug Log。
+
+重跑自動測試
+Unity Test Runner 的 EditMode 選擇 ForgottenVillage.Tests；或使用 Tools/Forgotten Village/Run recognition and progress tests。
+新測試會自行 EnterPlayMode，在實際場景跑完兩種模式後退出。
+也可建立空白 Verification/recognition-tests.request，讓既有 runner 執行。
+既有 RecognitionTestRunner 的自訂 callback 在測試進出 Play Mode 的 domain reload 後不會保存結果；不要把其舊 recognition-editmode.txt 當成這次結果。
+此次 XML 是從 Unity 實際輸出的 persistentDataPath/TestResults.xml 複製，包含 130 項最新結果。
+
+實機重測步驟
+1. 以此版程式重新 Build Quest APK 並安裝，避免執行先前 APK。
+2. 在村莊開啟 Elder 對話，記住外框相對於背景物件的位置。
+3. 刻意向左轉頭看向 Next，使用控制器射線按下確認；切到下一頁時外框應保持同一世界位置。
+4. 改向右看、稍微移動身體，再切換內容；確認不會因按鈕事件跳位。
+5. 反覆操作至少 10 次，測試不同長度文字、選項、返回與物件驗證成功／失敗流程。
+6. 關閉對話、改變站位與朝向，再重開；此時應在新視角前方重新定位。
+7. 五間房屋及第六間房屋逐一驗證，確認控制器仍能點選、線索保存與解鎖正常。
+8. 對話開啟期間是固定世界座標；關閉後 HUD 才跟隨視角，這是保留的原本設計。
+
+提交原則
+依實際變更拆分功能修復、回歸測試、驗證腳本修復與驗證紀錄；未為湊約 25 個 commits 增加無關修改。

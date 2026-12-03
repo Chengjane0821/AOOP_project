@@ -1,0 +1,694 @@
+<?xml version="1.0" encoding="utf-8"?>
+<test-run id="2" testcasecount="130" result="Passed" total="130" passed="130" failed="0" inconclusive="0" skipped="0" asserts="0" engine-version="3.5.0.0" clr-version="4.0.30319.42000" start-time="2026-12-03 01:39:51Z" end-time="2026-12-03 01:40:12Z" duration="21.21416">
+  <test-suite type="TestSuite" id="1000" name="Modern Room" fullname="Modern Room" runstate="Runnable" testcasecount="130" result="Passed" start-time="2026-12-03 01:39:51Z" end-time="2026-12-03 01:40:12Z" duration="21.214160" total="130" passed="130" failed="0" inconclusive="0" skipped="0" asserts="0">
+    <properties>
+      <property name="platform" value="EditMode" />
+    </properties>
+    <test-suite type="Assembly" id="1152" name="Assembly-CSharp-Editor.dll" fullname="C:/Github_rep/AOOP_project/Library/ScriptAssemblies/Assembly-CSharp-Editor.dll" runstate="Runnable" testcasecount="130" result="Passed" start-time="2026-12-03 01:39:53Z" end-time="2026-12-03 01:40:12Z" duration="19.268097" total="130" passed="130" failed="0" inconclusive="0" skipped="0" asserts="0">
+      <properties>
+        <property name="_PID" value="4284" />
+        <property name="_APPDOMAIN" value="Unity Child Domain" />
+        <property name="platform" value="EditMode" />
+        <property name="EditorOnly" value="True" />
+      </properties>
+      <test-suite type="TestSuite" id="1153" name="ForgottenVillage" fullname="ForgottenVillage" runstate="Runnable" testcasecount="130" result="Passed" start-time="2026-12-03 01:39:53Z" end-time="2026-12-03 01:40:12Z" duration="19.250456" total="130" passed="130" failed="0" inconclusive="0" skipped="0" asserts="0">
+        <properties />
+        <test-suite type="TestSuite" id="1154" name="Tests" fullname="ForgottenVillage.Tests" runstate="Runnable" testcasecount="130" result="Passed" start-time="2026-12-03 01:39:53Z" end-time="2026-12-03 01:40:12Z" duration="19.232710" total="130" passed="130" failed="0" inconclusive="0" skipped="0" asserts="0">
+          <properties />
+          <test-suite type="TestFixture" id="1001" name="ActiveWorkshopSessionTests" fullname="ForgottenVillage.Tests.ActiveWorkshopSessionTests" classname="ForgottenVillage.Tests.ActiveWorkshopSessionTests" runstate="Runnable" testcasecount="20" result="Passed" start-time="2026-12-03 01:39:35Z" end-time="2026-12-03 01:39:35Z" duration="0.101858" total="20" passed="20" failed="0" inconclusive="0" skipped="0" asserts="0">
+            <properties />
+            <test-case id="1022" name="AFailedCueBreaksMultiplierButPreservesBestCombo" fullname="ForgottenVillage.Tests.ActiveWorkshopSessionTests.AFailedCueBreaksMultiplierButPreservesBestCombo" methodname="AFailedCueBreaksMultiplierButPreservesBestCombo" classname="ForgottenVillage.Tests.ActiveWorkshopSessionTests" runstate="Runnable" seed="1499954352" result="Passed" start-time="2026-12-03 01:39:35Z" end-time="2026-12-03 01:39:35Z" duration="0.033992" asserts="0">
+              <properties />
+            </test-case>
+            <test-case id="1011" name="CorrectReachesAndDodgesCanWinWithoutChangingSuccessFlags" fullname="ForgottenVillage.Tests.ActiveWorkshopSessionTests.CorrectReachesAndDodgesCanWinWithoutChangingSuccessFlags" methodname="CorrectReachesAndDodgesCanWinWithoutChangingSuccessFlags" classname="ForgottenVillage.Tests.ActiveWorkshopSessionTests" runstate="Runnable" seed="1216523068" result="Passed" start-time="2026-12-03 01:39:35Z" end-time="2026-12-03 01:39:35Z" duration="0.002456" asserts="0">
+              <properties />
+            </test-case>
+            <test-suite type="ParameterizedMethod" id="1020" name="DodgeNeedsWarningThenCorrectDirectionHeldContinuously" fullname="ForgottenVillage.Tests.ActiveWorkshopSessionTests.DodgeNeedsWarningThenCorrectDirectionHeldContinuously" classname="ForgottenVillage.Tests.ActiveWorkshopSessionTests" runstate="Runnable" testcasecount="3" result="Passed" start-time="2026-12-03 01:39:35Z" end-time="2026-12-03 01:39:35Z" duration="0.007449" total="3" passed="3" failed="0" inconclusive="0" skipped="0" asserts="0">
+              <properties />
+              <test-case id="1017" name="DodgeNeedsWarningThenCorrectDirectionHeldContinuously(DodgeLeft)" fullname="ForgottenVillage.Tests.ActiveWorkshopSessionTests.DodgeNeedsWarningThenCorrectDirectionHeldContinuously(DodgeLeft)" methodname="DodgeNeedsWarningThenCorrectDirectionHeldContinuously" classname="ForgottenVillage.Tests.ActiveWorkshopSessionTests" runstate="Runnable" seed="362432621" result="Passed" start-time="2026-12-03 01:39:35Z" end-time="2026-12-03 01:39:35Z" duration="0.001476" asserts="0">
+                <properties />
+              </test-case>
+              <test-case id="1018" name="DodgeNeedsWarningThenCorrectDirectionHeldContinuously(DodgeRight)" fullname="ForgottenVillage.Tests.ActiveWorkshopSessionTests.DodgeNeedsWarningThenCorrectDirectionHeldContinuously(DodgeRight)" methodname="DodgeNeedsWarningThenCorrectDirectionHeldContinuously" classname="ForgottenVillage.Tests.ActiveWorkshopSessionTests" runstate="Runnable" seed="874349358" result="Passed" start-time="2026-12-03 01:39:35Z" end-time="2026-12-03 01:39:35Z" duration="0.000160" asserts="0">
+                <properties />
+              </test-case>
+              <test-case id="1019" name="DodgeNeedsWarningThenCorrectDirectionHeldContinuously(Duck)" fullname="ForgottenVillage.Tests.ActiveWorkshopSessionTests.DodgeNeedsWarningThenCorrectDirectionHeldContinuously(Duck)" methodname="DodgeNeedsWarningThenCorrectDirectionHeldContinuously" classname="ForgottenVillage.Tests.ActiveWorkshopSessionTests" runstate="Runnable" seed="1928372072" result="Passed" start-time="2026-12-03 01:39:35Z" end-time="2026-12-03 01:39:35Z" duration="0.000102" asserts="0">
+                <properties />
+              </test-case>
+            </test-suite>
+            <test-case id="1015" name="DoubleAcceptsASecondHandInsideItsWindow" fullname="ForgottenVillage.Tests.ActiveWorkshopSessionTests.DoubleAcceptsASecondHandInsideItsWindow" methodname="DoubleAcceptsASecondHandInsideItsWindow" classname="ForgottenVillage.Tests.ActiveWorkshopSessionTests" runstate="Runnable" seed="2007345243" result="Passed" start-time="2026-12-03 01:39:35Z" end-time="2026-12-03 01:39:35Z" duration="0.002237" asserts="0">
+              <properties />
+            </test-case>
+            <test-case id="1014" name="DoubleRequiresTwoDifferentTargetsAndTwoDifferentHands" fullname="ForgottenVillage.Tests.ActiveWorkshopSessionTests.DoubleRequiresTwoDifferentTargetsAndTwoDifferentHands" methodname="DoubleRequiresTwoDifferentTargetsAndTwoDifferentHands" classname="ForgottenVillage.Tests.ActiveWorkshopSessionTests" runstate="Runnable" seed="259538523" result="Passed" start-time="2026-12-03 01:39:35Z" end-time="2026-12-03 01:39:35Z" duration="0.000455" asserts="0">
+              <properties />
+            </test-case>
+            <test-suite type="ParameterizedMethod" id="1006" name="EveryChallengeFitsSixtySecondsWithReachableSeparatedCues" fullname="ForgottenVillage.Tests.ActiveWorkshopSessionTests.EveryChallengeFitsSixtySecondsWithReachableSeparatedCues" classname="ForgottenVillage.Tests.ActiveWorkshopSessionTests" runstate="Runnable" testcasecount="3" result="Passed" start-time="2026-12-03 01:39:35Z" end-time="2026-12-03 01:39:35Z" duration="0.010397" total="3" passed="3" failed="0" inconclusive="0" skipped="0" asserts="0">
+              <properties />
+              <test-case id="1003" name="EveryChallengeFitsSixtySecondsWithReachableSeparatedCues(0)" fullname="ForgottenVillage.Tests.ActiveWorkshopSessionTests.EveryChallengeFitsSixtySecondsWithReachableSeparatedCues(0)" methodname="EveryChallengeFitsSixtySecondsWithReachableSeparatedCues" classname="ForgottenVillage.Tests.ActiveWorkshopSessionTests" runstate="Runnable" seed="1448296191" result="Passed" start-time="2026-12-03 01:39:35Z" end-time="2026-12-03 01:39:35Z" duration="0.006817" asserts="0">
+                <properties />
+              </test-case>
+              <test-case id="1004" name="EveryChallengeFitsSixtySecondsWithReachableSeparatedCues(42)" fullname="ForgottenVillage.Tests.ActiveWorkshopSessionTests.EveryChallengeFitsSixtySecondsWithReachableSeparatedCues(42)" methodname="EveryChallengeFitsSixtySecondsWithReachableSeparatedCues" classname="ForgottenVillage.Tests.ActiveWorkshopSessionTests" runstate="Runnable" seed="1916824414" result="Passed" start-time="2026-12-03 01:39:35Z" end-time="2026-12-03 01:39:35Z" duration="0.000671" asserts="0">
+                <properties />
+              </test-case>
+              <test-case id="1005" name="EveryChallengeFitsSixtySecondsWithReachableSeparatedCues(1842)" fullname="ForgottenVillage.Tests.ActiveWorkshopSessionTests.EveryChallengeFitsSixtySecondsWithReachableSeparatedCues(1842)" methodname="EveryChallengeFitsSixtySecondsWithReachableSeparatedCues" classname="ForgottenVillage.Tests.ActiveWorkshopSessionTests" runstate="Runnable" seed="992287317" result="Passed" start-time="2026-12-03 01:39:35Z" end-time="2026-12-03 01:39:35Z" duration="0.000624" asserts="0">
+                <properties />
+              </test-case>
+            </test-suite>
+            <test-case id="1016" name="ExpiredDoubleContactMustBePairedAgainButCanRecover" fullname="ForgottenVillage.Tests.ActiveWorkshopSessionTests.ExpiredDoubleContactMustBePairedAgainButCanRecover" methodname="ExpiredDoubleContactMustBePairedAgainButCanRecover" classname="ForgottenVillage.Tests.ActiveWorkshopSessionTests" runstate="Runnable" seed="609370500" result="Passed" start-time="2026-12-03 01:39:35Z" end-time="2026-12-03 01:39:35Z" duration="0.000412" asserts="0">
+              <properties />
+            </test-case>
+            <test-case id="1008" name="HighScoreAloneDoesNotPassWithoutAccuracy" fullname="ForgottenVillage.Tests.ActiveWorkshopSessionTests.HighScoreAloneDoesNotPassWithoutAccuracy" methodname="HighScoreAloneDoesNotPassWithoutAccuracy" classname="ForgottenVillage.Tests.ActiveWorkshopSessionTests" runstate="Runnable" seed="1193721792" result="Passed" start-time="2026-12-03 01:39:35Z" end-time="2026-12-03 01:39:35Z" duration="0.000681" asserts="0">
+              <properties />
+            </test-case>
+            <test-case id="1013" name="HitsBeforeCueAppearsCannotPreloadAReward" fullname="ForgottenVillage.Tests.ActiveWorkshopSessionTests.HitsBeforeCueAppearsCannotPreloadAReward" methodname="HitsBeforeCueAppearsCannotPreloadAReward" classname="ForgottenVillage.Tests.ActiveWorkshopSessionTests" runstate="Runnable" seed="1387749571" result="Passed" start-time="2026-12-03 01:39:35Z" end-time="2026-12-03 01:39:35Z" duration="0.000994" asserts="0">
+              <properties />
+            </test-case>
+            <test-case id="1010" name="IdlePlayerFailsEvenAfterTimeJumpsAcrossAllCues" fullname="ForgottenVillage.Tests.ActiveWorkshopSessionTests.IdlePlayerFailsEvenAfterTimeJumpsAcrossAllCues" methodname="IdlePlayerFailsEvenAfterTimeJumpsAcrossAllCues" classname="ForgottenVillage.Tests.ActiveWorkshopSessionTests" runstate="Runnable" seed="1438022603" result="Passed" start-time="2026-12-03 01:39:35Z" end-time="2026-12-03 01:39:35Z" duration="0.001539" asserts="0">
+              <properties />
+            </test-case>
+            <test-case id="1023" name="InvalidTimeAndPostFinishInputDoNotChangeCompletedResults" fullname="ForgottenVillage.Tests.ActiveWorkshopSessionTests.InvalidTimeAndPostFinishInputDoNotChangeCompletedResults" methodname="InvalidTimeAndPostFinishInputDoNotChangeCompletedResults" classname="ForgottenVillage.Tests.ActiveWorkshopSessionTests" runstate="Runnable" seed="342350307" result="Passed" start-time="2026-12-03 01:39:35Z" end-time="2026-12-03 01:39:35Z" duration="0.000610" asserts="0">
+              <properties />
+            </test-case>
+            <test-case id="1007" name="LaterStagesAskForFasterReactionsAndIncludeBothHandsAndDodges" fullname="ForgottenVillage.Tests.ActiveWorkshopSessionTests.LaterStagesAskForFasterReactionsAndIncludeBothHandsAndDodges" methodname="LaterStagesAskForFasterReactionsAndIncludeBothHandsAndDodges" classname="ForgottenVillage.Tests.ActiveWorkshopSessionTests" runstate="Runnable" seed="1167738900" result="Passed" start-time="2026-12-03 01:39:35Z" end-time="2026-12-03 01:39:35Z" duration="0.001999" asserts="0">
+              <properties />
+            </test-case>
+            <test-case id="1021" name="NonFiniteDodgeTimeCannotPoisonTheNextValidHold" fullname="ForgottenVillage.Tests.ActiveWorkshopSessionTests.NonFiniteDodgeTimeCannotPoisonTheNextValidHold" methodname="NonFiniteDodgeTimeCannotPoisonTheNextValidHold" classname="ForgottenVillage.Tests.ActiveWorkshopSessionTests" runstate="Runnable" seed="160611693" result="Passed" start-time="2026-12-03 01:39:35Z" end-time="2026-12-03 01:39:35Z" duration="0.000350" asserts="0">
+              <properties />
+            </test-case>
+            <test-case id="1012" name="OneTargetCanOnlyScoreOnceAndInvalidHitsDoNotGrantPoints" fullname="ForgottenVillage.Tests.ActiveWorkshopSessionTests.OneTargetCanOnlyScoreOnceAndInvalidHitsDoNotGrantPoints" methodname="OneTargetCanOnlyScoreOnceAndInvalidHitsDoNotGrantPoints" classname="ForgottenVillage.Tests.ActiveWorkshopSessionTests" runstate="Runnable" seed="472063733" result="Passed" start-time="2026-12-03 01:39:35Z" end-time="2026-12-03 01:39:35Z" duration="0.000443" asserts="0">
+              <properties />
+            </test-case>
+            <test-case id="1009" name="PracticeIncludesAllActionsWithoutAwardingPointsOrVictory" fullname="ForgottenVillage.Tests.ActiveWorkshopSessionTests.PracticeIncludesAllActionsWithoutAwardingPointsOrVictory" methodname="PracticeIncludesAllActionsWithoutAwardingPointsOrVictory" classname="ForgottenVillage.Tests.ActiveWorkshopSessionTests" runstate="Runnable" seed="128678786" result="Passed" start-time="2026-12-03 01:39:35Z" end-time="2026-12-03 01:39:35Z" duration="0.003550" asserts="0">
+              <properties />
+            </test-case>
+            <test-case id="1002" name="SeedReproducesTheChallengeWhileDifferentSeedsChangeIt" fullname="ForgottenVillage.Tests.ActiveWorkshopSessionTests.SeedReproducesTheChallengeWhileDifferentSeedsChangeIt" methodname="SeedReproducesTheChallengeWhileDifferentSeedsChangeIt" classname="ForgottenVillage.Tests.ActiveWorkshopSessionTests" runstate="Runnable" seed="696216114" result="Passed" start-time="2026-12-03 01:39:35Z" end-time="2026-12-03 01:39:35Z" duration="0.003964" asserts="0">
+              <properties />
+            </test-case>
+          </test-suite>
+          <test-suite type="TestFixture" id="1024" name="BridgeDeliveryTests" fullname="ForgottenVillage.Tests.BridgeDeliveryTests" classname="ForgottenVillage.Tests.BridgeDeliveryTests" runstate="Runnable" testcasecount="18" result="Passed" start-time="2026-12-03 01:39:35Z" end-time="2026-12-03 01:39:35Z" duration="0.045910" total="18" passed="18" failed="0" inconclusive="0" skipped="0" asserts="0">
+            <properties />
+            <test-case id="1036" name="BridgeClueRequiresVictoryMemoryAndCorrectObject" fullname="ForgottenVillage.Tests.BridgeDeliveryTests.BridgeClueRequiresVictoryMemoryAndCorrectObject" methodname="BridgeClueRequiresVictoryMemoryAndCorrectObject" classname="ForgottenVillage.Tests.BridgeDeliveryTests" runstate="Runnable" seed="1565703321" result="Passed" start-time="2026-12-03 01:39:35Z" end-time="2026-12-03 01:39:35Z" duration="0.024519" asserts="0">
+              <properties />
+            </test-case>
+            <test-case id="1039" name="EarnedLegacyMouseClueSurvivesMigration" fullname="ForgottenVillage.Tests.BridgeDeliveryTests.EarnedLegacyMouseClueSurvivesMigration" methodname="EarnedLegacyMouseClueSurvivesMigration" classname="ForgottenVillage.Tests.BridgeDeliveryTests" runstate="Runnable" seed="449735375" result="Passed" start-time="2026-12-03 01:39:35Z" end-time="2026-12-03 01:39:35Z" duration="0.002785" asserts="0">
+              <properties />
+            </test-case>
+            <test-case id="1042" name="FinalArchiveStillRequiresCarpenterMemory" fullname="ForgottenVillage.Tests.BridgeDeliveryTests.FinalArchiveStillRequiresCarpenterMemory" methodname="FinalArchiveStillRequiresCarpenterMemory" classname="ForgottenVillage.Tests.BridgeDeliveryTests" runstate="Runnable" seed="386188303" result="Passed" start-time="2026-12-03 01:39:35Z" end-time="2026-12-03 01:39:35Z" duration="0.001679" asserts="0">
+              <properties />
+            </test-case>
+            <test-case id="1034" name="HeavyDeliveryAddsThreeReinforcements" fullname="ForgottenVillage.Tests.BridgeDeliveryTests.HeavyDeliveryAddsThreeReinforcements" methodname="HeavyDeliveryAddsThreeReinforcements" classname="ForgottenVillage.Tests.BridgeDeliveryTests" runstate="Runnable" seed="670779345" result="Passed" start-time="2026-12-03 01:39:35Z" end-time="2026-12-03 01:39:35Z" duration="0.001471" asserts="0">
+              <properties />
+            </test-case>
+            <test-case id="1040" name="InvalidLegacyEvidenceDoesNotCreateVictory" fullname="ForgottenVillage.Tests.BridgeDeliveryTests.InvalidLegacyEvidenceDoesNotCreateVictory" methodname="InvalidLegacyEvidenceDoesNotCreateVictory" classname="ForgottenVillage.Tests.BridgeDeliveryTests" runstate="Runnable" seed="1301223090" result="Passed" start-time="2026-12-03 01:39:35Z" end-time="2026-12-03 01:39:35Z" duration="0.000323" asserts="0">
+              <properties />
+            </test-case>
+            <test-case id="1041" name="JsonRoundTripPreservesBridgeAndExistingMemories" fullname="ForgottenVillage.Tests.BridgeDeliveryTests.JsonRoundTripPreservesBridgeAndExistingMemories" methodname="JsonRoundTripPreservesBridgeAndExistingMemories" classname="ForgottenVillage.Tests.BridgeDeliveryTests" runstate="Runnable" seed="1754605349" result="Passed" start-time="2026-12-03 01:39:35Z" end-time="2026-12-03 01:39:35Z" duration="0.000877" asserts="0">
+              <properties />
+            </test-case>
+            <test-case id="1035" name="NewGameDoesNotInventBridgeProgress" fullname="ForgottenVillage.Tests.BridgeDeliveryTests.NewGameDoesNotInventBridgeProgress" methodname="NewGameDoesNotInventBridgeProgress" classname="ForgottenVillage.Tests.BridgeDeliveryTests" runstate="Runnable" seed="1754192191" result="Passed" start-time="2026-12-03 01:39:35Z" end-time="2026-12-03 01:39:35Z" duration="0.000438" asserts="0">
+              <properties />
+            </test-case>
+            <test-suite type="ParameterizedMethod" id="1032" name="OnlyAlignedTimberCanFasten" fullname="ForgottenVillage.Tests.BridgeDeliveryTests.OnlyAlignedTimberCanFasten" classname="ForgottenVillage.Tests.BridgeDeliveryTests" runstate="Runnable" testcasecount="7" result="Passed" start-time="2026-12-03 01:39:35Z" end-time="2026-12-03 01:39:35Z" duration="0.006770" total="7" passed="7" failed="0" inconclusive="0" skipped="0" asserts="0">
+              <properties />
+              <test-case id="1025" name="OnlyAlignedTimberCanFasten(0,True)" fullname="ForgottenVillage.Tests.BridgeDeliveryTests.OnlyAlignedTimberCanFasten(0,True)" methodname="OnlyAlignedTimberCanFasten" classname="ForgottenVillage.Tests.BridgeDeliveryTests" runstate="Runnable" seed="430066430" result="Passed" start-time="2026-12-03 01:39:35Z" end-time="2026-12-03 01:39:35Z" duration="0.001557" asserts="0">
+                <properties />
+              </test-case>
+              <test-case id="1026" name="OnlyAlignedTimberCanFasten(180,True)" fullname="ForgottenVillage.Tests.BridgeDeliveryTests.OnlyAlignedTimberCanFasten(180,True)" methodname="OnlyAlignedTimberCanFasten" classname="ForgottenVillage.Tests.BridgeDeliveryTests" runstate="Runnable" seed="841084824" result="Passed" start-time="2026-12-03 01:39:35Z" end-time="2026-12-03 01:39:35Z" duration="0.000100" asserts="0">
+                <properties />
+              </test-case>
+              <test-case id="1027" name="OnlyAlignedTimberCanFasten(360,True)" fullname="ForgottenVillage.Tests.BridgeDeliveryTests.OnlyAlignedTimberCanFasten(360,True)" methodname="OnlyAlignedTimberCanFasten" classname="ForgottenVillage.Tests.BridgeDeliveryTests" runstate="Runnable" seed="1990677063" result="Passed" start-time="2026-12-03 01:39:35Z" end-time="2026-12-03 01:39:35Z" duration="0.000068" asserts="0">
+                <properties />
+              </test-case>
+              <test-case id="1028" name="OnlyAlignedTimberCanFasten(-180,True)" fullname="ForgottenVillage.Tests.BridgeDeliveryTests.OnlyAlignedTimberCanFasten(-180,True)" methodname="OnlyAlignedTimberCanFasten" classname="ForgottenVillage.Tests.BridgeDeliveryTests" runstate="Runnable" seed="1428865152" result="Passed" start-time="2026-12-03 01:39:35Z" end-time="2026-12-03 01:39:35Z" duration="0.000056" asserts="0">
+                <properties />
+              </test-case>
+              <test-case id="1029" name="OnlyAlignedTimberCanFasten(20,True)" fullname="ForgottenVillage.Tests.BridgeDeliveryTests.OnlyAlignedTimberCanFasten(20,True)" methodname="OnlyAlignedTimberCanFasten" classname="ForgottenVillage.Tests.BridgeDeliveryTests" runstate="Runnable" seed="643433159" result="Passed" start-time="2026-12-03 01:39:35Z" end-time="2026-12-03 01:39:35Z" duration="0.000147" asserts="0">
+                <properties />
+              </test-case>
+              <test-case id="1030" name="OnlyAlignedTimberCanFasten(21,False)" fullname="ForgottenVillage.Tests.BridgeDeliveryTests.OnlyAlignedTimberCanFasten(21,False)" methodname="OnlyAlignedTimberCanFasten" classname="ForgottenVillage.Tests.BridgeDeliveryTests" runstate="Runnable" seed="1547227134" result="Passed" start-time="2026-12-03 01:39:35Z" end-time="2026-12-03 01:39:35Z" duration="0.000067" asserts="0">
+                <properties />
+              </test-case>
+              <test-case id="1031" name="OnlyAlignedTimberCanFasten(90,False)" fullname="ForgottenVillage.Tests.BridgeDeliveryTests.OnlyAlignedTimberCanFasten(90,False)" methodname="OnlyAlignedTimberCanFasten" classname="ForgottenVillage.Tests.BridgeDeliveryTests" runstate="Runnable" seed="679339555" result="Passed" start-time="2026-12-03 01:39:35Z" end-time="2026-12-03 01:39:35Z" duration="0.000064" asserts="0">
+                <properties />
+              </test-case>
+            </test-suite>
+            <test-case id="1043" name="PhysicalChestRequiresRealMouseEvidenceAfterBridge" fullname="ForgottenVillage.Tests.BridgeDeliveryTests.PhysicalChestRequiresRealMouseEvidenceAfterBridge" methodname="PhysicalChestRequiresRealMouseEvidenceAfterBridge" classname="ForgottenVillage.Tests.BridgeDeliveryTests" runstate="Runnable" seed="1442372380" result="Passed" start-time="2026-12-03 01:39:35Z" end-time="2026-12-03 01:39:35Z" duration="0.000599" asserts="0">
+              <properties />
+            </test-case>
+            <test-case id="1038" name="UnfinishedLegacyGainPuzzleMustPlayBridge" fullname="ForgottenVillage.Tests.BridgeDeliveryTests.UnfinishedLegacyGainPuzzleMustPlayBridge" methodname="UnfinishedLegacyGainPuzzleMustPlayBridge" classname="ForgottenVillage.Tests.BridgeDeliveryTests" runstate="Runnable" seed="2033653190" result="Passed" start-time="2026-12-03 01:39:35Z" end-time="2026-12-03 01:39:35Z" duration="0.000331" asserts="0">
+              <properties />
+            </test-case>
+            <test-case id="1033" name="WideCrossingRejectsShortTimber" fullname="ForgottenVillage.Tests.BridgeDeliveryTests.WideCrossingRejectsShortTimber" methodname="WideCrossingRejectsShortTimber" classname="ForgottenVillage.Tests.BridgeDeliveryTests" runstate="Runnable" seed="992057331" result="Passed" start-time="2026-12-03 01:39:35Z" end-time="2026-12-03 01:39:35Z" duration="0.000245" asserts="0">
+              <properties />
+            </test-case>
+            <test-case id="1037" name="WrongCameraCategoryCannotAwardBridgeClue" fullname="ForgottenVillage.Tests.BridgeDeliveryTests.WrongCameraCategoryCannotAwardBridgeClue" methodname="WrongCameraCategoryCannotAwardBridgeClue" classname="ForgottenVillage.Tests.BridgeDeliveryTests" runstate="Runnable" seed="85548640" result="Passed" start-time="2026-12-03 01:39:35Z" end-time="2026-12-03 01:39:35Z" duration="0.000180" asserts="0">
+              <properties />
+            </test-case>
+          </test-suite>
+          <test-suite type="TestFixture" id="1044" name="CarpenterArcadeSaveTests" fullname="ForgottenVillage.Tests.CarpenterArcadeSaveTests" classname="ForgottenVillage.Tests.CarpenterArcadeSaveTests" runstate="Runnable" testcasecount="7" result="Passed" start-time="2026-12-03 01:39:35Z" end-time="2026-12-03 01:39:35Z" duration="0.005823" total="7" passed="7" failed="0" inconclusive="0" skipped="0" asserts="0">
+            <properties />
+            <test-case id="1050" name="BestScorePersistsAlongsideCurrentVictory" fullname="ForgottenVillage.Tests.CarpenterArcadeSaveTests.BestScorePersistsAlongsideCurrentVictory" methodname="BestScorePersistsAlongsideCurrentVictory" classname="ForgottenVillage.Tests.CarpenterArcadeSaveTests" runstate="Runnable" seed="363854992" result="Passed" start-time="2026-12-03 01:39:35Z" end-time="2026-12-03 01:39:35Z" duration="0.001390" asserts="0">
+              <properties />
+            </test-case>
+            <test-case id="1048" name="CurrentSchemaBridgeFlagCannotBypassArcade" fullname="ForgottenVillage.Tests.CarpenterArcadeSaveTests.CurrentSchemaBridgeFlagCannotBypassArcade" methodname="CurrentSchemaBridgeFlagCannotBypassArcade" classname="ForgottenVillage.Tests.CarpenterArcadeSaveTests" runstate="Runnable" seed="87703935" result="Passed" start-time="2026-12-03 01:39:35Z" end-time="2026-12-03 01:39:35Z" duration="0.000213" asserts="0">
+              <properties />
+            </test-case>
+            <test-case id="1049" name="CurrentVictoryStillNeedsMemoryAndMouse" fullname="ForgottenVillage.Tests.CarpenterArcadeSaveTests.CurrentVictoryStillNeedsMemoryAndMouse" methodname="CurrentVictoryStillNeedsMemoryAndMouse" classname="ForgottenVillage.Tests.CarpenterArcadeSaveTests" runstate="Runnable" seed="881727254" result="Passed" start-time="2026-12-03 01:39:35Z" end-time="2026-12-03 01:39:35Z" duration="0.000201" asserts="0">
+              <properties />
+            </test-case>
+            <test-case id="1045" name="EarnedVersionSevenMouseClueSurvivesWithoutInventedHighScore" fullname="ForgottenVillage.Tests.CarpenterArcadeSaveTests.EarnedVersionSevenMouseClueSurvivesWithoutInventedHighScore" methodname="EarnedVersionSevenMouseClueSurvivesWithoutInventedHighScore" classname="ForgottenVillage.Tests.CarpenterArcadeSaveTests" runstate="Runnable" seed="1721687013" result="Passed" start-time="2026-12-03 01:39:35Z" end-time="2026-12-03 01:39:35Z" duration="0.000278" asserts="0">
+              <properties />
+            </test-case>
+            <test-case id="1047" name="InvalidOldMouseEvidenceCannotMigrateIntoArcadeVictory" fullname="ForgottenVillage.Tests.CarpenterArcadeSaveTests.InvalidOldMouseEvidenceCannotMigrateIntoArcadeVictory" methodname="InvalidOldMouseEvidenceCannotMigrateIntoArcadeVictory" classname="ForgottenVillage.Tests.CarpenterArcadeSaveTests" runstate="Runnable" seed="2049936005" result="Passed" start-time="2026-12-03 01:39:35Z" end-time="2026-12-03 01:39:35Z" duration="0.000306" asserts="0">
+              <properties />
+            </test-case>
+            <test-case id="1051" name="NegativeScoresNormalizeToZero" fullname="ForgottenVillage.Tests.CarpenterArcadeSaveTests.NegativeScoresNormalizeToZero" methodname="NegativeScoresNormalizeToZero" classname="ForgottenVillage.Tests.CarpenterArcadeSaveTests" runstate="Runnable" seed="801027660" result="Passed" start-time="2026-12-03 01:39:35Z" end-time="2026-12-03 01:39:35Z" duration="0.000219" asserts="0">
+              <properties />
+            </test-case>
+            <test-case id="1046" name="UnclaimedBridgeVictoryMustPlayCurrentChallenge" fullname="ForgottenVillage.Tests.CarpenterArcadeSaveTests.UnclaimedBridgeVictoryMustPlayCurrentChallenge" methodname="UnclaimedBridgeVictoryMustPlayCurrentChallenge" classname="ForgottenVillage.Tests.CarpenterArcadeSaveTests" runstate="Runnable" seed="488313768" result="Passed" start-time="2026-12-03 01:39:35Z" end-time="2026-12-03 01:39:35Z" duration="0.000173" asserts="0">
+              <properties />
+            </test-case>
+          </test-suite>
+          <test-suite type="TestFixture" id="1052" name="ClockSixBellTests" fullname="ForgottenVillage.Tests.ClockSixBellTests" classname="ForgottenVillage.Tests.ClockSixBellTests" runstate="Runnable" testcasecount="13" result="Passed" start-time="2026-12-03 01:39:35Z" end-time="2026-12-03 01:39:35Z" duration="0.025041" total="13" passed="13" failed="0" inconclusive="0" skipped="0" asserts="0">
+            <properties />
+            <test-case id="1066" name="ANewRunReceivesItsOwnChartArray" fullname="ForgottenVillage.Tests.ClockSixBellTests.ANewRunReceivesItsOwnChartArray" methodname="ANewRunReceivesItsOwnChartArray" classname="ForgottenVillage.Tests.ClockSixBellTests" runstate="Runnable" seed="1002318743" result="Passed" start-time="2026-12-03 01:39:35Z" end-time="2026-12-03 01:39:35Z" duration="0.001186" asserts="0">
+              <properties />
+            </test-case>
+            <test-case id="1053" name="ChartVisitsEveryBellWithAReadableSingleNoteGap" fullname="ForgottenVillage.Tests.ClockSixBellTests.ChartVisitsEveryBellWithAReadableSingleNoteGap" methodname="ChartVisitsEveryBellWithAReadableSingleNoteGap" classname="ForgottenVillage.Tests.ClockSixBellTests" runstate="Runnable" seed="1833244597" result="Passed" start-time="2026-12-03 01:39:35Z" end-time="2026-12-03 01:39:35Z" duration="0.007227" asserts="0">
+              <properties />
+            </test-case>
+            <test-suite type="ParameterizedMethod" id="1061" name="EveryBellCanResolveItsNoteExactlyOnce" fullname="ForgottenVillage.Tests.ClockSixBellTests.EveryBellCanResolveItsNoteExactlyOnce" classname="ForgottenVillage.Tests.ClockSixBellTests" runstate="Runnable" testcasecount="6" result="Passed" start-time="2026-12-03 01:39:35Z" end-time="2026-12-03 01:39:35Z" duration="0.005115" total="6" passed="6" failed="0" inconclusive="0" skipped="0" asserts="0">
+              <properties />
+              <test-case id="1055" name="EveryBellCanResolveItsNoteExactlyOnce(0)" fullname="ForgottenVillage.Tests.ClockSixBellTests.EveryBellCanResolveItsNoteExactlyOnce(0)" methodname="EveryBellCanResolveItsNoteExactlyOnce" classname="ForgottenVillage.Tests.ClockSixBellTests" runstate="Runnable" seed="1331276784" result="Passed" start-time="2026-12-03 01:39:35Z" end-time="2026-12-03 01:39:35Z" duration="0.001295" asserts="0">
+                <properties />
+              </test-case>
+              <test-case id="1056" name="EveryBellCanResolveItsNoteExactlyOnce(1)" fullname="ForgottenVillage.Tests.ClockSixBellTests.EveryBellCanResolveItsNoteExactlyOnce(1)" methodname="EveryBellCanResolveItsNoteExactlyOnce" classname="ForgottenVillage.Tests.ClockSixBellTests" runstate="Runnable" seed="1275472538" result="Passed" start-time="2026-12-03 01:39:35Z" end-time="2026-12-03 01:39:35Z" duration="0.000124" asserts="0">
+                <properties />
+              </test-case>
+              <test-case id="1057" name="EveryBellCanResolveItsNoteExactlyOnce(2)" fullname="ForgottenVillage.Tests.ClockSixBellTests.EveryBellCanResolveItsNoteExactlyOnce(2)" methodname="EveryBellCanResolveItsNoteExactlyOnce" classname="ForgottenVillage.Tests.ClockSixBellTests" runstate="Runnable" seed="251679353" result="Passed" start-time="2026-12-03 01:39:35Z" end-time="2026-12-03 01:39:35Z" duration="0.000124" asserts="0">
+                <properties />
+              </test-case>
+              <test-case id="1058" name="EveryBellCanResolveItsNoteExactlyOnce(3)" fullname="ForgottenVillage.Tests.ClockSixBellTests.EveryBellCanResolveItsNoteExactlyOnce(3)" methodname="EveryBellCanResolveItsNoteExactlyOnce" classname="ForgottenVillage.Tests.ClockSixBellTests" runstate="Runnable" seed="1243445768" result="Passed" start-time="2026-12-03 01:39:35Z" end-time="2026-12-03 01:39:35Z" duration="0.000117" asserts="0">
+                <properties />
+              </test-case>
+              <test-case id="1059" name="EveryBellCanResolveItsNoteExactlyOnce(4)" fullname="ForgottenVillage.Tests.ClockSixBellTests.EveryBellCanResolveItsNoteExactlyOnce(4)" methodname="EveryBellCanResolveItsNoteExactlyOnce" classname="ForgottenVillage.Tests.ClockSixBellTests" runstate="Runnable" seed="1335580015" result="Passed" start-time="2026-12-03 01:39:35Z" end-time="2026-12-03 01:39:35Z" duration="0.000116" asserts="0">
+                <properties />
+              </test-case>
+              <test-case id="1060" name="EveryBellCanResolveItsNoteExactlyOnce(5)" fullname="ForgottenVillage.Tests.ClockSixBellTests.EveryBellCanResolveItsNoteExactlyOnce(5)" methodname="EveryBellCanResolveItsNoteExactlyOnce" classname="ForgottenVillage.Tests.ClockSixBellTests" runstate="Runnable" seed="832305968" result="Passed" start-time="2026-12-03 01:39:35Z" end-time="2026-12-03 01:39:35Z" duration="0.000067" asserts="0">
+                <properties />
+              </test-case>
+            </test-suite>
+            <test-case id="1054" name="FinaleIsFasterThanWarmupAndAllThreePhrasesUseBothRows" fullname="ForgottenVillage.Tests.ClockSixBellTests.FinaleIsFasterThanWarmupAndAllThreePhrasesUseBothRows" methodname="FinaleIsFasterThanWarmupAndAllThreePhrasesUseBothRows" classname="ForgottenVillage.Tests.ClockSixBellTests" runstate="Runnable" seed="416120961" result="Passed" start-time="2026-12-03 01:39:35Z" end-time="2026-12-03 01:39:35Z" duration="0.003595" asserts="0">
+              <properties />
+            </test-case>
+            <test-case id="1065" name="InvalidInputCannotCorruptAnUnresolvedSession" fullname="ForgottenVillage.Tests.ClockSixBellTests.InvalidInputCannotCorruptAnUnresolvedSession" methodname="InvalidInputCannotCorruptAnUnresolvedSession" classname="ForgottenVillage.Tests.ClockSixBellTests" runstate="Runnable" seed="1376752709" result="Passed" start-time="2026-12-03 01:39:35Z" end-time="2026-12-03 01:39:35Z" duration="0.000365" asserts="0">
+              <properties />
+            </test-case>
+            <test-case id="1062" name="ThirtyFourHitsPassButThirtyThreeDoNot" fullname="ForgottenVillage.Tests.ClockSixBellTests.ThirtyFourHitsPassButThirtyThreeDoNot" methodname="ThirtyFourHitsPassButThirtyThreeDoNot" classname="ForgottenVillage.Tests.ClockSixBellTests" runstate="Runnable" seed="1508027246" result="Passed" start-time="2026-12-03 01:39:35Z" end-time="2026-12-03 01:39:35Z" duration="0.000855" asserts="0">
+              <properties />
+            </test-case>
+            <test-case id="1063" name="TwelveExtraStrikesAreAllowedButThirteenFail" fullname="ForgottenVillage.Tests.ClockSixBellTests.TwelveExtraStrikesAreAllowedButThirteenFail" methodname="TwelveExtraStrikesAreAllowedButThirteenFail" classname="ForgottenVillage.Tests.ClockSixBellTests" runstate="Runnable" seed="883449669" result="Passed" start-time="2026-12-03 01:39:35Z" end-time="2026-12-03 01:39:35Z" duration="0.000274" asserts="0">
+              <properties />
+            </test-case>
+            <test-case id="1064" name="WrongRowDoesNotConsumeTheExpectedBell" fullname="ForgottenVillage.Tests.ClockSixBellTests.WrongRowDoesNotConsumeTheExpectedBell" methodname="WrongRowDoesNotConsumeTheExpectedBell" classname="ForgottenVillage.Tests.ClockSixBellTests" runstate="Runnable" seed="1266657819" result="Passed" start-time="2026-12-03 01:39:35Z" end-time="2026-12-03 01:39:35Z" duration="0.000430" asserts="0">
+              <properties />
+            </test-case>
+          </test-suite>
+          <test-suite type="TestFixture" id="1067" name="DialoguePositionTests" fullname="ForgottenVillage.Tests.DialoguePositionTests" classname="ForgottenVillage.Tests.DialoguePositionTests" runstate="Runnable" testcasecount="1" result="Passed" start-time="2026-12-03 01:39:53Z" end-time="2026-12-03 01:40:11Z" duration="17.821048" total="1" passed="1" failed="0" inconclusive="0" skipped="0" asserts="0">
+            <properties />
+            <test-case id="1068" name="PagesRemainStableAcrossDesktopAndSimulatedVR" fullname="ForgottenVillage.Tests.DialoguePositionTests.PagesRemainStableAcrossDesktopAndSimulatedVR" methodname="PagesRemainStableAcrossDesktopAndSimulatedVR" classname="ForgottenVillage.Tests.DialoguePositionTests" runstate="Runnable" seed="668300930" result="Passed" start-time="2026-12-03 01:39:35Z" end-time="2026-12-03 01:40:11Z" duration="35.434054" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+          </test-suite>
+          <test-suite type="TestFixture" id="1069" name="PlaneDreamTests" fullname="ForgottenVillage.Tests.PlaneDreamTests" classname="ForgottenVillage.Tests.PlaneDreamTests" runstate="Runnable" testcasecount="8" result="Passed" start-time="2026-12-03 01:40:11Z" end-time="2026-12-03 01:40:11Z" duration="0.029777" total="8" passed="8" failed="0" inconclusive="0" skipped="0" asserts="0">
+            <properties />
+            <test-case id="1073" name="CalibratedLiftCrouchAndSidesMapAndRelease" fullname="ForgottenVillage.Tests.PlaneDreamTests.CalibratedLiftCrouchAndSidesMapAndRelease" methodname="CalibratedLiftCrouchAndSidesMapAndRelease" classname="ForgottenVillage.Tests.PlaneDreamTests" runstate="Runnable" seed="1410918126" result="Passed" start-time="2026-12-03 01:40:11Z" end-time="2026-12-03 01:40:11Z" duration="0.004234" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1076" name="ClueTwoRequiresDreamMemoryAndInspection" fullname="ForgottenVillage.Tests.PlaneDreamTests.ClueTwoRequiresDreamMemoryAndInspection" methodname="ClueTwoRequiresDreamMemoryAndInspection" classname="ForgottenVillage.Tests.PlaneDreamTests" runstate="Runnable" seed="115078151" result="Passed" start-time="2026-12-03 01:40:11Z" end-time="2026-12-03 01:40:11Z" duration="0.000908" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1074" name="EveryPatternHasAchievableCollisionFreeRoute" fullname="ForgottenVillage.Tests.PlaneDreamTests.EveryPatternHasAchievableCollisionFreeRoute" methodname="EveryPatternHasAchievableCollisionFreeRoute" classname="ForgottenVillage.Tests.PlaneDreamTests" runstate="Runnable" seed="980479857" result="Passed" start-time="2026-12-03 01:40:11Z" end-time="2026-12-03 01:40:11Z" duration="0.004945" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1071" name="ExactlySixtyActiveSecondsAndNoPartialRetry" fullname="ForgottenVillage.Tests.PlaneDreamTests.ExactlySixtyActiveSecondsAndNoPartialRetry" methodname="ExactlySixtyActiveSecondsAndNoPartialRetry" classname="ForgottenVillage.Tests.PlaneDreamTests" runstate="Runnable" seed="1091144570" result="Passed" start-time="2026-12-03 01:40:11Z" end-time="2026-12-03 01:40:11Z" duration="0.002370" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1072" name="HeadBobbingIsNotALift" fullname="ForgottenVillage.Tests.PlaneDreamTests.HeadBobbingIsNotALift" methodname="HeadBobbingIsNotALift" classname="ForgottenVillage.Tests.PlaneDreamTests" runstate="Runnable" seed="1390644615" result="Passed" start-time="2026-12-03 01:40:11Z" end-time="2026-12-03 01:40:11Z" duration="0.000989" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1070" name="InspectorExtremesRetainReachableRoutes" fullname="ForgottenVillage.Tests.PlaneDreamTests.InspectorExtremesRetainReachableRoutes" methodname="InspectorExtremesRetainReachableRoutes" classname="ForgottenVillage.Tests.PlaneDreamTests" runstate="Runnable" seed="1165850262" result="Passed" start-time="2026-12-03 01:40:11Z" end-time="2026-12-03 01:40:11Z" duration="0.000637" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1077" name="LegacyEarnedClueMigratesButUnfinishedFilterDoesNot" fullname="ForgottenVillage.Tests.PlaneDreamTests.LegacyEarnedClueMigratesButUnfinishedFilterDoesNot" methodname="LegacyEarnedClueMigratesButUnfinishedFilterDoesNot" classname="ForgottenVillage.Tests.PlaneDreamTests" runstate="Runnable" seed="776164196" result="Passed" start-time="2026-12-03 01:40:11Z" end-time="2026-12-03 01:40:11Z" duration="0.000281" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1075" name="SweptCollisionCatchesFastThinBarrier" fullname="ForgottenVillage.Tests.PlaneDreamTests.SweptCollisionCatchesFastThinBarrier" methodname="SweptCollisionCatchesFastThinBarrier" classname="ForgottenVillage.Tests.PlaneDreamTests" runstate="Runnable" seed="502018121" result="Passed" start-time="2026-12-03 01:40:11Z" end-time="2026-12-03 01:40:11Z" duration="0.001479" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+          </test-suite>
+          <test-suite type="TestFixture" id="1078" name="PlanetaryDefenceTests" fullname="ForgottenVillage.Tests.PlanetaryDefenceTests" classname="ForgottenVillage.Tests.PlanetaryDefenceTests" runstate="Runnable" testcasecount="4" result="Passed" start-time="2026-12-03 01:40:11Z" end-time="2026-12-03 01:40:11Z" duration="0.088698" total="4" passed="4" failed="0" inconclusive="0" skipped="0" asserts="0">
+            <properties />
+            <test-case id="1079" name="CountdownAndSpawnCadenceCannotBeSkippedByRepeatedCalls" fullname="ForgottenVillage.Tests.PlanetaryDefenceTests.CountdownAndSpawnCadenceCannotBeSkippedByRepeatedCalls" methodname="CountdownAndSpawnCadenceCannotBeSkippedByRepeatedCalls" classname="ForgottenVillage.Tests.PlanetaryDefenceTests" runstate="Runnable" seed="996750114" result="Passed" start-time="2026-12-03 01:40:11Z" end-time="2026-12-03 01:40:11Z" duration="0.002545" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1080" name="EmptySurvivalIsNotVictoryAndFiveImpactsFail" fullname="ForgottenVillage.Tests.PlanetaryDefenceTests.EmptySurvivalIsNotVictoryAndFiveImpactsFail" methodname="EmptySurvivalIsNotVictoryAndFiveImpactsFail" classname="ForgottenVillage.Tests.PlanetaryDefenceTests" runstate="Runnable" seed="1608509703" result="Passed" start-time="2026-12-03 01:40:11Z" end-time="2026-12-03 01:40:11Z" duration="0.000692" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1081" name="EveryThreatMustResolveAndDuplicatesNeverAwardTwice" fullname="ForgottenVillage.Tests.PlanetaryDefenceTests.EveryThreatMustResolveAndDuplicatesNeverAwardTwice" methodname="EveryThreatMustResolveAndDuplicatesNeverAwardTwice" classname="ForgottenVillage.Tests.PlanetaryDefenceTests" runstate="Runnable" seed="1257425855" result="Passed" start-time="2026-12-03 01:40:11Z" end-time="2026-12-03 01:40:11Z" duration="0.000840" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1082" name="InvalidTimeDoesNotAdvanceAndRetryStartsClean" fullname="ForgottenVillage.Tests.PlanetaryDefenceTests.InvalidTimeDoesNotAdvanceAndRetryStartsClean" methodname="InvalidTimeDoesNotAdvanceAndRetryStartsClean" classname="ForgottenVillage.Tests.PlanetaryDefenceTests" runstate="Runnable" seed="2142771409" result="Passed" start-time="2026-12-03 01:40:11Z" end-time="2026-12-03 01:40:11Z" duration="0.000447" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+          </test-suite>
+          <test-suite type="TestFixture" id="1083" name="PowerGridTests" fullname="ForgottenVillage.Tests.PowerGridTests" classname="ForgottenVillage.Tests.PowerGridTests" runstate="Runnable" testcasecount="19" result="Passed" start-time="2026-12-03 01:40:11Z" end-time="2026-12-03 01:40:11Z" duration="0.113636" total="19" passed="19" failed="0" inconclusive="0" skipped="0" asserts="0">
+            <properties />
+            <test-case id="1085" name="CablesMoveInsteadOfDuplicatingLoad" fullname="ForgottenVillage.Tests.PowerGridTests.CablesMoveInsteadOfDuplicatingLoad" methodname="CablesMoveInsteadOfDuplicatingLoad" classname="ForgottenVillage.Tests.PowerGridTests" runstate="Runnable" seed="1100121046" result="Passed" start-time="2026-12-03 01:40:11Z" end-time="2026-12-03 01:40:11Z" duration="0.002271" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1092" name="EarlierRoundsCannotInventBackupCapacity" fullname="ForgottenVillage.Tests.PowerGridTests.EarlierRoundsCannotInventBackupCapacity" methodname="EarlierRoundsCannotInventBackupCapacity" classname="ForgottenVillage.Tests.PowerGridTests" runstate="Runnable" seed="384937740" result="Passed" start-time="2026-12-03 01:40:11Z" end-time="2026-12-03 01:40:11Z" duration="0.000620" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1099" name="EarnedLegacyClueAndOtherProgressSurviveMigration" fullname="ForgottenVillage.Tests.PowerGridTests.EarnedLegacyClueAndOtherProgressSurviveMigration" methodname="EarnedLegacyClueAndOtherProgressSurviveMigration" classname="ForgottenVillage.Tests.PowerGridTests" runstate="Runnable" seed="353777613" result="Passed" start-time="2026-12-03 01:40:11Z" end-time="2026-12-03 01:40:11Z" duration="0.001250" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1093" name="EveryMachineMustBeConnectedAndStable" fullname="ForgottenVillage.Tests.PowerGridTests.EveryMachineMustBeConnectedAndStable" methodname="EveryMachineMustBeConnectedAndStable" classname="ForgottenVillage.Tests.PowerGridTests" runstate="Runnable" seed="416365469" result="Passed" start-time="2026-12-03 01:40:11Z" end-time="2026-12-03 01:40:11Z" duration="0.003192" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1084" name="EveryRoundHasReachableBalancedSolution" fullname="ForgottenVillage.Tests.PowerGridTests.EveryRoundHasReachableBalancedSolution" methodname="EveryRoundHasReachableBalancedSolution" classname="ForgottenVillage.Tests.PowerGridTests" runstate="Runnable" seed="1384974131" result="Passed" start-time="2026-12-03 01:40:11Z" end-time="2026-12-03 01:40:11Z" duration="0.000837" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1091" name="FinalRoundRequiresBackupCapacity" fullname="ForgottenVillage.Tests.PowerGridTests.FinalRoundRequiresBackupCapacity" methodname="FinalRoundRequiresBackupCapacity" classname="ForgottenVillage.Tests.PowerGridTests" runstate="Runnable" seed="1134589942" result="Passed" start-time="2026-12-03 01:40:11Z" end-time="2026-12-03 01:40:11Z" duration="0.000573" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1098" name="GridClueRequiresWinMemoryAndObject" fullname="ForgottenVillage.Tests.PowerGridTests.GridClueRequiresWinMemoryAndObject" methodname="GridClueRequiresWinMemoryAndObject" classname="ForgottenVillage.Tests.PowerGridTests" runstate="Runnable" seed="386371151" result="Passed" start-time="2026-12-03 01:40:11Z" end-time="2026-12-03 01:40:11Z" duration="0.000369" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1100" name="IncompleteLegacyDiagnosticIsNotGridVictory" fullname="ForgottenVillage.Tests.PowerGridTests.IncompleteLegacyDiagnosticIsNotGridVictory" methodname="IncompleteLegacyDiagnosticIsNotGridVictory" classname="ForgottenVillage.Tests.PowerGridTests" runstate="Runnable" seed="2003427075" result="Passed" start-time="2026-12-03 01:40:11Z" end-time="2026-12-03 01:40:11Z" duration="0.000314" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1086" name="InvalidSocketAndSourceDoNotMutateCircuit" fullname="ForgottenVillage.Tests.PowerGridTests.InvalidSocketAndSourceDoNotMutateCircuit" methodname="InvalidSocketAndSourceDoNotMutateCircuit" classname="ForgottenVillage.Tests.PowerGridTests" runstate="Runnable" seed="1646382043" result="Passed" start-time="2026-12-03 01:40:11Z" end-time="2026-12-03 01:40:11Z" duration="0.000293" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1094" name="LosingPowerResetsStability" fullname="ForgottenVillage.Tests.PowerGridTests.LosingPowerResetsStability" methodname="LosingPowerResetsStability" classname="ForgottenVillage.Tests.PowerGridTests" runstate="Runnable" seed="243004502" result="Passed" start-time="2026-12-03 01:40:11Z" end-time="2026-12-03 01:40:11Z" duration="0.000592" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1101" name="NewSaveRoundTripRetainsGridRecord" fullname="ForgottenVillage.Tests.PowerGridTests.NewSaveRoundTripRetainsGridRecord" methodname="NewSaveRoundTripRetainsGridRecord" classname="ForgottenVillage.Tests.PowerGridTests" runstate="Runnable" seed="1307278018" result="Passed" start-time="2026-12-03 01:40:11Z" end-time="2026-12-03 01:40:11Z" duration="0.000457" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1097" name="NonFiniteAndNegativeTimeCannotCorruptState" fullname="ForgottenVillage.Tests.PowerGridTests.NonFiniteAndNegativeTimeCannotCorruptState" methodname="NonFiniteAndNegativeTimeCannotCorruptState" classname="ForgottenVillage.Tests.PowerGridTests" runstate="Runnable" seed="1624067267" result="Passed" start-time="2026-12-03 01:40:11Z" end-time="2026-12-03 01:40:11Z" duration="0.000379" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1088" name="OverloadCannotBeResetUntilLoadsMove" fullname="ForgottenVillage.Tests.PowerGridTests.OverloadCannotBeResetUntilLoadsMove" methodname="OverloadCannotBeResetUntilLoadsMove" classname="ForgottenVillage.Tests.PowerGridTests" runstate="Runnable" seed="267989681" result="Passed" start-time="2026-12-03 01:40:11Z" end-time="2026-12-03 01:40:11Z" duration="0.000532" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1087" name="OverloadTripsAfterThreeActiveSeconds" fullname="ForgottenVillage.Tests.PowerGridTests.OverloadTripsAfterThreeActiveSeconds" methodname="OverloadTripsAfterThreeActiveSeconds" classname="ForgottenVillage.Tests.PowerGridTests" runstate="Runnable" seed="406608519" result="Passed" start-time="2026-12-03 01:40:11Z" end-time="2026-12-03 01:40:11Z" duration="0.000390" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1089" name="PowerOffCoolsWithoutTripping" fullname="ForgottenVillage.Tests.PowerGridTests.PowerOffCoolsWithoutTripping" methodname="PowerOffCoolsWithoutTripping" classname="ForgottenVillage.Tests.PowerGridTests" runstate="Runnable" seed="1798741093" result="Passed" start-time="2026-12-03 01:40:11Z" end-time="2026-12-03 01:40:11Z" duration="0.000504" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1102" name="RecoveryDiagnosticsPreserveFinalEvidenceMeaning" fullname="ForgottenVillage.Tests.PowerGridTests.RecoveryDiagnosticsPreserveFinalEvidenceMeaning" methodname="RecoveryDiagnosticsPreserveFinalEvidenceMeaning" classname="ForgottenVillage.Tests.PowerGridTests" runstate="Runnable" seed="1753893439" result="Passed" start-time="2026-12-03 01:40:11Z" end-time="2026-12-03 01:40:11Z" duration="0.000760" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1090" name="SecondRoundStartsWithRepairableBreaker" fullname="ForgottenVillage.Tests.PowerGridTests.SecondRoundStartsWithRepairableBreaker" methodname="SecondRoundStartsWithRepairableBreaker" classname="ForgottenVillage.Tests.PowerGridTests" runstate="Runnable" seed="1352391169" result="Passed" start-time="2026-12-03 01:40:11Z" end-time="2026-12-03 01:40:11Z" duration="0.000318" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1096" name="ThreeActualRoundsAreRequiredForWin" fullname="ForgottenVillage.Tests.PowerGridTests.ThreeActualRoundsAreRequiredForWin" methodname="ThreeActualRoundsAreRequiredForWin" classname="ForgottenVillage.Tests.PowerGridTests" runstate="Runnable" seed="715642270" result="Passed" start-time="2026-12-03 01:40:11Z" end-time="2026-12-03 01:40:11Z" duration="0.001264" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1095" name="TimeoutFailsAndRetryResetsOnlyCurrentRound" fullname="ForgottenVillage.Tests.PowerGridTests.TimeoutFailsAndRetryResetsOnlyCurrentRound" methodname="TimeoutFailsAndRetryResetsOnlyCurrentRound" classname="ForgottenVillage.Tests.PowerGridTests" runstate="Runnable" seed="952096865" result="Passed" start-time="2026-12-03 01:40:11Z" end-time="2026-12-03 01:40:11Z" duration="0.000953" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+          </test-suite>
+          <test-suite type="TestFixture" id="1103" name="RecognitionIntegrationTests" fullname="ForgottenVillage.Tests.RecognitionIntegrationTests" classname="ForgottenVillage.Tests.RecognitionIntegrationTests" runstate="Runnable" testcasecount="15" result="Passed" start-time="2026-12-03 01:40:11Z" end-time="2026-12-03 01:40:11Z" duration="0.287161" total="15" passed="15" failed="0" inconclusive="0" skipped="0" asserts="0">
+            <properties />
+            <test-case id="1117" name="FiveDistinctCluesSurviveSerializationAndUnlockFinalHouse" fullname="ForgottenVillage.Tests.RecognitionIntegrationTests.FiveDistinctCluesSurviveSerializationAndUnlockFinalHouse" methodname="FiveDistinctCluesSurviveSerializationAndUnlockFinalHouse" classname="ForgottenVillage.Tests.RecognitionIntegrationTests" runstate="Runnable" seed="1913861752" result="Passed" start-time="2026-12-03 01:40:11Z" end-time="2026-12-03 01:40:11Z" duration="0.001172" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-suite type="ParameterizedMethod" id="1109" name="FiveObjectsRequireMatchingRequestAndHouse" fullname="ForgottenVillage.Tests.RecognitionIntegrationTests.FiveObjectsRequireMatchingRequestAndHouse" classname="ForgottenVillage.Tests.RecognitionIntegrationTests" runstate="Runnable" testcasecount="5" result="Passed" start-time="2026-12-03 01:40:11Z" end-time="2026-12-03 01:40:11Z" duration="0.103720" total="5" passed="5" failed="0" inconclusive="0" skipped="0" asserts="0">
+              <properties />
+              <test-case id="1104" name="FiveObjectsRequireMatchingRequestAndHouse(0)" fullname="ForgottenVillage.Tests.RecognitionIntegrationTests.FiveObjectsRequireMatchingRequestAndHouse(0)" methodname="FiveObjectsRequireMatchingRequestAndHouse" classname="ForgottenVillage.Tests.RecognitionIntegrationTests" runstate="Runnable" seed="187878510" result="Passed" start-time="2026-12-03 01:40:11Z" end-time="2026-12-03 01:40:11Z" duration="0.002064" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1105" name="FiveObjectsRequireMatchingRequestAndHouse(1)" fullname="ForgottenVillage.Tests.RecognitionIntegrationTests.FiveObjectsRequireMatchingRequestAndHouse(1)" methodname="FiveObjectsRequireMatchingRequestAndHouse" classname="ForgottenVillage.Tests.RecognitionIntegrationTests" runstate="Runnable" seed="863880612" result="Passed" start-time="2026-12-03 01:40:11Z" end-time="2026-12-03 01:40:11Z" duration="0.000395" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1106" name="FiveObjectsRequireMatchingRequestAndHouse(2)" fullname="ForgottenVillage.Tests.RecognitionIntegrationTests.FiveObjectsRequireMatchingRequestAndHouse(2)" methodname="FiveObjectsRequireMatchingRequestAndHouse" classname="ForgottenVillage.Tests.RecognitionIntegrationTests" runstate="Runnable" seed="1451648629" result="Passed" start-time="2026-12-03 01:40:11Z" end-time="2026-12-03 01:40:11Z" duration="0.000249" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1107" name="FiveObjectsRequireMatchingRequestAndHouse(3)" fullname="ForgottenVillage.Tests.RecognitionIntegrationTests.FiveObjectsRequireMatchingRequestAndHouse(3)" methodname="FiveObjectsRequireMatchingRequestAndHouse" classname="ForgottenVillage.Tests.RecognitionIntegrationTests" runstate="Runnable" seed="1961076854" result="Passed" start-time="2026-12-03 01:40:11Z" end-time="2026-12-03 01:40:11Z" duration="0.000172" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1108" name="FiveObjectsRequireMatchingRequestAndHouse(4)" fullname="ForgottenVillage.Tests.RecognitionIntegrationTests.FiveObjectsRequireMatchingRequestAndHouse(4)" methodname="FiveObjectsRequireMatchingRequestAndHouse" classname="ForgottenVillage.Tests.RecognitionIntegrationTests" runstate="Runnable" seed="1663735260" result="Passed" start-time="2026-12-03 01:40:11Z" end-time="2026-12-03 01:40:11Z" duration="0.000115" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+            </test-suite>
+            <test-case id="1116" name="MiniGameMustPrecedeClueEvenWithValidEvidence" fullname="ForgottenVillage.Tests.RecognitionIntegrationTests.MiniGameMustPrecedeClueEvenWithValidEvidence" methodname="MiniGameMustPrecedeClueEvenWithValidEvidence" classname="ForgottenVillage.Tests.RecognitionIntegrationTests" runstate="Runnable" seed="1312249688" result="Passed" start-time="2026-12-03 01:40:11Z" end-time="2026-12-03 01:40:11Z" duration="0.000548" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1119" name="MockEvidenceNeverUnlocksLiveSave" fullname="ForgottenVillage.Tests.RecognitionIntegrationTests.MockEvidenceNeverUnlocksLiveSave" methodname="MockEvidenceNeverUnlocksLiveSave" classname="ForgottenVillage.Tests.RecognitionIntegrationTests" runstate="Runnable" seed="1515551696" result="Passed" start-time="2026-12-03 01:40:11Z" end-time="2026-12-03 01:40:11Z" duration="0.000849" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-suite type="ParameterizedMethod" id="1115" name="MockFailuresCannotAwardEvidence" fullname="ForgottenVillage.Tests.RecognitionIntegrationTests.MockFailuresCannotAwardEvidence" classname="ForgottenVillage.Tests.RecognitionIntegrationTests" runstate="Runnable" testcasecount="5" result="Passed" start-time="2026-12-03 01:40:11Z" end-time="2026-12-03 01:40:11Z" duration="0.094229" total="5" passed="5" failed="0" inconclusive="0" skipped="0" asserts="0">
+              <properties />
+              <test-case id="1110" name="MockFailuresCannotAwardEvidence(WrongObject)" fullname="ForgottenVillage.Tests.RecognitionIntegrationTests.MockFailuresCannotAwardEvidence(WrongObject)" methodname="MockFailuresCannotAwardEvidence" classname="ForgottenVillage.Tests.RecognitionIntegrationTests" runstate="Runnable" seed="2035344852" result="Passed" start-time="2026-12-03 01:40:11Z" end-time="2026-12-03 01:40:11Z" duration="0.001172" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1111" name="MockFailuresCannotAwardEvidence(LowConfidence)" fullname="ForgottenVillage.Tests.RecognitionIntegrationTests.MockFailuresCannotAwardEvidence(LowConfidence)" methodname="MockFailuresCannotAwardEvidence" classname="ForgottenVillage.Tests.RecognitionIntegrationTests" runstate="Runnable" seed="1387587919" result="Passed" start-time="2026-12-03 01:40:11Z" end-time="2026-12-03 01:40:11Z" duration="0.000289" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1112" name="MockFailuresCannotAwardEvidence(NoObject)" fullname="ForgottenVillage.Tests.RecognitionIntegrationTests.MockFailuresCannotAwardEvidence(NoObject)" methodname="MockFailuresCannotAwardEvidence" classname="ForgottenVillage.Tests.RecognitionIntegrationTests" runstate="Runnable" seed="1369009604" result="Passed" start-time="2026-12-03 01:40:11Z" end-time="2026-12-03 01:40:11Z" duration="0.000178" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1113" name="MockFailuresCannotAwardEvidence(Timeout)" fullname="ForgottenVillage.Tests.RecognitionIntegrationTests.MockFailuresCannotAwardEvidence(Timeout)" methodname="MockFailuresCannotAwardEvidence" classname="ForgottenVillage.Tests.RecognitionIntegrationTests" runstate="Runnable" seed="856859365" result="Passed" start-time="2026-12-03 01:40:11Z" end-time="2026-12-03 01:40:11Z" duration="0.000269" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1114" name="MockFailuresCannotAwardEvidence(ServerError)" fullname="ForgottenVillage.Tests.RecognitionIntegrationTests.MockFailuresCannotAwardEvidence(ServerError)" methodname="MockFailuresCannotAwardEvidence" classname="ForgottenVillage.Tests.RecognitionIntegrationTests" runstate="Runnable" seed="200438745" result="Passed" start-time="2026-12-03 01:40:11Z" end-time="2026-12-03 01:40:11Z" duration="0.000182" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+            </test-suite>
+            <test-case id="1118" name="OldPhotoAndDreamRewardsCannotBypassNewScans" fullname="ForgottenVillage.Tests.RecognitionIntegrationTests.OldPhotoAndDreamRewardsCannotBypassNewScans" methodname="OldPhotoAndDreamRewardsCannotBypassNewScans" classname="ForgottenVillage.Tests.RecognitionIntegrationTests" runstate="Runnable" seed="907243094" result="Passed" start-time="2026-12-03 01:40:11Z" end-time="2026-12-03 01:40:11Z" duration="0.000774" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1120" name="RepeatedNormalizationDoesNotDuplicateInventoryClues" fullname="ForgottenVillage.Tests.RecognitionIntegrationTests.RepeatedNormalizationDoesNotDuplicateInventoryClues" methodname="RepeatedNormalizationDoesNotDuplicateInventoryClues" classname="ForgottenVillage.Tests.RecognitionIntegrationTests" runstate="Runnable" seed="829194575" result="Passed" start-time="2026-12-03 01:40:11Z" end-time="2026-12-03 01:40:11Z" duration="0.006271" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+          </test-suite>
+          <test-suite type="TestFixture" id="1121" name="RecognitionSceneTests" fullname="ForgottenVillage.Tests.RecognitionSceneTests" classname="ForgottenVillage.Tests.RecognitionSceneTests" runstate="Runnable" testcasecount="1" result="Passed" start-time="2026-12-03 01:40:11Z" end-time="2026-12-03 01:40:11Z" duration="0.102227" total="1" passed="1" failed="0" inconclusive="0" skipped="0" asserts="0">
+            <properties />
+            <test-case id="1122" name="StartupSceneHasLiveCameraAndAllSixBuildDestinations" fullname="ForgottenVillage.Tests.RecognitionSceneTests.StartupSceneHasLiveCameraAndAllSixBuildDestinations" methodname="StartupSceneHasLiveCameraAndAllSixBuildDestinations" classname="ForgottenVillage.Tests.RecognitionSceneTests" runstate="Runnable" seed="1001695018" result="Passed" start-time="2026-12-03 01:40:11Z" end-time="2026-12-03 01:40:11Z" duration="0.015002" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+          </test-suite>
+          <test-suite type="TestFixture" id="1123" name="TennisTests" fullname="ForgottenVillage.Tests.TennisTests" classname="ForgottenVillage.Tests.TennisTests" runstate="Runnable" testcasecount="13" result="Passed" start-time="2026-12-03 01:40:11Z" end-time="2026-12-03 01:40:12Z" duration="0.189143" total="13" passed="13" failed="0" inconclusive="0" skipped="0" asserts="0">
+            <properties />
+            <test-case id="1127" name="BestOfThreeWinAndLossReset" fullname="ForgottenVillage.Tests.TennisTests.BestOfThreeWinAndLossReset" methodname="BestOfThreeWinAndLossReset" classname="ForgottenVillage.Tests.TennisTests" runstate="Runnable" seed="695850614" result="Passed" start-time="2026-12-03 01:40:11Z" end-time="2026-12-03 01:40:11Z" duration="0.002629" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1135" name="CompletedLegacyClueMigratesButUnfinishedDividerDoesNot" fullname="ForgottenVillage.Tests.TennisTests.CompletedLegacyClueMigratesButUnfinishedDividerDoesNot" methodname="CompletedLegacyClueMigratesButUnfinishedDividerDoesNot" classname="ForgottenVillage.Tests.TennisTests" runstate="Runnable" seed="1523775984" result="Passed" start-time="2026-12-03 01:40:11Z" end-time="2026-12-03 01:40:11Z" duration="0.000395" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1125" name="ContactsAccumulateAcrossRalliesButNotOutsidePlay" fullname="ForgottenVillage.Tests.TennisTests.ContactsAccumulateAcrossRalliesButNotOutsidePlay" methodname="ContactsAccumulateAcrossRalliesButNotOutsidePlay" classname="ForgottenVillage.Tests.TennisTests" runstate="Runnable" seed="702814033" result="Passed" start-time="2026-12-03 01:40:11Z" end-time="2026-12-03 01:40:11Z" duration="0.000430" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1134" name="ElderClueRequiresWinMemoryAndInspection" fullname="ForgottenVillage.Tests.TennisTests.ElderClueRequiresWinMemoryAndInspection" methodname="ElderClueRequiresWinMemoryAndInspection" classname="ForgottenVillage.Tests.TennisTests" runstate="Runnable" seed="1906296249" result="Passed" start-time="2026-12-03 01:40:11Z" end-time="2026-12-03 01:40:11Z" duration="0.000594" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1136" name="PhysicalChestNeedsRecoveredMemoriesAndThreeLiveObjectRecords" fullname="ForgottenVillage.Tests.TennisTests.PhysicalChestNeedsRecoveredMemoriesAndThreeLiveObjectRecords" methodname="PhysicalChestNeedsRecoveredMemoriesAndThreeLiveObjectRecords" classname="ForgottenVillage.Tests.TennisTests" runstate="Runnable" seed="1935130477" result="Passed" start-time="2026-12-03 01:40:11Z" end-time="2026-12-03 01:40:11Z" duration="0.000921" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1137" name="SaveRoundTripPreservesElderEvidence" fullname="ForgottenVillage.Tests.TennisTests.SaveRoundTripPreservesElderEvidence" methodname="SaveRoundTripPreservesElderEvidence" classname="ForgottenVillage.Tests.TennisTests" runstate="Runnable" seed="1829945812" result="Passed" start-time="2026-12-03 01:40:11Z" end-time="2026-12-03 01:40:11Z" duration="0.000420" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1129" name="ShotSpeedCannotExceedConfiguredCap" fullname="ForgottenVillage.Tests.TennisTests.ShotSpeedCannotExceedConfiguredCap" methodname="ShotSpeedCannotExceedConfiguredCap" classname="ForgottenVillage.Tests.TennisTests" runstate="Runnable" seed="144754341" result="Passed" start-time="2026-12-03 01:40:11Z" end-time="2026-12-03 01:40:11Z" duration="0.002285" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1128" name="SmashRequiresHeightDescentSpeedDirectionAndPlayerSide" fullname="ForgottenVillage.Tests.TennisTests.SmashRequiresHeightDescentSpeedDirectionAndPlayerSide" methodname="SmashRequiresHeightDescentSpeedDirectionAndPlayerSide" classname="ForgottenVillage.Tests.TennisTests" runstate="Runnable" seed="1824325747" result="Passed" start-time="2026-12-03 01:40:11Z" end-time="2026-12-03 01:40:11Z" duration="0.001582" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1124" name="ThresholdIsInclusiveAndFreshEachGame" fullname="ForgottenVillage.Tests.TennisTests.ThresholdIsInclusiveAndFreshEachGame" methodname="ThresholdIsInclusiveAndFreshEachGame" classname="ForgottenVillage.Tests.TennisTests" runstate="Runnable" seed="1875610643" result="Passed" start-time="2026-12-03 01:40:11Z" end-time="2026-12-03 01:40:11Z" duration="0.002745" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1126" name="TwoSmashesWaitForFinalOutcome" fullname="ForgottenVillage.Tests.TennisTests.TwoSmashesWaitForFinalOutcome" methodname="TwoSmashesWaitForFinalOutcome" classname="ForgottenVillage.Tests.TennisTests" runstate="Runnable" seed="662298723" result="Passed" start-time="2026-12-03 01:40:11Z" end-time="2026-12-03 01:40:11Z" duration="0.000394" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-suite type="ParameterizedMethod" id="1133" name="ValidSmashClearsNetAndLandsOnOpponentTable" fullname="ForgottenVillage.Tests.TennisTests.ValidSmashClearsNetAndLandsOnOpponentTable" classname="ForgottenVillage.Tests.TennisTests" runstate="Runnable" testcasecount="3" result="Passed" start-time="2026-12-03 01:40:11Z" end-time="2026-12-03 01:40:12Z" duration="0.090400" total="3" passed="3" failed="0" inconclusive="0" skipped="0" asserts="0">
+              <properties />
+              <test-case id="1130" name="ValidSmashClearsNetAndLandsOnOpponentTable(-1.2f,1.1f)" fullname="ForgottenVillage.Tests.TennisTests.ValidSmashClearsNetAndLandsOnOpponentTable(-1.2f,1.1f)" methodname="ValidSmashClearsNetAndLandsOnOpponentTable" classname="ForgottenVillage.Tests.TennisTests" runstate="Runnable" seed="626109098" result="Passed" start-time="2026-12-03 01:40:12Z" end-time="2026-12-03 01:40:12Z" duration="0.003696" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1131" name="ValidSmashClearsNetAndLandsOnOpponentTable(-2.1f,1.6f)" fullname="ForgottenVillage.Tests.TennisTests.ValidSmashClearsNetAndLandsOnOpponentTable(-2.1f,1.6f)" methodname="ValidSmashClearsNetAndLandsOnOpponentTable" classname="ForgottenVillage.Tests.TennisTests" runstate="Runnable" seed="963844123" result="Passed" start-time="2026-12-03 01:40:12Z" end-time="2026-12-03 01:40:12Z" duration="0.000203" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1132" name="ValidSmashClearsNetAndLandsOnOpponentTable(-0.4f,2.0f)" fullname="ForgottenVillage.Tests.TennisTests.ValidSmashClearsNetAndLandsOnOpponentTable(-0.4f,2.0f)" methodname="ValidSmashClearsNetAndLandsOnOpponentTable" classname="ForgottenVillage.Tests.TennisTests" runstate="Runnable" seed="2117988890" result="Passed" start-time="2026-12-03 01:40:12Z" end-time="2026-12-03 01:40:12Z" duration="0.000111" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+            </test-suite>
+          </test-suite>
+          <test-suite type="TestFixture" id="1138" name="VillageModelTests" fullname="ForgottenVillage.Tests.VillageModelTests" classname="ForgottenVillage.Tests.VillageModelTests" runstate="Runnable" testcasecount="8" result="Passed" start-time="2026-12-03 01:40:12Z" end-time="2026-12-03 01:40:12Z" duration="0.198154" total="8" passed="8" failed="0" inconclusive="0" skipped="0" asserts="0">
+            <properties />
+            <test-case id="1140" name="MalformedEvidenceCannotAuthorizeFinalGate" fullname="ForgottenVillage.Tests.VillageModelTests.MalformedEvidenceCannotAuthorizeFinalGate" methodname="MalformedEvidenceCannotAuthorizeFinalGate" classname="ForgottenVillage.Tests.VillageModelTests" runstate="Runnable" seed="642028051" result="Passed" start-time="2026-12-03 01:40:12Z" end-time="2026-12-03 01:40:12Z" duration="0.000632" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1139" name="NormalizeRepairsMissingProgressArraysAndInventory" fullname="ForgottenVillage.Tests.VillageModelTests.NormalizeRepairsMissingProgressArraysAndInventory" methodname="NormalizeRepairsMissingProgressArraysAndInventory" classname="ForgottenVillage.Tests.VillageModelTests" runstate="Runnable" seed="959896260" result="Passed" start-time="2026-12-03 01:40:12Z" end-time="2026-12-03 01:40:12Z" duration="0.001228" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1141" name="OtherHouseEngineeringTargetsRemainUnchanged" fullname="ForgottenVillage.Tests.VillageModelTests.OtherHouseEngineeringTargetsRemainUnchanged" methodname="OtherHouseEngineeringTargetsRemainUnchanged" classname="ForgottenVillage.Tests.VillageModelTests" runstate="Runnable" seed="1317573724" result="Passed" start-time="2026-12-03 01:40:12Z" end-time="2026-12-03 01:40:12Z" duration="0.002602" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-suite type="ParameterizedMethod" id="1147" name="SerialProtocolAcceptsOnlyBoundedMessages" fullname="ForgottenVillage.Tests.VillageModelTests.SerialProtocolAcceptsOnlyBoundedMessages" classname="ForgottenVillage.Tests.VillageModelTests" runstate="Runnable" testcasecount="5" result="Passed" start-time="2026-12-03 01:40:12Z" end-time="2026-12-03 01:40:12Z" duration="0.098184" total="5" passed="5" failed="0" inconclusive="0" skipped="0" asserts="0">
+              <properties />
+              <test-case id="1142" name="SerialProtocolAcceptsOnlyBoundedMessages(&quot;ACK:GATE:OPEN&quot;,True,&quot;ACK:GATE:OPEN&quot;,0)" fullname="ForgottenVillage.Tests.VillageModelTests.SerialProtocolAcceptsOnlyBoundedMessages(&quot;ACK:GATE:OPEN&quot;,True,&quot;ACK:GATE:OPEN&quot;,0)" methodname="SerialProtocolAcceptsOnlyBoundedMessages" classname="ForgottenVillage.Tests.VillageModelTests" runstate="Runnable" seed="932266613" result="Passed" start-time="2026-12-03 01:40:12Z" end-time="2026-12-03 01:40:12Z" duration="0.002056" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1143" name="SerialProtocolAcceptsOnlyBoundedMessages(&quot;BTN:1&quot;,True,&quot;BTN&quot;,1)" fullname="ForgottenVillage.Tests.VillageModelTests.SerialProtocolAcceptsOnlyBoundedMessages(&quot;BTN:1&quot;,True,&quot;BTN&quot;,1)" methodname="SerialProtocolAcceptsOnlyBoundedMessages" classname="ForgottenVillage.Tests.VillageModelTests" runstate="Runnable" seed="1136487733" result="Passed" start-time="2026-12-03 01:40:12Z" end-time="2026-12-03 01:40:12Z" duration="0.000216" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1144" name="SerialProtocolAcceptsOnlyBoundedMessages(&quot;POT:512&quot;,True,&quot;POT&quot;,512)" fullname="ForgottenVillage.Tests.VillageModelTests.SerialProtocolAcceptsOnlyBoundedMessages(&quot;POT:512&quot;,True,&quot;POT&quot;,512)" methodname="SerialProtocolAcceptsOnlyBoundedMessages" classname="ForgottenVillage.Tests.VillageModelTests" runstate="Runnable" seed="885149228" result="Passed" start-time="2026-12-03 01:40:12Z" end-time="2026-12-03 01:40:12Z" duration="0.000151" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1145" name="SerialProtocolAcceptsOnlyBoundedMessages(&quot;POT:1024&quot;,False,&quot;&quot;,0)" fullname="ForgottenVillage.Tests.VillageModelTests.SerialProtocolAcceptsOnlyBoundedMessages(&quot;POT:1024&quot;,False,&quot;&quot;,0)" methodname="SerialProtocolAcceptsOnlyBoundedMessages" classname="ForgottenVillage.Tests.VillageModelTests" runstate="Runnable" seed="1298565456" result="Passed" start-time="2026-12-03 01:40:12Z" end-time="2026-12-03 01:40:12Z" duration="0.000125" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1146" name="SerialProtocolAcceptsOnlyBoundedMessages(&quot;garbage&quot;,False,&quot;&quot;,0)" fullname="ForgottenVillage.Tests.VillageModelTests.SerialProtocolAcceptsOnlyBoundedMessages(&quot;garbage&quot;,False,&quot;&quot;,0)" methodname="SerialProtocolAcceptsOnlyBoundedMessages" classname="ForgottenVillage.Tests.VillageModelTests" runstate="Runnable" seed="400817166" result="Passed" start-time="2026-12-03 01:40:12Z" end-time="2026-12-03 01:40:12Z" duration="0.000097" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+            </test-suite>
+          </test-suite>
+          <test-suite type="TestFixture" id="1148" name="VillageStorageTests" fullname="ForgottenVillage.Tests.VillageStorageTests" classname="ForgottenVillage.Tests.VillageStorageTests" runstate="Runnable" testcasecount="3" result="Passed" start-time="2026-12-03 01:40:12Z" end-time="2026-12-03 01:40:12Z" duration="0.352896" total="3" passed="3" failed="0" inconclusive="0" skipped="0" asserts="0">
+            <properties />
+            <test-case id="1151" name="MissingDestinationDirectoryStillReportsFailure" fullname="ForgottenVillage.Tests.VillageStorageTests.MissingDestinationDirectoryStillReportsFailure" methodname="MissingDestinationDirectoryStillReportsFailure" classname="ForgottenVillage.Tests.VillageStorageTests" runstate="Runnable" seed="620652419" result="Passed" start-time="2026-12-03 01:40:12Z" end-time="2026-12-03 01:40:12Z" duration="0.018961" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1149" name="RepeatedAtomicSavesRetainLatestStateAndPreviousBackup" fullname="ForgottenVillage.Tests.VillageStorageTests.RepeatedAtomicSavesRetainLatestStateAndPreviousBackup" methodname="RepeatedAtomicSavesRetainLatestStateAndPreviousBackup" classname="ForgottenVillage.Tests.VillageStorageTests" runstate="Runnable" seed="211978906" result="Passed" start-time="2026-12-03 01:40:12Z" end-time="2026-12-03 01:40:12Z" duration="0.166304" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1150" name="TemporaryWindowsReadHandleDoesNotLoseProgress" fullname="ForgottenVillage.Tests.VillageStorageTests.TemporaryWindowsReadHandleDoesNotLoseProgress" methodname="TemporaryWindowsReadHandleDoesNotLoseProgress" classname="ForgottenVillage.Tests.VillageStorageTests" runstate="Runnable" seed="1241716801" result="Passed" start-time="2026-12-03 01:40:12Z" end-time="2026-12-03 01:40:12Z" duration="0.069722" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+              <output><![CDATA[Saving results to: C:/Users/ccy08/AppData/LocalLow/Unity/Modern Room\TestResults.xml
+]]></output>
+            </test-case>
+          </test-suite>
+        </test-suite>
+      </test-suite>
+    </test-suite>
+  </test-suite>
+</test-run>

@@ -1,0 +1,24 @@
+Serialized dialogue asset audit (2026-12-03)
+Assets/Scenes/rpgpp_lt_scene_1.0.unity: shared UI=1, NPC roles=['0']
+  Canvas renderMode=2
+  canvas: m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}; m_LocalPosition: {x: 0, y: 0, z: 48.583675}; m_LocalScale: {x: 0.0032, y: 0.0032, z: 0.0032}; m_Father: {fileID: 0}; m_AnchorMin: {x: 0.5, y: 0.5}; m_AnchorMax: {x: 0.5, y: 0.5}; m_AnchoredPosition: {x: 0, y: 0}; m_SizeDelta: {x: 1000, y: 760}; m_Pivot: {x: 0.5, y: 0.5}
+  panel: m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}; m_LocalPosition: {x: 0, y: 0, z: 0}; m_LocalScale: {x: 1, y: 1, z: 1}; m_Father: {fileID: 517543715}; m_AnchorMin: {x: 0.5, y: 0.5}; m_AnchorMax: {x: 0.5, y: 0.5}; m_AnchoredPosition: {x: 0, y: 0}; m_SizeDelta: {x: 1000, y: 680}; m_Pivot: {x: 0.5, y: 0.5}
+  buttons: m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}; m_LocalPosition: {x: 0, y: 0, z: 0}; m_LocalScale: {x: 1, y: 1, z: 1}; m_Father: {fileID: 1822689951}; m_AnchorMin: {x: 0.5, y: 0.5}; m_AnchorMax: {x: 0.5, y: 0.5}; m_AnchoredPosition: {x: 0, y: -235}; m_SizeDelta: {x: 930, y: 185}; m_Pivot: {x: 0.5, y: 0.5}
+Assets/TheForgottenVillage/Scenes/AbandonedHouse.unity: shared UI=0, NPC roles=[]
+Assets/TheForgottenVillage/Scenes/AlchemistsHouse.unity: shared UI=0, NPC roles=['1']
+Assets/TheForgottenVillage/Scenes/CarpentersHouse.unity: shared UI=0, NPC roles=['2']
+Assets/TheForgottenVillage/Scenes/ClockmakersHouse.unity: shared UI=0, NPC roles=['4']
+Assets/TheForgottenVillage/Scenes/EldersHouse.unity: shared UI=0, NPC roles=['0']
+Assets/TheForgottenVillage/Scenes/ForgottenVillage.unity: shared UI=1, NPC roles=['0']
+  Canvas renderMode=2
+  canvas: m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}; m_LocalPosition: {x: 0, y: 0, z: 48.583675}; m_LocalScale: {x: 0.0032, y: 0.0032, z: 0.0032}; m_Father: {fileID: 0}; m_AnchorMin: {x: 0.5, y: 0.5}; m_AnchorMax: {x: 0.5, y: 0.5}; m_AnchoredPosition: {x: 0, y: 0}; m_SizeDelta: {x: 1000, y: 760}; m_Pivot: {x: 0.5, y: 0.5}
+  panel: m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}; m_LocalPosition: {x: 0, y: 0, z: 0}; m_LocalScale: {x: 1, y: 1, z: 1}; m_Father: {fileID: 517543715}; m_AnchorMin: {x: 0.5, y: 0.5}; m_AnchorMax: {x: 0.5, y: 0.5}; m_AnchoredPosition: {x: 0, y: 0}; m_SizeDelta: {x: 1000, y: 680}; m_Pivot: {x: 0.5, y: 0.5}
+  buttons: m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}; m_LocalPosition: {x: 0, y: 0, z: 0}; m_LocalScale: {x: 1, y: 1, z: 1}; m_Father: {fileID: 1822689951}; m_AnchorMin: {x: 0.5, y: 0.5}; m_AnchorMax: {x: 0.5, y: 0.5}; m_AnchoredPosition: {x: 0, y: -235}; m_SizeDelta: {x: 930, y: 185}; m_Pivot: {x: 0.5, y: 0.5}
+Assets/TheForgottenVillage/Scenes/TechniciansHouse.unity: shared UI=0, NPC roles=['3']
+Assets/TheForgottenVillage/Scenes/VillageEnvironmentReference.unity: shared UI=0, NPC roles=[]
+Assets/TheForgottenVillage/Prefabs/AbandonedHouseContent.prefab: shared UI=0, NPC roles=[]
+Assets/TheForgottenVillage/Prefabs/AlchemistsHouseContent.prefab: shared UI=0, NPC roles=['1']
+Assets/TheForgottenVillage/Prefabs/CarpentersHouseContent.prefab: shared UI=0, NPC roles=['2']
+Assets/TheForgottenVillage/Prefabs/ClockmakersHouseContent.prefab: shared UI=0, NPC roles=['4']
+Assets/TheForgottenVillage/Prefabs/EldersHouseContent.prefab: shared UI=0, NPC roles=['0']
+Assets/TheForgottenVillage/Prefabs/TechniciansHouseContent.prefab: shared UI=0, NPC roles=['3']

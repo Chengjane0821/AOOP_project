@@ -1,0 +1,20 @@
+Unity Test Framework / actual scenes / Desktop + simulated XR
+PASS: mode 0: actual Elder Next events remain fixed while looking left; quest introduction completes
+PASS: mode 0: 24 confirmations, fixed/moving HMD, long/short text, 1-6 answers, layout rebuild and no accumulated drift
+PASS: mode 0: close/reopen, UI disable/re-enable, teleport and closed HUD follow
+PASS: mode 0: house 0 NPC, scene entry/exit, wrong/correct mock evidence, clue award and reopen
+PASS: mode 0: house 1 NPC, scene entry/exit, wrong/correct mock evidence, clue award and reopen
+PASS: mode 0: house 2 NPC, scene entry/exit, wrong/correct mock evidence, clue award and reopen
+PASS: mode 0: house 3 NPC, scene entry/exit, wrong/correct mock evidence, clue award and reopen
+PASS: mode 0: house 4 NPC, scene entry/exit, wrong/correct mock evidence, clue award and reopen
+PASS: mode 0: five clues persist and unlock sixth house; evidence refresh stable
+PASS: mode 1: actual Elder Next events remain fixed while looking left; quest introduction completes
+PASS: mode 1: 24 confirmations, fixed/moving HMD, long/short text, 1-6 answers, layout rebuild and no accumulated drift
+PASS: mode 1: close/reopen, UI disable/re-enable, teleport and closed HUD follow
+PASS: mode 1: house 0 NPC, scene entry/exit, wrong/correct mock evidence, clue award and reopen
+PASS: mode 1: house 1 NPC, scene entry/exit, wrong/correct mock evidence, clue award and reopen
+PASS: mode 1: house 2 NPC, scene entry/exit, wrong/correct mock evidence, clue award and reopen
+PASS: mode 1: house 3 NPC, scene entry/exit, wrong/correct mock evidence, clue award and reopen
+PASS: mode 1: house 4 NPC, scene entry/exit, wrong/correct mock evidence, clue award and reopen
+PASS: mode 1: five clues persist and unlock sixth house; evidence refresh stable
+PASS: Complete. Physical HMD tracking, controller ray hit/press/release and on-device rendering still require headset validation.
