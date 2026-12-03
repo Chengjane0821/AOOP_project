@@ -45,7 +45,7 @@ namespace ForgottenVillage {
                 "REPAIRED "+session.Hits.ToString("00")+" / "+session.Notes.Length;
             if(comboLabel)comboLabel.text="COMBO "+(session==null?"00":session.Combo.ToString("00"));
             if(accuracyLabel)accuracyLabel.text=session==null?ClockChart.RequiredHits+" / "+ClockChart.NoteCount+" NOTES   +   MAX "+ClockChart.MaxStrays+" EXTRA":"TARGET "+session.RequiredHits+" HITS   /   MISSED "+session.Misses+"   /   EXTRA "+session.Strays+" OF "+session.MaxStrays;
-            if(phraseLabel)phraseLabel.text=repaired?"SIX BELLS / ONE SHARED MEMORY":session==null?"TOP: A S D     /     LOWER: J K L":ClockChart.PhraseName(session.Resolved);
+            if(phraseLabel)phraseLabel.text=repaired?"SIX BELLS / ONE SHARED MEMORY":session==null?"TOUCH OR SELECT THE SIX BELLS":ClockChart.PhraseName(session.Resolved);
             if(progress)progress.localScale=new Vector3(repaired?1:session==null?0:session.Resolved/(float)session.Notes.Length,1,1);
             if (feedback && Time.unscaledTime > feedbackUntil) feedback.text = "";
         }

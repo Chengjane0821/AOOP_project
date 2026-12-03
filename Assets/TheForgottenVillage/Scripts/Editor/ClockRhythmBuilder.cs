@@ -87,12 +87,12 @@ namespace ForgottenVillage.Editor {
             run.view.feedback=WorkshopArt.Label(hud.transform,"",new Vector3(.78f,.37f,-.03f),new Vector2(.66f,.14f),.85f,new Color(.40f,.95f,.78f));
             run.view.status=WorkshopArt.Label(hud.transform,"READY TO RESTORE",new Vector3(-.39f,.18f,-.03f),new Vector2(1.45f,.18f),1.10f,cream);
             run.view.comboLabel=WorkshopArt.Label(hud.transform,"COMBO 00",new Vector3(.78f,.18f,-.03f),new Vector2(.68f,.18f),.90f,new Color(.40f,.91f,.78f));
-            run.view.phraseLabel=WorkshopArt.Label(hud.transform,"TOP: A S D     /     LOWER: J K L",new Vector3(0,.01f,-.03f),new Vector2(2.1f,.13f),.72f,new Color(.64f,.82f,.79f));
+            run.view.phraseLabel=WorkshopArt.Label(hud.transform,"TOUCH OR SELECT THE SIX BELLS",new Vector3(0,.01f,-.03f),new Vector2(2.1f,.13f),.72f,new Color(.64f,.82f,.79f));
             WorkshopArt.Box("Repair progress rail",hud.transform,new Vector3(0,.09f,-.03f),new Vector3(2.1f,.018f,.009f),ink);
             var progressPivot=new GameObject("Repair progress origin");progressPivot.transform.SetParent(hud.transform,false);progressPivot.transform.localPosition=new Vector3(-1.05f,.09f,-.042f);
             WorkshopArt.Box("Repair progress fill",progressPivot.transform,new Vector3(1.05f,0,0),new Vector3(2.1f,.018f,.009f),glow);run.view.progress=progressPivot.transform;
             WorkshopArt.Plate("Rhythm controls",arena.transform,new Vector3(-1.53f,1.62f,.89f),new Vector2(.96f,1.20f),.025f,navy,.025f);
-            WorkshopArt.Label(arena.transform,"SIX BELLS\n\nTop: A / S / D\nLower: J / K / L\nVR: touch or select\n\nStrike at the gold mark\nEsc: pause / retry",new Vector3(-1.53f,1.62f,.868f),new Vector2(.86f,1.08f),.76f,cream);
+            WorkshopArt.Label(arena.transform,"SIX BELLS\nVR: touch or select\n\nStrike at the gold mark\nMenu: pause / retry",new Vector3(-1.53f,1.62f,.868f),new Vector2(.86f,1.08f),.76f,cream);
             // Each column has a slim independent stand. No row-wide shelf or
             // plaque crosses the lower clock's twelve-o'clock timing marker.
             for(int column=0;column<3;column++){
@@ -117,7 +117,7 @@ namespace ForgottenVillage.Editor {
                     WorkshopArt.Box("Quarter hour mark",arena.transform,new Vector3(x+Mathf.Sin(angle)*.176f,y+Mathf.Cos(angle)*.176f,.881f),new Vector3(.012f,.012f,.004f),ink);
                 }
                 WorkshopArt.Disc("Gold timing marker",arena.transform,new Vector3(x,y+.225f,.863f),.036f,.010f,gold);
-                WorkshopArt.Label(arena.transform,(i+1)+" / "+ClockRhythmInput.LaneKeys[i],new Vector3(x+.235f,bellY+.075f,bellZ-.055f),new Vector2(.24f,.10f),.72f,cream);
+                WorkshopArt.Label(arena.transform,"BELL "+(i+1),new Vector3(x+.235f,bellY+.075f,bellZ-.055f),new Vector2(.24f,.10f),.72f,cream);
                 var pivot=new GameObject("Moving hand pivot "+i);pivot.transform.SetParent(arena.transform,false);pivot.transform.localPosition=new Vector3(x,y,.867f);run.view.hands[i]=pivot.transform;
                 WorkshopArt.Box("Clock hand",pivot.transform,new Vector3(0,.078f,0),new Vector3(.014f,.174f,.008f),ink);
                 WorkshopArt.Disc("Clock hand cap",arena.transform,new Vector3(x,y,.855f),.040f,.012f,bronze);
