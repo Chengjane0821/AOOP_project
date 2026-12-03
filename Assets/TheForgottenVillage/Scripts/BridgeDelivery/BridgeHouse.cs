@@ -14,7 +14,7 @@ namespace ForgottenVillage {
             if (game.state.carpenterBridgeWon && !game.state.carpenterMemoryRecovered) { Recovery(); return; }
             game.ui.Show("Carpenter / Bridge Delivery", game.state.carpenterBridgeWon ?
                 "Our deliveries are moving again. Want to build another bridge?\nMy recovered analog record is ready for your investigation." :
-                "Help my little cart cross the river in three deliveries.\nGrab, rotate and place boards on the blue outlines. Then TEST your bridge!\nMouse: drag | Q / E: rotate | Space: test | R: return part\nVR: grab and release boards; select the workshop controls.");
+                "Help my little cart cross the river in three deliveries.\nGrab, rotate and place boards on the blue outlines. Then TEST your bridge!\nVR: grab and release boards; select the workshop controls.");
             game.ui.Button("Build a bridge", run.Begin);
             if (game.state.carpenterMemoryRecovered) game.ui.Button("Investigate record", () => game.ui.ObjectQuest(2));
             game.ui.Button("Maybe later", game.ui.Close);
