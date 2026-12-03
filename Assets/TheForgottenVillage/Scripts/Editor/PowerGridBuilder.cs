@@ -118,7 +118,7 @@ namespace ForgottenVillage.Editor {
                 var command=i==0?GridCommand.MainPower:i==3?GridCommand.Backup:GridCommand.ResetBreaker;
                 WorkshopArt.Plate("Switch surround",panel.transform,new Vector3(positions[i],.695f,.85f),new Vector2(.73f,.31f),.05f,steel,.04f);
                 var control=Button(names[i],panel.transform,new Vector3(positions[i],.695f,.797f),new Vector3(.68f,.26f,.07f),shadow,run,command,i==2?1:0);
-                var label=Label(panel.transform,i==1?"RESET A / R":i==2?"RESET B / R":"",new Vector3(positions[i],.62f,.744f),new Vector2(.64f,.11f),.38f,white);
+                var label=Label(panel.transform,i==1?"RESET A":i==2?"RESET B":"",new Vector3(positions[i],.62f,.744f),new Vector2(.64f,.11f),.38f,white);
                 var lever=new GameObject("Industrial switch rocker");lever.transform.SetParent(panel.transform,false);lever.transform.localPosition=new Vector3(positions[i],.735f,.734f);
                 WorkshopArt.Plate("Switch rocker",lever.transform,Vector3.zero,new Vector2(.18f,.075f),.045f,i==0?a:i==3?b:steel,.015f);
                 if(i==0)run.view.mainSwitch=lever.transform;if(i==3)run.view.backupSwitch=lever.transform;
@@ -127,7 +127,7 @@ namespace ForgottenVillage.Editor {
             run.view.stabilityBar=Gauge(panel.transform,"Safe supply",new Vector3(-1.23f,.525f,.8f),2.86f,a,rubber);
             run.view.feedback=Label(panel.transform,"",new Vector3(.2f,2.405f,.84f),new Vector2(2.9f,.13f),.37f,white);
             WorkshopArt.Plate("Grid operating legend",panel.transform,new Vector3(.2f,.465f,.75f),new Vector2(3.25f,.12f),.045f,shadow,.025f);
-            Label(panel.transform,"A/S  SELECT    1-5  CONNECT    SPACE  POWER    R  RESET    B  BACKUP    ESC  PAUSE",new Vector3(.2f,.465f,.718f),new Vector2(3.12f,.1f),.28f,muted);
+            Label(panel.transform,"VR: SELECT GENERATOR / SOCKET    POWER    RESET    BACKUP    MENU: PAUSE",new Vector3(.2f,.465f,.718f),new Vector2(3.12f,.1f),.28f,muted);
             Button("Start grid repairs",panel.transform,new Vector3(-1.65f,1.92f,.73f),new Vector3(.24f,.36f,.1f),navy,run,GridCommand.Offer,0);
             WorkshopArt.Ring("Start button bezel",panel.transform,new Vector3(-1.65f,1.94f,.665f),.065f,.012f,steel);
             WorkshopArt.Disc("Start light",panel.transform,new Vector3(-1.65f,1.94f,.658f),.09f,.02f,a);
