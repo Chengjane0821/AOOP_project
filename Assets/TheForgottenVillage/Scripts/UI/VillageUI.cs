@@ -30,6 +30,7 @@ public class VillageUI : MonoBehaviour {
  }
  // Keep content geometry independent of the world-space placement session.
  void LayoutContent(){
+  buttons.sizeDelta=new Vector2(930,176);buttons.anchoredPosition=new Vector2(0,-232);
   heading.rectTransform.sizeDelta=new Vector2(920,76);
   heading.rectTransform.anchoredPosition=new Vector2(0,282);
   dossier.rectTransform.sizeDelta=new Vector2(920,26);
@@ -41,7 +42,19 @@ public class VillageUI : MonoBehaviour {
  public void Show(string title,string text){objectPage=-1;EnsurePresentation();LayoutContent();BeginPresentation();heading.text=title;heading.fontStyle=FontStyles.Bold;heading.characterSpacing=1;heading.enableAutoSizing=true;heading.fontSizeMin=30;heading.fontSizeMax=42;heading.margin=new Vector4(12,4,12,4);heading.color=new Color(1,.79f,.47f);body.fontSize=28;body.alignment=TextAlignmentOptions.TopLeft;body.margin=new Vector4(24,14,24,14);body.lineSpacing=4;body.paragraphSpacing=8;body.textWrappingMode=TextWrappingModes.Normal;body.text=text;dossier.text=title.Contains("Engineering")?"ENGINEERING NOTE   /   LIVE MEASUREMENT":title.Contains("Journal")||title.Contains("CASE NOTE")?"INVESTIGATION JOURNAL   /   EVIDENCE LEDGER":"FIELD DOSSIER   /   MEMORY INTERFACE CONTROLLER";foreach(Transform t in buttons){t.gameObject.SetActive(false);Destroy(t.gameObject);}}
  System.Collections.IEnumerator PanelIn(){float t=0;while(t<1){t=Mathf.Min(1,t+Time.unscaledDeltaTime/.16f);float e=1-Mathf.Pow(1-t,3);panel.localScale=Vector3.one*Mathf.Lerp(.975f,1,e);yield return null;}panel.localScale=Vector3.one;panelMotion=null;}
  bool Place(){if(!game.player||!game.player.View)return false;var cam=game.player.View.transform;var forward=game.player.IsVR?Vector3.ProjectOnPlane(cam.forward,Vector3.up).normalized:cam.forward;if(forward.sqrMagnitude<.1f)forward=Vector3.forward;transform.position=cam.position+forward*2.4f;transform.rotation=game.player.IsVR?Quaternion.LookRotation(forward):cam.rotation;canvas.worldCamera=game.player.View;return true;}
- public void Button(string label,Action action){int count=0;foreach(Transform child in buttons)if(child.gameObject.activeSelf&&child.GetComponent<UnityEngine.UI.Button>())count++;var r=Rect(label,buttons,new Vector2(295,48),new Vector2((count%3-1)*310,62-(count/3)*58));var image=r.gameObject.AddComponent<UnityEngine.UI.Image>();if(panelMaterial)image.material=panelMaterial;image.color=new Color(.13f,.27f,.31f);var b=r.gameObject.AddComponent<UnityEngine.UI.Button>();b.targetGraphic=image;b.onClick.AddListener(()=>{if(game.audioFeedback)game.audioFeedback.Click();action();});var text=Text("Label",r,new Vector2(285,45),Vector2.zero,24);text.text=label;}
+ public void Button(string label,Action action){
+  int count=0;foreach(Transform child in buttons)if(child.gameObject.activeSelf&&child.GetComponent<UnityEngine.UI.Button>())count++;
+  CreateButton(label,buttons,new Vector2(295,52),new Vector2((count%3-1)*310,54-(count/3)*58),24,action);
+ }
+ UnityEngine.UI.Button CreateButton(string label,Transform parent,Vector2 size,Vector2 position,int fontSize,Action action){
+  var r=Rect(label,parent,size,position);var image=r.gameObject.AddComponent<UnityEngine.UI.Image>();
+  if(panelMaterial)image.material=panelMaterial;image.color=new Color(.13f,.27f,.31f);
+  var b=r.gameObject.AddComponent<UnityEngine.UI.Button>();b.targetGraphic=image;
+  b.onClick.AddListener(()=>{if(game.audioFeedback)game.audioFeedback.Click();action();});
+  var text=Text("Label",r,size-new Vector2(16,4),Vector2.zero,fontSize);text.text=label;
+  text.margin=new Vector4(4,2,4,2);text.enableAutoSizing=true;text.fontSizeMin=20;text.fontSizeMax=fontSize;
+  return b;
+ }
  public void Close(){if(game.recognition.Waiting)return;objectPage=-1;if(!game.playing){Menu();return;}StopPanelMotion();panel.gameObject.SetActive(false);InvalidatePlacement();Place();}
  public void Message(string title,string text){Show(title,text);Button("Continue",Close);}
  public void Toast(string text){notice.text=text;toastUntil=Time.unscaledTime+7;}
