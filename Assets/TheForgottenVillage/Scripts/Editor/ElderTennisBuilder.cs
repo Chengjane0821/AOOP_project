@@ -48,7 +48,7 @@ public static class ElderTennisBuilder {
   match.feel=activity.AddComponent<TennisFeedback>();match.feel.match=match;
   match.scoreboard=Text("Scoreboard",activity.transform,new Vector3(0,2.25f,2.5f),new Vector2(2.8f,1.15f),.17f);
   match.instructions=Text("Match instructions",activity.transform,new Vector3(-2,1.6f,.9f),new Vector2(1.2f,1.4f),.105f);
-  match.instructions.text="TABLE TENNIS\nFirst to 5 points wins a game.\nWin 2 games to help the Elder remember.\nReturn after one bounce.\nSwing your paddle to hit.\nHold Grip on a high, descending ball for a smash.\n2 smashes or the hit target tire the Elder.\nDesktop: mouse + F swing; Space = Grip.\nTalk to Elder to restart.";
+  match.instructions.text="TABLE TENNIS\nFirst to 5 points wins a game.\nWin 2 games to help the Elder remember.\nReturn after one bounce.\nSwing your paddle to hit.\nHold Grip on a high, descending ball for a smash.\n2 smashes or the hit target tire the Elder.\nTalk to Elder to restart.";
   match.feedback=Text("Rally result",activity.transform,new Vector3(0,1.7f,1.8f),new Vector2(2.5f,.4f),.22f);
   Box("Player floor marker",activity.transform,new Vector3(0,.005f,-2.05f),new Vector3(.7f,.008f,.5f),true);
   // Keep the original room and its entrance. Expand only structural meshes and relocate furniture.
