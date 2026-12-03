@@ -48,9 +48,8 @@ namespace ForgottenVillage {
                 (session == null ? "0000" : session.Score.ToString("0000")) + " / " + ActiveWorkshopSession.Goal;
             if (time) time.text = (session == null ? 60 : Mathf.CeilToInt((float)session.Remaining)) + "s";
             if (combo) combo.text = session == null ? "0 / x1" : session.Practice ? "UNSCORED" : session.AccuracyPercent + "% / x" + session.Multiplier;
-            if (legend) legend.text = run.IsVR ?
-                "Touch lit targets\nTwo hands for pairs\n\nLean left / right\nLower head to duck\nMenu: pause\n\n900 points / 65% accuracy" :
-                "Mouse L / R: hit\nBoth buttons: pair\n\nA / D: lean\nS: duck\nEsc: pause\n\n900 points / 65% accuracy";
+            if (legend) legend.text =
+                "Touch lit targets\nTwo hands for pairs\n\nLean left / right\nLower head to duck\nMenu: pause\n\n900 points / 65% accuracy";
             if (status) {
                 if (!run.Running) status.text = "GOAL " + ActiveWorkshopSession.Goal + " / BEST " + run.BestScore;
                 else if (run.IsPaused) status.text = "PAUSED / YOUR PATTERN IS WAITING";
@@ -58,7 +57,7 @@ namespace ForgottenVillage {
                 else {
                     string instruction = !active ? "NEXT TARGET..." : cue.IsDodge ?
                         cue.Kind == WorkshopCueKind.DodgeLeft ? "<<< LEAN LEFT" : cue.Kind == WorkshopCueKind.DodgeRight ? "LEAN RIGHT >>>" : "DUCK DOWN vvv" :
-                        cue.Kind == WorkshopCueKind.Double ? (run.IsVR ? "BOTH HANDS" : "BOTH MOUSE BUTTONS") : "HIT THE LIT TARGET";
+                        cue.Kind == WorkshopCueKind.Double ? "BOTH HANDS" : "HIT THE LIT TARGET";
                     status.text = (session.Practice ? "PRACTICE" : "STAGE " + (session.Elapsed < 20 ? 1 : session.Elapsed < 40 ? 2 : 3)) + " / " + instruction;
                 }
             }
