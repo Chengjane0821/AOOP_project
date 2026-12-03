@@ -71,7 +71,7 @@ namespace ForgottenVillage.Editor {
                 Visual("PlanetShield", flash.transform, 1); flash.SetActive(false); defence.flashes[i] = flash.transform;
             }
             defence.status = Label(space, "PLANETARY DEFENCE\n20 THREATS / 5 INTEGRITY", new Vector3(0, 5.05f, 1), new Vector2(7.5f, .95f), .44f);
-            defence.instructions = Label(space, "SELECT enemy ships to fire  |  Desktop: click\nMENU: pause / retry / return to house", new Vector3(0, -1.05f, .7f), new Vector2(7, .6f), .35f);
+            defence.instructions = Label(space, "SELECT enemy ships to fire\nMENU: pause / retry / return to house", new Vector3(0, -1.05f, .7f), new Vector2(7, .6f), .35f);
             var terminal = Point("Room defence terminal", arena.transform, Vector3.zero);
             Control(terminal, defence, "PLAY DEFENCE", new Vector3(-1.6f, 1.2f, .6f), false);
             var icon = Visual("PlanetDetailed", terminal, .3f); icon.transform.localPosition = new Vector3(-1.6f, 1.65f, .6f);

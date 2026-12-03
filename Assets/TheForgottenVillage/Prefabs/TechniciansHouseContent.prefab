@@ -2588,7 +2588,7 @@ GameObject:
   - component: {fileID: 7464297635857381500}
   - component: {fileID: 5001101840792633116}
   m_Layer: 0
-  m_Name: 'SELECT enemy ships to fire  |  Desktop: click'
+  m_Name: 'SELECT enemy ships to fire'
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -2678,7 +2678,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: 'SELECT enemy ships to fire  |  Desktop: click
+  m_text: 'SELECT enemy ships to fire
 
     MENU: pause / retry
     / return to house'
