@@ -30,7 +30,7 @@ namespace ForgottenVillage {
             if (hit.collider.GetComponentInParent<VillageInteractable>()) return;
             var action = hit.collider.GetComponentInParent<VillageAction>();
             if (!action) return;
-            player.game.ui.Prompt("E - " + PromptFor(action));
+            player.game.ui.Prompt(PromptFor(action));
             if (Keyboard.current.eKey.wasPressedThisFrame) action.Use();
         }
 
