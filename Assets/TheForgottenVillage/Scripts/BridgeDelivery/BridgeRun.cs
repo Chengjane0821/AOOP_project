@@ -126,7 +126,7 @@ namespace ForgottenVillage {
                 piece.Deselect(); nearest.Attach(piece);
                 SnapFeedback();
                 if (view) view.Feedback(piece.support ? "SUPPORT FITTED / paired board capacity 3" :
-                    BridgeRules.Spans(piece.length, nearest.requiredLength) ? "BOARD FITTED / press Space or TEST" :
+                    BridgeRules.Spans(piece.length, nearest.requiredLength) ? "BOARD FITTED / select TEST" :
                     "SHORT BOARD / it may collapse under the cart. Try a longer board.");
             } else {
                 piece.ReturnHome();
@@ -205,7 +205,7 @@ namespace ForgottenVillage {
                 house.game.ui.Show("Bridge Delivery / Delivered!", "Your cart made it safely. Continue to the next crossing.");
                 house.game.ui.Button("Next delivery", NextRound);
             } else {
-                house.game.ui.Show("Bridge Delivery / Paused", "The cart and river trial are paused.\nDrag boards; Q / E rotates; Space tests; R returns a selected part.\nVR: grab, rotate and release near the blue outlines.");
+                house.game.ui.Show("Bridge Delivery / Paused", "The cart and river trial are paused.\nVR: grab, rotate and release near the blue outlines.");
                 house.game.ui.Button("Resume", house.game.ui.Close);
                 house.game.ui.Button("Retry delivery", RetryTrial);
             }
