@@ -17,7 +17,7 @@ namespace ForgottenVillage {
             if(game.state.technicianGridWon&&!game.state.technicianMemoryRecovered){Recovery();return;}
             game.ui.Show("Technician / Power-grid emergency",game.state.technicianGridWon?
                 "You brought the workshop back to life. My recovered diagnostic record may help your investigation.\nYou can replay the emergency panel anytime.":
-                "The workshop has gone dark. Help me restore its three circuits.\nSelect A or B, then a machine socket. Keep each load within capacity.\nIf a breaker trips, move loads and RESET. Round 3 needs BACKUP.\nMouse / VR selection, or A/S, 1-5, Space, R and B.");
+                "The workshop has gone dark. Help me restore its three circuits.\nSelect A or B, then a machine socket. Keep each load within capacity.\nIf a breaker trips, move loads and RESET. Round 3 needs BACKUP.\nVR: select the generators, sockets and workshop controls.");
             game.ui.Button("Restore power",run.Begin);
             if(game.state.technicianMemoryRecovered)game.ui.Button("Investigate record",()=>game.ui.ObjectQuest(3));
             game.ui.Button("Maybe later",game.ui.Close);
