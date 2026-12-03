@@ -19,7 +19,7 @@ public class PlaneDreamRun : MonoBehaviour {
  }
  public void Begin(){if(!InDream)return;var g=house.game;state.Reset();reported=false;DistanceTravelled=0;countdown=3;aircraft.ResetFlight();obstacles.ResetPool(Random.Range(1,int.MaxValue));
   for(int i=0;i<scenery.Length;i++)scenery[i].localPosition=sceneryStart[i];
-  g.ui.Close();g.ui.Toast("");g.player.ActivityLocksMovement=true;g.player.ActivityPrompt=g.player.IsVR?"":"A/D: steer | Space: rise | Ctrl: lower | Esc: pause | R: recalibrate";
+  g.ui.Close();g.ui.Toast("");g.player.ActivityLocksMovement=true;g.player.ActivityPrompt="";
   if(!input.Calibrate(g.player))PauseMenu();Refresh();
  }
  void Update(){if(!InDream)return;var g=house.game;
@@ -57,7 +57,7 @@ public class PlaneDreamRun : MonoBehaviour {
  public void Stop(){state.Stop();obstacles.Clear();}
  public void Refresh(){if(!timerLabel||!house||!house.game)return;timerLabel.text=$"ENDLESS SKY   {Mathf.CeilToInt((float)state.Remaining):00}s";if(progressBar){progressBar.fillAmount=state.Progress;progressBar.rectTransform.localScale=new Vector3(state.Progress,1,1);}
   var next=obstacles.Next();statusLabel.text=state.phase==PlaneRunState.Phase.Countdown?"READY  "+Mathf.Max(1,Mathf.CeilToInt(countdown)):state.phase==PlaneRunState.Phase.Flying?(next?next.Pattern.cue:"Fly toward the horizon"):state.phase.ToString().ToUpperInvariant();
-  instructionLabel.text=house.game.player.IsVR?(input.controllerMode?"SEATED CONTROLS\nLeft stick: steer / height\nA: rise   B: lower\nMenu: pause / recalibrate":"BODY CONTROLS\nSmall lift: rise | crouch: lower\nSmall side steps: steer\nA: accessible rise\nMenu: pause / recalibrate") : "A / D: steer\nSpace: rise | Left Ctrl: lower\nEsc: pause | R: recalibrate";
+  instructionLabel.text=input.controllerMode?"SEATED CONTROLS\nLeft stick: steer / height\nA: rise   B: lower\nMenu: pause / recalibrate":"BODY CONTROLS\nSmall lift: rise | crouch: lower\nSmall side steps: steer\nA: accessible rise\nMenu: pause / recalibrate";
  }
 }
 }
