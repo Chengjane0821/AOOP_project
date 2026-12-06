@@ -9,7 +9,7 @@ public class TennisOpponent : MonoBehaviour {
    if(match.RallyActive&&v.z>0){float time=Mathf.Clamp((1.48f-ball.z)/Mathf.Max(.1f,v.z),0,.6f);
     target.x=Mathf.Clamp(ball.x+v.x*time,-.85f,.85f);target.y=Mathf.Clamp(PredictHeight(ball,v,time),.82f,1.8f);
    }
-   // A small error is sampled once per incoming shot, never used for player smash validation.
+   // A small error is sampled once per incoming shot.
    if(observedHits!=match.rules.hits){observedHits=match.rules.hits;error=Random.insideUnitSphere*match.tuning.elderError;}
    target+=error;
   }
