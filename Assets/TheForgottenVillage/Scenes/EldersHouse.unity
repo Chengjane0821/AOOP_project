@@ -4468,22 +4468,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: 'TABLE TENNIS
-
-    First to 5 points wins a game.
-
-    Win 2 games to help
-    the Elder remember.
-
-
-    Swing your paddle to hit.
-
-    Hold Grip on a high,
-    descending ball for a smash.
-
-
-
-    Talk to Elder to restart.'
+  m_text: 'Return 10 shots across 3 chances. Swing after one bounce. Desktop: move the mouse and press F to swing.'
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
   m_sharedMaterial: {fileID: 2180264, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
