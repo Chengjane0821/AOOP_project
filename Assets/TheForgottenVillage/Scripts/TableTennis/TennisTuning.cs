@@ -24,11 +24,6 @@ public class TennisTuning : ScriptableObject {
  [Range(0,.25f)] public float elderError=.045f;
 }
 public static class TennisShots {
- public static bool IsSmash(TennisTuning t,Vector3 ball,Vector3 incoming,Vector3 swing,Vector3 normal){
-  return ball.z<-.05f&&ball.z>-2.2f&&Mathf.Abs(ball.x)<1.05f&&ball.y>=t.smashMinimumHeight&&ball.y<=t.smashMaximumHeight
-   &&incoming.z<0&&incoming.y<=t.smashMaximumRisingSpeed&&swing.magnitude>=t.smashMinimumSwingSpeed
-   &&swing.z>=t.smashMinimumForwardSpeed&&Mathf.Abs(normal.z)>=t.smashMinimumFaceAlignment;
- }
  public static Vector3 ToTarget(Vector3 from,Vector3 target,float duration){return (target-from)/duration-Physics.gravity*(duration*.5f);}
  // Keep one gravity-based trajectory solver for every shot. These dimensions match ElderTennisBuilder.
  public static Vector3 ElderShot(TennisTuning t,Vector3 at,bool serve){
