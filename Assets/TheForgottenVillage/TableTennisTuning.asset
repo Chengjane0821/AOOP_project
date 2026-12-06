@@ -12,7 +12,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: fd85d1da4e1b4757a9f02d74679a76d4, type: 3}
   m_Name: TableTennisTuning
   m_EditorClassIdentifier: 
-  maximumBallSpeed: 9
+  maximumBallSpeed: 7.0
   aimAssist: 0.75
   minimumSwingSpeed: 0.25
   contactCooldown: 0.12
