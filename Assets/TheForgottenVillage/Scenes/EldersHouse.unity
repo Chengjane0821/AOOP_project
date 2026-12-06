@@ -7602,7 +7602,6 @@ MonoBehaviour:
   match: {fileID: 1730694843}
   audioSource: {fileID: 0}
   hitClip: {fileID: 0}
-  smashClip: {fileID: 0}
   bounceClip: {fileID: 0}
 --- !u!114 &1730694845
 MonoBehaviour:
