@@ -25,7 +25,7 @@ MonoBehaviour:
   smashMinimumFaceAlignment: 0.35
   elderServeHeight: 0.98
   elderServeArcHeight: 0.18
-  elderServeSpeed: 5.5
+  elderServeSpeed: 3.2
   elderReturnArcHeight: 0.2
   elderReturnSpeed: 5
   netClearance: 0.04
