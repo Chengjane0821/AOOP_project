@@ -21,7 +21,7 @@ public class TennisTuning : ScriptableObject {
  [Range(.01f,.2f)] public float netClearance=.04f;
  [Header("Elder movement")]
  public float elderSpeed=2.8f, elderReactionTime=.12f;
- [Range(0,.25f)] public float elderError=.045f;
+ [Range(0,.25f)] public float elderError=.015f;
 }
 public static class TennisShots {
  public static Vector3 ToTarget(Vector3 from,Vector3 target,float duration){return (target-from)/duration-Physics.gravity*(duration*.5f);}
