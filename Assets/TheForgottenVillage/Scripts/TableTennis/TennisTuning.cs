@@ -3,7 +3,7 @@ namespace ForgottenVillage {
 [CreateAssetMenu(menuName="Forgotten Village/Table tennis tuning")]
 public class TennisTuning : ScriptableObject {
  [Header("Ball and normal hits")]
- [Range(3,12)] public float maximumBallSpeed=9;
+ [Range(3,12)] public float maximumBallSpeed=7;
  [Range(0,1)] public float aimAssist=.75f;
  public float minimumSwingSpeed=.25f, contactCooldown=.12f, rallyTimeout=15;
  [Header("Elder shots (metres and metres/second)")]
