@@ -20,7 +20,7 @@ public class TennisBall : MonoBehaviour {
   var start=p.transform.InverseTransformPoint(swept?previous:Body.position);
   start+=p.transform.InverseTransformVector(p.velocity*Time.fixedDeltaTime);
   var end=p.transform.InverseTransformPoint(Body.position+Body.linearVelocity*Time.fixedDeltaTime);
-  var box=p.GetComponent<BoxCollider>();var bounds=new Bounds(box.center,box.size+Vector3.one*Radius*2);
+  var box=p.GetComponent<BoxCollider>();var bounds=new Bounds(box.center,box.size+Vector3.one*(Radius+(p.player?.025f:0))*2);
   var delta=end-start;bool inside=bounds.Contains(start)||bounds.Contains(end);
   if(inside||(delta.sqrMagnitude>.000001f&&bounds.IntersectRay(new Ray(start,delta.normalized),out float distance)&&distance<=delta.magnitude))TryHit(p);
  }
