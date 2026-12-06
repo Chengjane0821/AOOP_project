@@ -77633,3 +77633,76 @@ Unity.Relay.Editor.RelayService/<>c__DisplayClass129_0:<SetupProcessMonitoring>b
 Unity.AI.Toolkit.EditorTask/<>c__DisplayClass21_0:<DelayCall>b__0 () (at ./Library/PackageCache/com.unity.ai.assistant@890548b66362/Modules/Unity.AI.Toolkit.Async/EditorTask.cs:375)
 UnityEditor.EditorApplication:Internal_CallUpdateFunctions ()
 
+2026-12-05T05:37:00 Exception CommandInvokationFailure: Gradle build failed. 
+C:\Program Files\Unity\Hub\Editor\6000.0.80f1\Editor\Data\PlaybackEngines\AndroidPlayer\OpenJDK\bin\java.exe -classpath "C:\Program Files\Unity\Hub\Editor\6000.0.80f1\Editor\Data\PlaybackEngines\AndroidPlayer\Tools\gradle\lib\gradle-launcher-9.1.0.jar" org.gradle.launcher.GradleMain "-Dorg.gradle.jvmargs=-Xmx4096m" "--stop" 
+
+Environment Variables:
+installdir = C:\synopsys\Hspice_D-2010.03-SP2
+USERDOMAIN = CCY
+EFC_12612_1592913036 = 1
+ProgramFiles = C:\Program Files
+TMP = C:\Users\ccy08\AppData\Local\Temp
+PROCESSOR_ARCHITECTURE = AMD64
+EFC_12612_2946480783 = 1
+PROCESSOR_REVISION = aa04
+OneDriveConsumer = C:\Users\ccy08\OneDrive
+OS = Windows_NT
+CHROME_CRASHPAD_PIPE_NAME = \\.\pipe\crashpad_2940_ORRLRNEIBXSKKSDP
+EFC_12612_344590478 = 1
+PROCESSOR_IDENTIFIER = Intel64 Family 6 Model 170 Stepping 4, GenuineIntel
+ProgramW6432 = C:\Program Files
+USERPROFILE = C:\Users\ccy08
+JAVA_HOME = C:\Program Files\Unity\Hub\Editor\6000.0.80f1\Editor\Data\PlaybackEngines\AndroidPlayer\OpenJDK
+CommonProgramFiles = C:\Program Files\Common Files
+DriverData = C:\Windows\System32\Drivers\DriverData
+ComSpec = C:\WINDOWS\system32\cmd.exe
+PSModulePath = C:\Program Files\WindowsPowerShell\Modules;C:\WINDOWS\system32\WindowsPowerShell\v1.0\Modules
+ANDROID_NDK_ROOT = C:\Program Files\Unity\Hub\Editor\6000.0.80f1\Editor\Data\PlaybackEngines\AndroidPlayer\NDK
+SystemRoot = C:\WINDOWS
+LM_LICENSE_FILE = 27000@localhost;C:\synopsys\Hspice_D-2010.03-SP2\license.dat
+NUMBER_OF_PROCESSORS = 22
+FLEXLM_BATCH = 1
+TEMP = C:\Users\ccy08\AppData\Local\Temp
+Path = C:\WINDOWS\system32;C:\WINDOWS;C:\WINDOWS\System32\Wbem;C:\WINDOWS\System32\WindowsPowerShell\v1.0\;C:\WINDOWS\System32\OpenSSH\;C:\Program Files\MATLAB\R2024b\runtime\win64;C:\Program Files\MATLAB\R2024b\bin;C:\Program Files\Git\cmd;C:\Program Files\Microsoft SQL Server\170\Tools\Binn\;C:\Program Files\dotnet\;C:\Program Files\nodejs\;C:\Users\ccy08\.local\bin;C:\Users\ccy08\AppData\Local\Microsoft\WindowsApps;C:\Users\ccy08\AppData\Local\Programs\Microsoft VS Code\bin;C:\msys64\usr\bin;C:\msys64\mingw64\bin;C:\Users\ccy08\AppData\Local\Unity\bin;C:\Users\ccy08\AppData\Local\GitHubDesktop\bin;C:\Users\ccy08\.dotnet\tools;C:\Users\ccy08\AppData\Local\Programs\Microsoft VS Code\bin\copilot-shim;C:\Users\ccy08\AppData\Roaming\npm
+USERNAME = ccy08
+COMPUTERNAME = CCY
+PATHEXT = .COM;.EXE;.BAT;.CMD;.VBS;.VBE;.JS;.JSE;.WSF;.WSH;.MSC
+ALLUSERSPROFILE = C:\ProgramData
+SystemDrive = C:
+windir = C:\WINDOWS
+installdir_D-2010.03-SP2 = C:\synopsys\Hspice_D-2010.03-SP2
+ZES_ENABLE_SYSMAN = 1
+PUBLIC = C:\Users\Public
+CommonProgramFiles(x86) = C:\Program Files (x86)\Common Files
+APPDATA = C:\Users\ccy08\AppData\Roaming
+OneDrive = C:\Users\ccy08\OneDrive
+PROCESSOR_LEVEL = 6
+CommonProgramW6432 = C:\Program Files\Common Files
+ProgramFiles(x86) = C:\Program Files (x86)
+SESSIONNAME = Console
+EFC_12612_4126798990 = 1
+LOGONSERVER = \\CCY
+LOCALAPPDATA = C:\Users\ccy08\AppData\Local
+HOMEPATH = \Users\ccy08
+HOMEDRIVE = C:
+USERDOMAIN_ROAMINGPROFILE = CCY
+ProgramData = C:\ProgramData
+
+
+stderr[
+
+]
+stdout[
+
+]
+exit code: -1073741502
+UnityEditor.Android.Command.WaitForProgramToRun (UnityEditor.Utils.Program p, UnityEditor.Android.Command+WaitingForProcessToExit waitingForProcessToExit, System.String errorMsg) (at /home/bokken/build/output/unity/unity/PlatformDependent/AndroidPlayer/Editor/Managed/Android/Command.cs:221)
+UnityEditor.Android.Command.Run (System.Diagnostics.ProcessStartInfo psi, UnityEditor.Android.Command+WaitingForProcessToExit waitingForProcessToExit, System.String errorMsg) (at /home/bokken/build/output/unity/unity/PlatformDependent/AndroidPlayer/Editor/Managed/Android/Command.cs:159)
+UnityEditor.Android.Command.Run (System.String command, System.String args, System.String workingdir, UnityEditor.Android.Command+WaitingForProcessToExit waitingForProcessToExit, System.String errorMsg, System.Text.Encoding inputEncoding) (at /home/bokken/build/output/unity/unity/PlatformDependent/AndroidPlayer/Editor/Managed/Android/Command.cs:117)
+UnityEditor.Android.AndroidJavaTools.RunJava (System.String args, System.String workingdir, System.Action`1[T] progress, System.String error) (at /home/bokken/build/output/unity/unity/PlatformDependent/AndroidPlayer/Editor/Managed/Android/AndroidJavaTools.cs:115)
+UnityEditor.Android.GradleWrapper.Run (UnityEditor.Android.AndroidJavaTools javaTools, Unity.Android.Gradle.AndroidGradle androidGradle, System.String workingdir, System.String task, System.String[] extraArguments, System.Action`1[T] progress) (at /home/bokken/build/output/unity/unity/PlatformDependent/AndroidPlayer/Editor/Managed/Android/Gradle.cs:227)
+Rethrow as GradleInvokationException: Gradle build failed
+UnityEditor.Android.GradleWrapper.Run (UnityEditor.Android.AndroidJavaTools javaTools, Unity.Android.Gradle.AndroidGradle androidGradle, System.String workingdir, System.String task, System.String[] extraArguments, System.Action`1[T] progress) (at /home/bokken/build/output/unity/unity/PlatformDependent/AndroidPlayer/Editor/Managed/Android/Gradle.cs:232)
+UnityEditor.Android.GradleWrapper.CleanupGradle () (at /home/bokken/build/output/unity/unity/PlatformDependent/AndroidPlayer/Editor/Managed/Android/Gradle.cs:191)
+UnityEditor.EditorApplication.Internal_EditorApplicationQuit () (at <15bb73cbe4984c7e86e71673213f0881>:0)
+
