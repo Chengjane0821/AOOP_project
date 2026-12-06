@@ -22,8 +22,7 @@ public class TennisPaddle : MonoBehaviour {
    }
   } else {
    TrackingValid=true;
-   // Mouse motion physically moves a simulated paddle; Space only holds Grip.
-   var mouse=Mouse.current;var key=Keyboard.current;Grip=key!=null&&key.spaceKey.isPressed;
+   var mouse=Mouse.current;var key=Keyboard.current;
    if(mouse!=null){var delta=mouse.delta.ReadValue();desktopOffset+=new Vector2(delta.x,delta.y)*.003f;desktopOffset.x=Mathf.Clamp(desktopOffset.x,-.85f,.85f);desktopOffset.y=Mathf.Clamp(desktopOffset.y,-.2f,.9f);}
    target=match.transform.TransformPoint(new Vector3(desktopOffset.x,1.05f+desktopOffset.y,-1.25f));
    float push=key!=null&&key.fKey.isPressed?.38f:0;target+=match.transform.forward*push;
