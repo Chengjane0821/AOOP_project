@@ -40,7 +40,6 @@ public class ElderTennis : MonoBehaviour {
   bool player=paddle.player;
   // A return is allowed only after one bounce on the receiver's half.
   if(player==lastPlayer)return false;
-  if(!player&&rules.elderMustMiss)return false;
   var at=transform.InverseTransformPoint(worldPosition);var incoming=transform.InverseTransformDirection(worldIncoming);
   var swing=transform.InverseTransformDirection(paddle.VelocityAt(worldPosition));var normal=transform.InverseTransformDirection(paddle.transform.forward);
   if(player&&swing.magnitude<tuning.minimumSwingSpeed)return false;
