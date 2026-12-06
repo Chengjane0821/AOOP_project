@@ -12,7 +12,6 @@ public class TennisOpponent : MonoBehaviour {
    // A small error is sampled once per incoming shot, never used for player smash validation.
    if(observedHits!=match.rules.hits){observedHits=match.rules.hits;error=Random.insideUnitSphere*match.tuning.elderError;}
    target+=error;
-   if(match.rules.elderMustMiss){target.x=1.35f;target.y=.48f;}
   }
   var next=Vector3.MoveTowards(paddle.transform.position,frame.TransformPoint(target),match.tuning.elderSpeed*Time.fixedDeltaTime);
   paddle.MoveAI(next,frame.rotation);
