@@ -17,12 +17,6 @@ MonoBehaviour:
   minimumSwingSpeed: 0.12
   contactCooldown: 0.12
   rallyTimeout: 15
-  smashMinimumHeight: 1.08
-  smashMaximumHeight: 2.1
-  smashMinimumSwingSpeed: 1.5
-  smashMinimumForwardSpeed: 0.6
-  smashMaximumRisingSpeed: 0.6
-  smashMinimumFaceAlignment: 0.35
   elderServeHeight: 0.98
   elderServeArcHeight: 0.18
   elderServeSpeed: 3.2
