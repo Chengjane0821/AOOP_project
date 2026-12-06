@@ -47,7 +47,7 @@ public static class TennisShots {
   float lift=Mathf.Max(0,height-Mathf.Lerp(at.y,target.y,fraction));
   return Mathf.Sqrt(2*lift/(gravity*fraction*(1-fraction)));
  }
- public static Vector3 PlayerReturn(TennisTuning t,Vector3 at,Vector3 incoming,Vector3 swing,Vector3 normal,bool smash){
+ public static Vector3 PlayerReturn(TennisTuning t,Vector3 at,Vector3 incoming,Vector3 swing,Vector3 normal){
   if(Vector3.Dot(normal,swing-incoming)<0)normal=-normal;
   var reflected=incoming+normal*(2*Mathf.Max(.3f,Vector3.Dot(swing-incoming,normal)));
   float side=Mathf.Clamp(swing.x*.18f+normal.x*.35f,-.55f,.55f);
