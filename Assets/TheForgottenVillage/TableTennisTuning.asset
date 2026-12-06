@@ -27,7 +27,7 @@ MonoBehaviour:
   elderServeArcHeight: 0.18
   elderServeSpeed: 3.2
   elderReturnArcHeight: 0.2
-  elderReturnSpeed: 5
+  elderReturnSpeed: 3.2
   netClearance: 0.04
   elderSpeed: 2.8
   elderReactionTime: 0.12
