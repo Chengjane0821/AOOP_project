@@ -28,10 +28,10 @@ namespace ForgottenVillage.Editor {
  static IEnumerable<object> Transition(VillageGame g){float end=Time.realtimeSinceStartup+30;while(g.transitions.Busy){if(Time.realtimeSinceStartup>end)throw new Exception("Scene transition timed out");yield return null;}yield return null;}
  static void Button(VillageGame g,string name){var b=g.ui.buttons.GetComponentsInChildren<UnityEngine.UI.Button>().First(x=>x.gameObject.activeSelf&&x.name==name);b.onClick.Invoke();}
  static void Serve(ElderTennis t){typeof(ElderTennis).GetMethod("Serve",BindingFlags.Instance|BindingFlags.NonPublic).Invoke(t,null);}
- static void ContactFixture(ElderTennis t,bool grip,float height){
+ static void ContactFixture(ElderTennis t,float height){
   Serve(t);t.playerPaddle.enabled=false;
   var p=t.transform.TransformPoint(new Vector3(0,height,-1.25f));var rb=t.playerPaddle.GetComponent<Rigidbody>();rb.position=p-Vector3.forward*.04f;rb.rotation=t.transform.rotation;
-  t.playerPaddle.MoveAI(p,t.transform.rotation);typeof(TennisPaddle).GetProperty("Grip").SetValue(t.playerPaddle,grip);
+  t.playerPaddle.MoveAI(p,t.transform.rotation);
   t.TableBounce(t.transform.TransformPoint(new Vector3(0,.78f,-.8f)));
   t.ball.Serve(p+Vector3.forward*.08f,new Vector3(0,-.5f,-3));Physics.SyncTransforms();
  }
