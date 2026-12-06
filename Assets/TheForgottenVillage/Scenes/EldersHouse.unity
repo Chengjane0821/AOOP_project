@@ -7584,15 +7584,8 @@ MonoBehaviour:
   photograph: {fileID: 2078956335}
   rules:
     phase: 0
-    playerGames: 0
-    elderGames: 0
-    playerPoints: 0
-    elderPoints: 0
-    threshold: 0
-    gameHits: 0
-    rallyHits: 0
-    smashes: 0
-    elderMustMiss: 0
+    hits: 0
+    remaining: 3
   feel: {fileID: 1730694844}
 --- !u!114 &1730694844
 MonoBehaviour:
