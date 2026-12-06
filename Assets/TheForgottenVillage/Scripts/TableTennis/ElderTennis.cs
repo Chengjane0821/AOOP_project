@@ -47,7 +47,9 @@ public class ElderTennis : MonoBehaviour {
   if(player&&at.z>=0)return false;
   if(!player&&at.z<=0)return false;
   Vector3 outgoing=player?TennisShots.PlayerReturn(tuning,at,incoming,swing,normal,smash):TennisShots.ElderShot(tuning,at,false);
-  if(!rules.Contact(player,smash))return false;lastPlayer=player;landed=false;bounces=0;rallyTime=0;
+  if(player)rules.PlayerHit();
+  if(rules.phase==TennisRules.Phase.Won){FinishChallenge();return true;}
+  lastPlayer=player;landed=false;bounces=0;rallyTime=0;
   ball.Strike(transform.TransformDirection(Vector3.ClampMagnitude(outgoing,tuning.maximumBallSpeed)));
   if(smash)Feedback("SMASH!  "+rules.smashes+" / 2",1.4f);
   if(feel)feel.Hit(player,smash);return true;
