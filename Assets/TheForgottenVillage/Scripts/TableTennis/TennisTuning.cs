@@ -5,7 +5,7 @@ public class TennisTuning : ScriptableObject {
  [Header("Ball and normal hits")]
  [Range(3,12)] public float maximumBallSpeed=7;
  [Range(0,1)] public float aimAssist=1f;
- public float minimumSwingSpeed=.25f, contactCooldown=.12f, rallyTimeout=15;
+ public float minimumSwingSpeed=.12f, contactCooldown=.12f, rallyTimeout=15;
  [Header("Elder shots (metres and metres/second)")]
  [Tooltip("Ball centre height above the activity origin; tabletop is 0.76 m high.")]
  [Range(.82f,1.2f)] public float elderServeHeight=.98f;
