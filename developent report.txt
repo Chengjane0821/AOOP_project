@@ -225,3 +225,8 @@ ddc2c7d1 test(defence): synchronize synthetic pointer with the moving target inp
 996251a4 fix(save): retry transient Windows atomic replacement locks without losing backups
 
 Git history retained; no force-push or new branch. Final push status is reported in the conversation after verification.
+
+2026-12-06 — Elder’s House beginner table tennis challenge
+Three chances share a ten-hit total. Only a valid player paddle return counts. The tenth return ends the challenge immediately. A player miss consumes a chance. An Elder fault triggers a fresh serve without consuming a chance. Retry resets both counters. Removed games, points, forced Elder losses and grip smashes.
+Quest hand pose and desktop mouse/F swings use the existing contact path. The overlap sweep has an extra 2.5 cm of player tolerance, assisted returns target the Elder side, and serve/return target speeds are now 3.2 m/s. The courtside board tracks hits and chances, with feedback beside the court. Memory acknowledgment unlocks the photograph. Inspection awards Clue #1 through the existing journal, tracker and save flow.
+Verification: Unity 6000.0.80f1, ForgottenVillage.Tests.TennisTests, 12 Edit Mode cases passed, zero failures or skips. Cases cover accumulated hits, failure and reset, shot speed, net clearance, clue gates, save migration and persistence. A standalone C# probe using the actual TennisRules also passed first-, second- and third-chance wins (including 3+4+3), Elder fault, repeated fault, loss and retry. Runtime and Editor compilation passed. Physical Quest feel, human desktop play and end-to-end Play Mode interaction were not verified in this run.

@@ -79,8 +79,19 @@ public class ElderTennis : MonoBehaviour {
  }
  public void Memory(){if(!game||!game.state.elderTennisWon)return;game.ui.Show("Challenge Complete! — Wait... I remember!","There was another person living here. We used to play table tennis together.\nThey kept asking about memories and strange experiments.\nI remember an old photograph... someone's face was scratched out.\nPlease take a look. Perhaps it will help you discover what happened.");game.ui.Button("Look at the photograph",()=>{game.state.elderMemoryRecovered=true;game.Commit();RefreshEvidence();game.ui.Close();game.ui.Toast("Inspect the photograph beside the table to collect Clue #1.");});}
  public void RefreshEvidence(){if(photograph&&game)photograph.SetActive(game.state.elderTennisWon&&game.state.elderMemoryRecovered);}
+ static TMP_FontAsset scoreFont;
+ bool localizedScore;
+ void Start(){
+  if(!scoreboard)return;
+  foreach(var family in new[]{"Noto Sans CJK TC","Microsoft JhengHei","Noto Sans CJK SC"}){
+   if(!scoreFont)scoreFont=TMP_FontAsset.CreateFontAsset(family,"Regular");
+   if(!scoreFont)continue;
+   scoreboard.font=scoreFont;localizedScore=true;break;
+  }
+  RefreshScore();
+ }
  void RefreshScore(){
-  if(scoreboard)scoreboard.text=$"ELDER'S TABLE TENNIS\nSuccessful hits: {rules.hits} / {TennisRules.Goal}\nChances left: {rules.remaining} / {TennisRules.Chances}";
+  if(scoreboard)scoreboard.text=$"ELDER'S TABLE TENNIS\n{(localizedScore?"成功擊球：":"Successful hits: ")}{rules.hits} / {TennisRules.Goal}\n{(localizedScore?"剩餘機會：":"Chances left: ")}{rules.remaining} / {TennisRules.Chances}";
  }
  public void Feedback(string text,float seconds){if(feedback)feedback.text=text;feedbackTime=seconds;}
  void OnDisable(){Running=false;if(game&&game.player)game.player.ActivityLocksMovement=false;if(playerPaddle)playerPaddle.gameObject.SetActive(false);}

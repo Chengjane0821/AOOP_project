@@ -49,7 +49,7 @@ public static class ElderTennisBuilder {
   match.scoreboard=Text("Scoreboard",activity.transform,new Vector3(0,2.25f,2.5f),new Vector2(2.8f,1.15f),.17f);
   match.instructions=Text("Match instructions",activity.transform,new Vector3(-2,1.6f,.9f),new Vector2(1.2f,1.4f),.105f);
   match.instructions.text="Return 10 shots across 3 chances. Swing after one bounce. Desktop: move the mouse and press F to swing.";
-  match.feedback=Text("Rally result",activity.transform,new Vector3(0,1.7f,1.8f),new Vector2(2.5f,.4f),.22f);
+  match.feedback=Text("Rally result",activity.transform,new Vector3(1.85f,1.85f,1.8f),new Vector2(2.5f,.4f),.22f);
   Box("Player floor marker",activity.transform,new Vector3(0,.005f,-2.05f),new Vector3(.7f,.008f,.5f),true);
   // Keep the original room and its entrance. Expand only structural meshes and relocate furniture.
   ExpandRoom(house,activity.transform);
