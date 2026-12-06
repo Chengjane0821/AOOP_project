@@ -44,7 +44,7 @@ public class ElderTennis : MonoBehaviour {
   var swing=transform.InverseTransformDirection(paddle.VelocityAt(worldPosition));var normal=transform.InverseTransformDirection(paddle.transform.forward);
   if(player&&swing.magnitude<tuning.minimumSwingSpeed)return false;
   if(!landed||bounces!=1)return false;
-  if(player&&(at.z>=0||Vector3.Dot(swing-incoming,normal)*normal.z<=0))return false;
+  if(player&&at.z>=0)return false;
   if(!player&&at.z<=0)return false;
   Vector3 outgoing=player?TennisShots.PlayerReturn(tuning,at,incoming,swing,normal,smash):TennisShots.ElderShot(tuning,at,false);
   if(!rules.Contact(player,smash))return false;lastPlayer=player;landed=false;bounces=0;rallyTime=0;
