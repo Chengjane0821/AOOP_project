@@ -6,7 +6,7 @@ namespace ForgottenVillage {
 public class TennisPaddle : MonoBehaviour {
  public ElderTennis match; public bool player; public XRNode hand=XRNode.RightHand;
  public Vector3 gripOffset=new Vector3(0,0,.14f), rotationOffset=Vector3.zero;
- public float maxTrackingSpeed=12; public Vector3 velocity {get;private set;} public bool Grip {get;private set;}
+ public float maxTrackingSpeed=12; public Vector3 velocity {get;private set;}
  public bool TrackingValid {get;private set;}
  Rigidbody body; Vector3 target,previous; Quaternion orientation,previousRotation; Vector3 angularVelocity; bool initialized;
  void Awake(){body=GetComponent<Rigidbody>();body.isKinematic=true;body.interpolation=RigidbodyInterpolation.Interpolate;body.collisionDetectionMode=CollisionDetectionMode.ContinuousSpeculative;target=previous=transform.position;orientation=transform.rotation;}
