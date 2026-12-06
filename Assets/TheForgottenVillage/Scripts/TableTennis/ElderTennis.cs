@@ -29,7 +29,6 @@ public class ElderTennis : MonoBehaviour {
   if(paused){if(scoreboard)scoreboard.text="PAUSED\nClose the menu / restore controller tracking";return;}
   timer-=Time.deltaTime;
   if(rules.phase==TennisRules.Phase.Countdown&&timer<=0)Serve();
-  else if(rules.phase==TennisRules.Phase.GameOver&&timer<=0){rules.BeginGame();timer=3;}
   else if(rules.phase==TennisRules.Phase.Rally){rallyTime+=Time.deltaTime;if(rallyTime>tuning.rallyTimeout)BallOut();}
   RefreshScore();
  }
