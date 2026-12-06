@@ -15,7 +15,6 @@ public class TennisPaddle : MonoBehaviour {
   if(p.IsVR){
    // Read the same tracking-space poses used by XRI; transform through the camera offset.
    var device=InputDevices.GetDeviceAtXRNode(hand);
-   Grip=device.TryGetFeatureValue(UnityEngine.XR.CommonUsages.gripButton,out bool grip)&&grip;
    TrackingValid=false;
    if(!device.TryGetFeatureValue(UnityEngine.XR.CommonUsages.isTracked,out bool valid)||!valid){initialized=false;return;}
    if(device.TryGetFeatureValue(UnityEngine.XR.CommonUsages.devicePosition,out var pos)&&device.TryGetFeatureValue(UnityEngine.XR.CommonUsages.deviceRotation,out var rot)){
