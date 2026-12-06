@@ -15,9 +15,7 @@ public class TennisTests {
   Assert.AreEqual(TennisRules.Phase.Lost,r.phase);Assert.AreEqual(3,r.hits);
   r.BeginMatch();Assert.AreEqual(0,r.hits);Assert.AreEqual(3,r.remaining);
  }
- [Test] public void ShotSpeedCannotExceedConfiguredCap(){var t=ScriptableObject.CreateInstance<TennisTuning>();var shot=TennisShots.PlayerReturn(t,new Vector3(0,1.5f,-1),Vector3.back*20,Vector3.forward*100,Vector3.forward,true);Assert.LessOrEqual(shot.magnitude,t.maximumBallSpeed+.001f);Object.DestroyImmediate(t);}
- [TestCase(-1.2f,1.1f)] [TestCase(-2.1f,1.6f)] [TestCase(-.4f,2f)]
- public void ValidSmashClearsNetAndLandsOnOpponentTable(float z,float y){var t=ScriptableObject.CreateInstance<TennisTuning>();var at=new Vector3(0,y,z);var velocity=TennisShots.PlayerReturn(t,at,new Vector3(0,-1,-3),new Vector3(0,0,2),Vector3.forward,true);float netTime=-z/velocity.z;var net=at+velocity*netTime+Physics.gravity*(netTime*netTime*.5f);Assert.Greater(net.y,.9325f);var landing=at+velocity*.45f+Physics.gravity*(.45f*.45f*.5f);Assert.That(landing.z,Is.InRange(.1f,1.37f));Assert.That(landing.y,Is.EqualTo(.79f).Within(.001f));Object.DestroyImmediate(t);}
+ [Test] public void ShotSpeedCannotExceedConfiguredCap(){var t=ScriptableObject.CreateInstance<TennisTuning>();var shot=TennisShots.PlayerReturn(t,new Vector3(0,1.5f,-1),Vector3.back*20,Vector3.forward*100,Vector3.forward);Assert.LessOrEqual(shot.magnitude,t.maximumBallSpeed+.001f);Object.DestroyImmediate(t);}
  [TestCase(true,0,.98f,1.15f)]
  [TestCase(false,-.85f,.82f,1.48f)]
  [TestCase(false,0,1.05f,1.48f)]
