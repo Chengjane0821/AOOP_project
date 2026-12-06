@@ -46,13 +46,13 @@ public class ElderTennis : MonoBehaviour {
   if(!landed||bounces!=1)return false;
   if(player&&at.z>=0)return false;
   if(!player&&at.z<=0)return false;
-  Vector3 outgoing=player?TennisShots.PlayerReturn(tuning,at,incoming,swing,normal,smash):TennisShots.ElderShot(tuning,at,false);
+  Vector3 outgoing=player?TennisShots.PlayerReturn(tuning,at,incoming,swing,normal):TennisShots.ElderShot(tuning,at,false);
   if(player)rules.PlayerHit();
   if(rules.phase==TennisRules.Phase.Won){FinishChallenge();return true;}
   lastPlayer=player;landed=false;bounces=0;rallyTime=0;
   ball.Strike(transform.TransformDirection(Vector3.ClampMagnitude(outgoing,tuning.maximumBallSpeed)));
   if(player)Feedback("Nice Hit!",1.4f);
-  if(feel)feel.Hit(player,smash);return true;
+  if(feel)feel.Hit(player);return true;
  }
  public TennisFeedback feel;
  public void TableBounce(Vector3 position){if(!RallyActive)return;bool onPlayerSide=transform.InverseTransformPoint(position).z<0;
