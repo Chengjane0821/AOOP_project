@@ -14,7 +14,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   maximumBallSpeed: 7.0
   aimAssist: 1.0
-  minimumSwingSpeed: 0.25
+  minimumSwingSpeed: 0.12
   contactCooldown: 0.12
   rallyTimeout: 15
   smashMinimumHeight: 1.08
