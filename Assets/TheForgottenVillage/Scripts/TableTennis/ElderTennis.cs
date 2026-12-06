@@ -51,7 +51,7 @@ public class ElderTennis : MonoBehaviour {
   if(rules.phase==TennisRules.Phase.Won){FinishChallenge();return true;}
   lastPlayer=player;landed=false;bounces=0;rallyTime=0;
   ball.Strike(transform.TransformDirection(Vector3.ClampMagnitude(outgoing,tuning.maximumBallSpeed)));
-  if(smash)Feedback("SMASH!  "+rules.smashes+" / 2",1.4f);
+  if(player)Feedback("Nice Hit!",1.4f);
   if(feel)feel.Hit(player,smash);return true;
  }
  public TennisFeedback feel;
