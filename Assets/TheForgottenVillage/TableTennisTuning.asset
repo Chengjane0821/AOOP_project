@@ -31,4 +31,4 @@ MonoBehaviour:
   netClearance: 0.04
   elderSpeed: 2.8
   elderReactionTime: 0.12
-  elderError: 0.045
+  elderError: 0.015
