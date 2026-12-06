@@ -77,7 +77,7 @@ public class ElderTennis : MonoBehaviour {
   }
   RefreshScore();
  }
- public void Memory(){if(!game||!game.state.elderTennisWon)return;game.ui.Show("MATCH WON — Wait... I remember!","There was another person living here. We used to play table tennis together.\nThey kept asking about memories and strange experiments.\nI remember an old photograph... someone's face was scratched out.\nPlease take a look. Perhaps it will help you discover what happened.");game.ui.Button("Look at the photograph",()=>{game.state.elderMemoryRecovered=true;game.Commit();RefreshEvidence();game.ui.Close();game.ui.Toast("Inspect the photograph beside the table to collect Clue #1.");});}
+ public void Memory(){if(!game||!game.state.elderTennisWon)return;game.ui.Show("Challenge Complete! — Wait... I remember!","There was another person living here. We used to play table tennis together.\nThey kept asking about memories and strange experiments.\nI remember an old photograph... someone's face was scratched out.\nPlease take a look. Perhaps it will help you discover what happened.");game.ui.Button("Look at the photograph",()=>{game.state.elderMemoryRecovered=true;game.Commit();RefreshEvidence();game.ui.Close();game.ui.Toast("Inspect the photograph beside the table to collect Clue #1.");});}
  public void RefreshEvidence(){if(photograph&&game)photograph.SetActive(game.state.elderTennisWon&&game.state.elderMemoryRecovered);}
  void RefreshScore(){
   if(scoreboard)scoreboard.text=$"ELDER'S TABLE TENNIS\nSuccessful hits: {rules.hits} / {TennisRules.Goal}\nChances left: {rules.remaining} / {TennisRules.Chances}";
