@@ -13,7 +13,7 @@ MonoBehaviour:
   m_Name: TableTennisTuning
   m_EditorClassIdentifier: 
   maximumBallSpeed: 7.0
-  aimAssist: 0.75
+  aimAssist: 1.0
   minimumSwingSpeed: 0.25
   contactCooldown: 0.12
   rallyTimeout: 15
