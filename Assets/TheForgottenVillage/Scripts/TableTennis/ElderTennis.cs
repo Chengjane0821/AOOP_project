@@ -13,7 +13,7 @@ public class ElderTennis : MonoBehaviour {
  public void Bind(VillageGame value){game=value;playerPaddle.match=this;elderPaddle.match=this;ball.match=this;RefreshEvidence();ball.Park(transform.TransformPoint(new Vector3(0,1.2f,0)));RefreshScore();}
  public void Offer(){if(!game)return;if(Running){game.ui.Show("Table tennis","Continue your match or start again with a fresh score.");game.ui.Button("Resume",game.ui.Close);game.ui.Button("Restart match",StartMatch);game.ui.Button("Leave table",StopMatch);return;}
   if(game.state.elderTennisWon&&!game.state.elderMemoryRecovered){Memory();return;}
-  game.ui.Show("Village Elder",game.state.elderTennisWon?"I remember our missing friend. Please inspect the scratched photograph. We can also play another match.":"Ah... a visitor? I can barely remember anything anymore.\nSomething happened last night, but my memories are confused.\nI used to love table tennis. Maybe a match will bring something back.\nBeat me, and perhaps I'll remember our missing villager.");
+  game.ui.Show("Village Elder",game.state.elderTennisWon?"I remember our missing friend. Please inspect the scratched photograph. We can also play another match.":"Ah... a visitor? I can barely remember anything anymore.\nSomething happened last night, but my memories are confused.\nI used to love table tennis. Maybe a match will bring something back.\nReturn ten shots in three chances, and perhaps I'll remember our missing villager.");
   game.ui.Button("Let's play!",StartMatch);game.ui.Button("Maybe later",game.ui.Close);
   game.ui.Button(playerPaddle.hand==XRNode.RightHand?"Use left hand":"Use right hand",()=>{playerPaddle.hand=playerPaddle.hand==XRNode.RightHand?XRNode.LeftHand:XRNode.RightHand;Offer();});
  }
