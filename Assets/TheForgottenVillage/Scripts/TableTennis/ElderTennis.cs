@@ -62,12 +62,19 @@ public class ElderTennis : MonoBehaviour {
  }
  public void NetFault(){if(RallyActive){Feedback("NET",1);EndRally(!lastPlayer);}}
  public void BallOut(){if(RallyActive)EndRally(landed?lastPlayer:!lastPlayer);}
- void EndRally(bool playerWon){if(!RallyActive)return;rules.Fault(playerWon);ball.Park(ball.Body.position);timer=3;
-  string result=playerWon?"Point to you":"Point to Elder";
-  if(rules.phase==TennisRules.Phase.GameOver)result=playerWon?"GAME WON":"GAME LOST";
-  Feedback(result,3);
-  if(rules.phase==TennisRules.Phase.Won){Running=false;game.player.ActivityLocksMovement=false;playerPaddle.gameObject.SetActive(false);game.state.elderTennisWon=true;game.state.puzzleSolved[0]=true;game.Commit();Memory();}
-  else if(rules.phase==TennisRules.Phase.Lost){Running=false;game.player.ActivityLocksMovement=false;playerPaddle.gameObject.SetActive(false);rules.ResetLoss();game.ui.Show("MATCH LOST","The Elder won two games. Your next attempt starts at 0–0, with fresh hit targets and smash counters.");game.ui.Button("Retry match",StartMatch);game.ui.Button("Maybe later",game.ui.Close);}
+ void EndRally(bool playerWon){if(!RallyActive)return;rules.EndRally(!playerWon);ball.Park(ball.Body.position);timer=3;
+  if(rules.phase==TennisRules.Phase.Lost)FinishChallenge();
+  else Feedback(playerWon?"Elder missed!":"Miss!",3);
+  RefreshScore();
+ }
+ void FinishChallenge(){
+  Running=false;game.player.ActivityLocksMovement=false;playerPaddle.gameObject.SetActive(false);
+  ball.Park(ball.Body.position);
+  if(rules.phase==TennisRules.Phase.Won){
+   Feedback("Challenge Complete!",3);game.state.elderTennisWon=true;game.state.puzzleSolved[0]=true;game.Commit();Memory();
+  }else{
+   Feedback("Challenge Failed — Try Again",3);game.ui.Show("Challenge Failed — Try Again","Return ten shots across three chances.");game.ui.Button("Retry match",StartMatch);game.ui.Button("Maybe later",game.ui.Close);
+  }
   RefreshScore();
  }
  public void Memory(){if(!game||!game.state.elderTennisWon)return;game.ui.Show("MATCH WON — Wait... I remember!","There was another person living here. We used to play table tennis together.\nThey kept asking about memories and strange experiments.\nI remember an old photograph... someone's face was scratched out.\nPlease take a look. Perhaps it will help you discover what happened.");game.ui.Button("Look at the photograph",()=>{game.state.elderMemoryRecovered=true;game.Commit();RefreshEvidence();game.ui.Close();game.ui.Toast("Inspect the photograph beside the table to collect Clue #1.");});}
