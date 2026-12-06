@@ -12,7 +12,7 @@ public class TennisTuning : ScriptableObject {
  [Tooltip("Minimum height above the straight start-to-target line at mid-flight. Smaller = flatter.")]
  [Range(0,.4f)] public float elderServeArcHeight=.18f;
  [Tooltip("Preferred horizontal speed. Arc and net clearance can require a longer flight.")]
- [Range(2,7)] public float elderServeSpeed=5.5f;
+ [Range(2,7)] public float elderServeSpeed=3.2f;
  [Tooltip("Minimum height above the straight start-to-target line at mid-flight. Smaller = flatter.")]
  [Range(0,.4f)] public float elderReturnArcHeight=.2f;
  [Tooltip("Preferred horizontal speed. Arc and net clearance can require a longer flight.")]
