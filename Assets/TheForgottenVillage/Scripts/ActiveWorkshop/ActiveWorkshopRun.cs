@@ -146,13 +146,13 @@ namespace ForgottenVillage {
             var finish = new MaterialPropertyBlock();
             var surface = view && view.targetRenderers.Length > 0 && view.targetRenderers[0]
                 ? view.targetRenderers[0].sharedMaterial : null;
-            void Panel(string label, Vector3 center, Vector3 size, Color color) {
+            void Panel(string label, Vector3 center, Vector3 size, Color color, bool solid = false) {
                 var panel = GameObject.CreatePrimitive(PrimitiveType.Cube);
                 panel.name = label;
                 panel.transform.SetParent(shed.transform, false);
                 panel.transform.localPosition = center;
                 panel.transform.localScale = size;
-                panel.GetComponent<Collider>().enabled = false;
+                panel.GetComponent<Collider>().enabled = solid;
                 var renderer = panel.GetComponent<Renderer>();
                 if (surface) renderer.sharedMaterial = surface;
                 finish.SetColor("_BaseColor", color);
@@ -160,7 +160,8 @@ namespace ForgottenVillage {
             }
             var timber = new Color(.30f, .21f, .14f);
             var wall = new Color(.21f, .26f, .29f);
-            Panel("Floor", new Vector3(0, .025f, 0), new Vector3(7, .20f, 8), timber);
+            // Support the player below the .15 m spawn even if gravity resumes.
+            Panel("Floor", new Vector3(0, .025f, 0), new Vector3(7, .20f, 8), timber, true);
             Panel("Ceiling", new Vector3(0, 4, 0), new Vector3(7, .20f, 8), timber);
             Panel("Back wall", new Vector3(0, 2, 4), new Vector3(7, 4, .18f), wall);
             Panel("Entry wall", new Vector3(0, 2, -4), new Vector3(7, 4, .18f), wall);
