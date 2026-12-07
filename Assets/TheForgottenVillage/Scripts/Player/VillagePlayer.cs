@@ -15,6 +15,7 @@ public class VillagePlayer : MonoBehaviour {
   // A destination change starts a new spatial context; ordinary HMD tracking does not.
   if(game&&game.ui)game.ui.InvalidatePlacement();
   if(IsVR){
+   RefreshLocomotion();
    ResetGravity();
    var controller=origin.GetComponent<CharacterController>();
    bool wasEnabled=controller&&controller.enabled;
@@ -22,6 +23,7 @@ public class VillagePlayer : MonoBehaviour {
    try{
     origin.transform.rotation=Quaternion.Euler(0,yaw,0);
     origin.MoveCameraToWorldLocation(p+Vector3.up*origin.CameraInOriginSpaceHeight);
+    Physics.SyncTransforms();
    }finally{if(wasEnabled)controller.enabled=true;}
   }else{body.enabled=false;transform.position=p;transform.rotation=Quaternion.Euler(0,yaw,0);body.enabled=true;pitch=0;desktopCamera.transform.localRotation=Quaternion.identity;fall=0;}}
  void ResetGravity(){
