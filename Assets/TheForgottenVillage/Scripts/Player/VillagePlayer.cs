@@ -17,7 +17,11 @@ public class VillagePlayer : MonoBehaviour {
   if(IsVR){origin.transform.rotation=Quaternion.Euler(0,yaw,0);origin.MoveCameraToWorldLocation(p+Vector3.up*origin.CameraInOriginSpaceHeight);}else{body.enabled=false;transform.position=p;transform.rotation=Quaternion.Euler(0,yaw,0);body.enabled=true;pitch=0;desktopCamera.transform.localRotation=Quaternion.identity;fall=0;}}
  void ResetGravity(){
   foreach(var behaviour in locomotion)
-   if(behaviour is GravityProvider gravity)gravity.ResetFallForce();
+   if(behaviour is GravityProvider gravity){
+    gravity.ResetFallForce();
+    // XRI may already have queued this movement object for the current frame.
+    gravity.transformation.motion=Vector3.zero;
+   }
  }
  public void RefreshLocomotion(){
   if(!IsVR)return;
