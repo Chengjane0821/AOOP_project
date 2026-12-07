@@ -14,7 +14,16 @@ public class VillagePlayer : MonoBehaviour {
  public void Teleport(Vector3 p,float yaw){
   // A destination change starts a new spatial context; ordinary HMD tracking does not.
   if(game&&game.ui)game.ui.InvalidatePlacement();
-  if(IsVR){ResetGravity();origin.transform.rotation=Quaternion.Euler(0,yaw,0);origin.MoveCameraToWorldLocation(p+Vector3.up*origin.CameraInOriginSpaceHeight);}else{body.enabled=false;transform.position=p;transform.rotation=Quaternion.Euler(0,yaw,0);body.enabled=true;pitch=0;desktopCamera.transform.localRotation=Quaternion.identity;fall=0;}}
+  if(IsVR){
+   ResetGravity();
+   var controller=origin.GetComponent<CharacterController>();
+   bool wasEnabled=controller&&controller.enabled;
+   if(wasEnabled)controller.enabled=false;
+   try{
+    origin.transform.rotation=Quaternion.Euler(0,yaw,0);
+    origin.MoveCameraToWorldLocation(p+Vector3.up*origin.CameraInOriginSpaceHeight);
+   }finally{if(wasEnabled)controller.enabled=true;}
+  }else{body.enabled=false;transform.position=p;transform.rotation=Quaternion.Euler(0,yaw,0);body.enabled=true;pitch=0;desktopCamera.transform.localRotation=Quaternion.identity;fall=0;}}
  void ResetGravity(){
   foreach(var behaviour in locomotion)
    if(behaviour is GravityProvider gravity){
