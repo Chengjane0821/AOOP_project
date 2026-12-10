@@ -103,7 +103,7 @@ namespace ForgottenVillage.Editor {
             for(int i=0;i<ClockChart.LaneCount;i++){
                 int row=i/3;float x=.2f+(i%3-1)*.55f;
                 float y=row==0?1.91f:1.14f;
-                float bellY=row==0?1.55f:.86f,bellZ=row==0?.53f:.43f;
+                float bellY=row==0?1.45f:.98f,bellZ=row==0?.53f:.43f;
                 WorkshopArt.Disc("Clock frame "+(i+1),arena.transform,new Vector3(x,y,.92f),.46f,.035f,navy);
                 var dial=WorkshopArt.Disc("Plain clock face "+(i+1),arena.transform,new Vector3(x,y,.895f),.425f,.012f,ivory);run.view.faces[i]=dial.GetComponent<Renderer>();
                 var halo=WorkshopArt.Ring("Beat signal "+(i+1),arena.transform,new Vector3(x,y,.883f),.225f,.004f,glow);run.view.halos[i]=halo.GetComponent<Renderer>();
