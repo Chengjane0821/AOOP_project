@@ -9,7 +9,13 @@ public class VillagePlayer : MonoBehaviour {
  public bool ActivityLocksMovement,ActivityUsesPointer,ActivityConsumesJournalKey;
  public string ActivityPrompt="";
  float pitch,fall;MonoBehaviour[] locomotion;bool menuPressed;
- void Awake(){locomotion=xrRig.GetComponentsInChildren<MonoBehaviour>(true);IsVR=XRSettings.isDeviceActive&&!forceDesktop;xrRig.SetActive(IsVR);desktopCamera.gameObject.SetActive(!IsVR);body.enabled=!IsVR;}
+ void Awake(){locomotion=xrRig.GetComponentsInChildren<MonoBehaviour>(true);IsVR=XRSettings.isDeviceActive&&!forceDesktop;xrRig.SetActive(IsVR);desktopCamera.gameObject.SetActive(!IsVR);body.enabled=!IsVR;
+  var listener=View.GetComponent<AudioListener>();
+  if(!listener)listener=View.gameObject.AddComponent<AudioListener>();
+  foreach(var other in FindObjectsByType<AudioListener>(FindObjectsSortMode.None))
+   if(other!=listener)other.enabled=false;
+  listener.enabled=true;
+ }
  public Camera View=>IsVR?origin.Camera:desktopCamera;
  public void Teleport(Vector3 p,float yaw){
   // A destination change starts a new spatial context; ordinary HMD tracking does not.
