@@ -28,9 +28,9 @@ namespace ForgottenVillage.Tests {
             Assert.That(session.Hits, Is.EqualTo(1));
             Assert.That(session.Strays, Is.EqualTo(1));
         }
-        [Test] public void ThirtyFourHitsPassButThirtyThreeDoNot() {
-            var passing = HitFirst(34); var failing = HitFirst(33);
-            Assert.That(passing.RequiredHits, Is.EqualTo(34));
+        [Test] public void ThirtyHitsPassButTwentyNineDoNot() {
+            var passing = HitFirst(30); var failing = HitFirst(29);
+            Assert.That(passing.RequiredHits, Is.EqualTo(30));
             Assert.IsTrue(passing.Passed);
             Assert.IsFalse(failing.Passed);
         }
@@ -58,7 +58,7 @@ namespace ForgottenVillage.Tests {
             var first = ClockChart.Create(); first[0] = new ClockNote(5, 100);
             var second = ClockChart.Create();
             Assert.That(second[0].Lane, Is.EqualTo(0));
-            Assert.That(second[0].Time, Is.LessThan(3));
+            Assert.That(second[0].Time, Is.EqualTo(ClockChart.CountIn * ClockChart.Beat));
         }
         static ClockSession HitFirst(int hits) {
             var notes = ClockChart.Create(); var session = new ClockSession(notes);
