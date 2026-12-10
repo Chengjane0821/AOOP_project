@@ -6,6 +6,7 @@ namespace ForgottenVillage {
         public AudioSource effects, ambient;
         public AudioClip villageMusic, wind, roomTone;
         public AudioClip door;
+        public AudioClip greeting;
         public AudioClip clickAsset, successAsset;
         AudioSource music;
 

@@ -107,6 +107,7 @@ public class VillageUI : MonoBehaviour {
  int inventoryPage;public void Inventory(){if(game.state.inventory.Count==0){Message("Inventory","Your satchel is empty. Inspect evidence and collect supplies inside the houses.");return;}inventoryPage%=game.state.inventory.Count;string id=game.state.inventory[inventoryPage];int clue=Array.IndexOf(VillageGame.Clues,id);Show("Satchel ??"+(inventoryPage+1)+" / "+game.state.inventory.Count,"[ FIELD RECORD ]\n"+id+"\n\n"+(clue>=0?VillageGame.Notes[clue]:id=="Scratched photograph"?"Six villagers. A scratched-out face. A familiar researcher's wristband.":"A collected village specimen, retained in your satchel for inspection."));Button("Previous",()=>{inventoryPage=(inventoryPage+game.state.inventory.Count-1)%game.state.inventory.Count;Inventory();});Button("Next",()=>{inventoryPage++;Inventory();});Button("Close",Close);}
  public void Dialogue(int npc){
   if(npc<0||npc>=5)return;
+  game.audioFeedback?.Play(game.audioFeedback.greeting,.7f);
   if(npc==2&&game.house==2){var workshop=FindFirstObjectByType<ActiveWorkshopHouse>();if(workshop){workshop.Offer();return;}}
   if(npc==3&&game.house==3){var grid=FindFirstObjectByType<PowerGridHouse>();if(grid){grid.Offer();return;}}
   if(npc==4&&game.house==4){var clock=FindFirstObjectByType<ClockRhythmHouse>();if(clock){clock.Offer();return;}}
