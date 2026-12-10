@@ -5,6 +5,7 @@ namespace ForgottenVillage {
     public class VillageAudio : MonoBehaviour {
         public AudioSource effects, ambient;
         public AudioClip villageMusic, wind, roomTone;
+        public AudioClip door;
         public AudioClip clickAsset, successAsset;
         AudioSource music;
 
