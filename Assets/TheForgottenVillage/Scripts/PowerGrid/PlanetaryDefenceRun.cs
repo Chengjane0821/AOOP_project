@@ -50,6 +50,7 @@ namespace ForgottenVillage {
             oldLock = player.ActivityLocksMovement; oldPointer = player.ActivityUsesPointer; oldPrompt = player.ActivityPrompt; savedPlayer = true;
             player.ActivityLocksMovement = true; player.ActivityUsesPointer = !player.IsVR; player.ActivityPrompt = "";
             EnterSpace();
+            house.game.audioFeedback?.Play(house.game.audioFeedback.powerUp,.65f);
             player.Teleport(playingPoint.position, playingPoint.eulerAngles.y);
             if (player.IsVR && player.origin) player.origin.MatchOriginUpCameraForward(Vector3.up, playingPoint.forward);
             Session = new PlanetaryDefenceSession(); random = new System.Random(); Running = true;
