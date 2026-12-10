@@ -37757,6 +37757,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   effects: {fileID: 0}
   ambient: {fileID: 0}
+  laboratoryMusic: {fileID: 8300000, guid: 17e53586d00594414b8cb9c4bf7cfd7e, type: 3}
   clue: {fileID: 8300000, guid: 7e7ef77d64994df4db2c4a2fe6e2c252, type: 3}
   scan: {fileID: 8300000, guid: 8514acdb166b1499a9ee49941ff691f0, type: 3}
   powerUp: {fileID: 8300000, guid: 4f5cb06e8f78048c7aeff58324ede3b2, type: 3}
