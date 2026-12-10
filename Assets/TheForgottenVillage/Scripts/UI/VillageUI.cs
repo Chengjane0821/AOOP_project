@@ -131,6 +131,10 @@ public class VillageUI : MonoBehaviour {
   };lines=before[Mathf.Clamp(npc,0,4)];}
   int index=0;Action advance=null;advance=()=>{if(index>=lines.Length){if(npc==0){game.state.elder=true;game.Commit();}Close();return;}Show(npc==0?"Village Elder":VillageGame.Houses[npc].Replace("'s House",""),lines[index++]);Button(index==lines.Length?"Finish conversation":"Next",advance);};advance();
  }
+ public void InvestigateObject(int id){
+  if (!game.state.ObjectVerified(id) && !game.recognition.Waiting) game.recognition.Begin(id);
+  ObjectQuest(id);
+ }
  public void RefreshObjectQuest(int house){if(IsOpen&&objectPage==house)ObjectQuest(house);}
  public void ObjectQuest(int id){
   if(id<0||id>=5)return;

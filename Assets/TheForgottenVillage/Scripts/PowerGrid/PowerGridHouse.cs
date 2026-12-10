@@ -36,7 +36,7 @@ namespace ForgottenVillage {
             game.ui.Button("Recover diagnostic log",()=>{
                 game.state.faultyTest=Engineering.ControllerAllowsRun(false,true);
                 game.state.fixedTest=!Engineering.ControllerAllowsRun(true,true);
-                game.state.technicianMemoryRecovered=true;game.Commit();game.ui.ObjectQuest(3);
+                game.state.technicianMemoryRecovered=true;game.Commit();game.ui.InvestigateObject(3);
             });
         }
     }
