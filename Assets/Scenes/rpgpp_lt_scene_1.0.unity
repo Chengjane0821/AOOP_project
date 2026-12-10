@@ -40075,6 +40075,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   effects: {fileID: 0}
   ambient: {fileID: 0}
+  villageMusic: {fileID: 8300000, guid: 1378d79df88a34b6caeb0271791f3baf, type: 3}
   clickAsset: {fileID: 8300000, guid: 8436c8cf5779f4fbda9ea5a4acee8d73, type: 3}
   successAsset: {fileID: 8300000, guid: ffa67130b8bb74c7f8bc2b3ce9149daf, type: 3}
 --- !u!4 &1977585042

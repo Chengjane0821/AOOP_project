@@ -4,6 +4,7 @@ namespace ForgottenVillage {
     [DisallowMultipleComponent]
     public class VillageAudio : MonoBehaviour {
         public AudioSource effects, ambient;
+        public AudioClip villageMusic;
         public AudioClip clickAsset, successAsset;
         AudioSource music;
 
@@ -32,6 +33,12 @@ namespace ForgottenVillage {
 
         public void Play(AudioClip clip, float volume = 1f) {
             if (effects && clip) effects.PlayOneShot(clip, volume);
+        }
+
+        void Start() => SetRoom(-1);
+
+        public void SetRoom(int house) {
+            Loop(music, house < 0 ? villageMusic : null);
         }
 
         public void Click() => Play(clickAsset);

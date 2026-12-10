@@ -31,7 +31,7 @@ public class HouseTransitions : MonoBehaviour {
   var op=SceneManager.LoadSceneAsync(SceneNames[index],LoadSceneMode.Additive);if(op==null){Busy=false;game.ui.Message("Room unavailable","The house scene is missing from Build Settings.");yield break;}yield return op;
   var scene=SceneManager.GetSceneByName(SceneNames[index]);foreach(var root in scene.GetRootGameObjects()){var candidate=root.GetComponent<HouseSceneRoot>();if(candidate){Current=candidate;break;}}
   if(!Current){yield return SceneManager.UnloadSceneAsync(scene);Busy=false;game.ui.Message("Room unavailable","No configured house root was found.");yield break;}
-  Current.Bind(game);game.house=index;SceneManager.SetActiveScene(scene);HideOutdoors();
+  Current.Bind(game);game.house=index;game.audioFeedback?.SetRoom(index);SceneManager.SetActiveScene(scene);HideOutdoors();
   game.player.Teleport(Current.arrival.position,Current.arrival.eulerAngles.y);Physics.SyncTransforms();game.Commit();Busy=false;game.ui.Close();game.ui.Toast(VillageGame.Houses[index]);if(index==0){var tennis=Current.GetComponentInChildren<ElderTennis>();if(tennis)tennis.Offer();}
  }
  public void Exit(){if(Busy||!Current)return;StartCoroutine(Return(false));}
@@ -41,7 +41,7 @@ public class HouseTransitions : MonoBehaviour {
   // Finish activity cleanup before moving the persistent player or unloading its references.
   Current.PrepareForUnload();Time.timeScale=1;
   game.ui.Message("Returning to village","Your records have been saved.");game.Commit();SceneManager.SetActiveScene(villageScene);RestoreOutdoors();
-  var destination=start?game.villageSpawn:game.entrances[index];game.player.Teleport(destination.position,destination.eulerAngles.y);game.house=-1;game.gate=null;Current=null;yield return SceneManager.UnloadSceneAsync(scene);Busy=false;game.ui.Close();
+  var destination=start?game.villageSpawn:game.entrances[index];game.player.Teleport(destination.position,destination.eulerAngles.y);game.house=-1;game.audioFeedback?.SetRoom(-1);game.gate=null;Current=null;yield return SceneManager.UnloadSceneAsync(scene);Busy=false;game.ui.Close();
  }
 }
 }
