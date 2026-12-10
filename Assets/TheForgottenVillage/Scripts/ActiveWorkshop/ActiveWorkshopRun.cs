@@ -281,7 +281,10 @@ namespace ForgottenVillage {
         }
         void HandleHit(WorkshopHit result) {
             if (!view) return;
-            if (result == WorkshopHit.Partial) view.Feedback("PAIR / reach the other target with your OTHER hand", true);
+            if (result == WorkshopHit.Partial) {
+                house.game.audioFeedback?.Play(house.game.audioFeedback.woodTap, .7f);
+                view.Feedback("PAIR / reach the other target with your OTHER hand", true);
+            }
             else if (result == WorkshopHit.WrongHand) view.Feedback("USE BOTH HANDS / one hand on each target", false);
         }
 
