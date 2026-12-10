@@ -24,7 +24,7 @@ namespace ForgottenVillage {
             if (!game.state.clockRhythmWon) return;
             game.ui.Show("Clockmaker / I remember", "That sound... we used to repair these clocks together.\nYou were the researcher. I kept a timing report from your experiment.\nIts negative slack is a risk, but it cannot prove what caused the incident.");
             game.ui.Button("Remember together", () => {
-                game.state.clockMemoryRecovered = true; game.Commit(); game.ui.ObjectQuest(4);
+                game.state.clockMemoryRecovered = true; game.Commit(); game.ui.InvestigateObject(4);
             });
         }
     }
