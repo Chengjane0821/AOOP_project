@@ -142,12 +142,13 @@ public class VillageUI : MonoBehaviour {
   string text=VillageGame.Houses[id]+" requests a "+ObjectQuests.Categories[id]+" - "+ObjectQuests.Roles[id]+".\n\n";
   if(!solved)text+=id==2?"Complete the Carpenter's Quick Hands challenge first.":id==3?"Win Planetary Defence first.":id==4?"Repair the clocks in the rhythm game first.":"Complete the engineering puzzle first.";
   else if(verified)text+=(game.state.objects[id].simulated?"SIMULATED VERIFICATION\nNo real camera evidence was captured.":"CAMERA VERIFIED\nEvidence snapshot saved on the Pi.")+"\n\n"+(game.state.clues[id]?"Your clue is already in the journal.":"Welcome back. Collect the resident's clue to complete this house.");
+  else if(game.recognition.ActiveQuest==id)text+=game.recognition.status;
   else text+="Start verification, remove your headset, and show the object to the fixed camera. Return to VR after verification.\n\n"+game.recognition.status;
   Show("Object quest - "+ObjectQuests.Categories[id],text);objectPage=id;
   if(solved){
    if(verified&&!game.state.clues[id])Button("Collect clue",()=>{if(game.Award(id))ObjectQuest(id);});
    if(!verified&&!game.recognition.Waiting)
-    Button(game.recognition.Waiting?"Restart camera check":"Start verification",()=>{game.recognition.Begin(id);ObjectQuest(id);});
+    Button("Start verification",()=>{game.recognition.Begin(id);ObjectQuest(id);});
    if(game.recognition.simulation&&game.recognition.ActiveQuest==id)
     { Button("Mock outcome: "+game.recognition.mockOutcome,()=>{game.recognition.mockOutcome=(MockOutcome)(((int)game.recognition.mockOutcome+1)%6);ObjectQuest(id);});
     Button("Simulate detection",()=>{game.recognition.SimulateDetection(ObjectQuests.Categories[id]);ObjectQuest(id);}); }
