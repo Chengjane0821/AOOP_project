@@ -77,7 +77,7 @@ namespace ForgottenVillage.Editor {
             var cream=new Color(.93f,.91f,.83f);
             // A floating scoreboard and a separate controls card match the other
             // house games. The clock field itself stays open to the room.
-            var hud=new GameObject("Rhythm floating HUD");hud.transform.SetParent(arena.transform,false);hud.transform.localPosition=new Vector3(.2f,2.8f,2.25f);hud.transform.localScale=Vector3.one*1.35f;
+            var hud=new GameObject("Rhythm floating HUD");hud.transform.SetParent(arena.transform,false);hud.transform.localPosition=new Vector3(.2f,2.85f,1.75f);hud.transform.localScale=Vector3.one*1.35f;
             const string overlayPath=Root+"Materials/Clock scoreboard overlay.mat";
             var hudMaterial=AssetDatabase.LoadAssetAtPath<Material>(overlayPath);
             if(!hudMaterial){hudMaterial=new Material(Shader.Find("ForgottenVillage/World UI Overlay"));AssetDatabase.CreateAsset(hudMaterial,overlayPath);}
