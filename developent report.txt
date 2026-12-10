@@ -230,3 +230,102 @@ Git history retained; no force-push or new branch. Final push status is reported
 Three chances share a ten-hit total. Only a valid player paddle return counts. The tenth return ends the challenge immediately. A player miss consumes a chance. An Elder fault triggers a fresh serve without consuming a chance. Retry resets both counters. Removed games, points, forced Elder losses and grip smashes.
 Quest hand pose and desktop mouse/F swings use the existing contact path. The overlap sweep has an extra 2.5 cm of player tolerance, assisted returns target the Elder side, and serve/return target speeds are now 3.2 m/s. The courtside board tracks hits and chances, with feedback beside the court. Memory acknowledgment unlocks the photograph. Inspection awards Clue #1 through the existing journal, tracker and save flow.
 Verification: Unity 6000.0.80f1, ForgottenVillage.Tests.TennisTests, 12 Edit Mode cases passed, zero failures or skips. Cases cover accumulated hits, failure and reset, shot speed, net clearance, clue gates, save migration and persistence. A standalone C# probe using the actual TennisRules also passed first-, second- and third-chance wins (including 3+4+3), Elder fault, repeated fault, loss and retry. Runtime and Editor compilation passed. Physical Quest feel, human desktop play and end-to-end Play Mode interaction were not verified in this run.
+
+
+2026-12-10 — 敲鐘難度、房屋物件辨識與聲音
+
+Clockmaker 保留兩排六鐘、三樂句與 48 個音符。通關需要命中 30 次，最多容許 12 次額外敲擊。節奏由 90 降至 64 BPM，提示提早 2.6 秒出現，Perfect 與 Good 分別容許前後 160、340 毫秒。計分板進度以 30 為目標。VR 站點後移 21 公分，上排鐘降低 10 公分、下排抬高 12 公分；控制器仍可碰觸或射線選取。桌面站位、鐘座與上方計分板同步調整，演奏時收起任務追蹤列。
+
+Technician 的正式場景已綁定 Planetary Defence。原先勝利只開啟記憶對話，調查頁仍需另按開始，而且 Android Manifest 禁用了既有 Pi 服務的 HTTP。現在防衛成功即用村莊共用的 ObjectRecognitionClient 送出手機辨識請求。Android 宣告 INTERNET 並允許設定的 HTTP 端點。端點預設 raspberrypi.local:8765，沿用 X-FV-Token、POST /verify 與同一 request ID 的 GET 輪詢。若要補填 token，從調查頁套用設定可返回該調查。頭盔喚醒後仍可讀取 Pi 保留的終態結果。
+
+各屋的啟動時機與領取條件
+  Elder：贏得桌球、聽完記憶、調查照片後開始辨識 keyboard。舊存檔若只有照片而缺鍵盤證據，仍保留球賽與照片進度，需補掃並再領取線索。
+  Alchemist：完成飛行、聽完記憶並調查紀錄後辨識 laptop。
+  Carpenter：完成挑戰並恢復記憶後辨識 mouse。
+  Technician：勝利時辨識 cell phone。成功證據與診斷記憶均完成後可領 Clue。
+  Clockmaker：修鐘並確認記憶後辨識 clock。
+  Abandoned：沿用五屋線索與證據進入實驗室，結局沿用四項調查及診斷條件。此屋沒有第六個辨識類別。
+  加載房屋時共用客戶端留在村莊系統物件，離場取消當次輪詢。既有比對會檢查請求、房屋、類別、信心、影格與快照；正式遊戲使用 Live 模式。
+
+音效
+  依玩家模式啟用所選 Camera 的 Audio Listener。村莊系統管理音樂、環境循環與一次性音效。進出房屋切換背景；夢境暫停或結束時切換飛機馬達音。
+  村莊使用 Bach Goldberg Variations、風與原有鳥鳴；室內加入環境底音，夢境用 Chopin Nocturne，廢屋用 Beethoven Moonlight Sonata。素材來自既有 _Course Library 及 PlanetaryDefence。
+  接上門、NPC、UI、任務、Clue、辨識開始與結果提示；桌球拍擊、彈地、回擊及勝負；飛機碰撞、失敗與抵達；木工雙手配對；電子設備啟動；六個音高的鐘聲、正誤及完成提示；實驗紀錄讀取與結局門閂。
+
+檢查與待驗證項目
+  Unity 6000.0.80f1 的 Runtime 與 Editor C# 編譯通過，既有套件仍有過時 API 警告。以實際 ClockSession 執行 29／30 邊界與時間窗檢查，最後一音為 59.0625 秒。
+  15 項 Pi 類別／API 測試通過，涵蓋五種請求、結果索引與重送；測試使用既有測試服務。核對兩個村莊場景各 19 個有效音檔引用、Elder 擊球與落地音檔，以及 Clockmaker 場景與 prefab 的兩排鐘及站位。
+  尚待實體 Pi、相機、有效 token 與 Quest 在同一網路做端到端驗收。Quest 觸及範圍、視野、喇叭音量和桌面聽感尚待實機確認。本次未重新建置 APK。
+
+修改檔案（依資料夾）
+  Assets/Plugins/Android — AndroidManifest.xml
+  Assets/Scenes — rpgpp_lt_scene_1.0.unity
+  Assets/TheForgottenVillage — ClockRhythmTuning.asset
+  Assets/TheForgottenVillage/Documentation — README.md
+  Assets/TheForgottenVillage/Prefabs — ClockmakersHouseContent.prefab, EldersHouseContent.prefab
+  Assets/TheForgottenVillage/Scenes — ClockmakersHouse.unity, EldersHouse.unity, ForgottenVillage.unity
+  Assets/TheForgottenVillage/Scripts/ActiveWorkshop — ActiveWorkshopHouse.cs, ActiveWorkshopRun.cs
+  Assets/TheForgottenVillage/Scripts/BridgeDelivery — BridgeHouse.cs
+  Assets/TheForgottenVillage/Scripts/ClockRhythm — ClockChart.cs, ClockJudgement.cs, ClockRhythmAudio.cs, ClockRhythmHouse.cs, ClockRhythmInput.cs, ClockRhythmRun.cs, ClockRhythmTuning.cs, ClockRhythmView.cs, ClockSession.cs
+  Assets/TheForgottenVillage/Scripts/Core — HouseTransitions.cs, VillageAction.cs, VillageAudio.cs, VillageGame.cs, VillageSave.cs
+  Assets/TheForgottenVillage/Scripts/Editor — ClockRhythmBuilder.cs, ClockRhythmChecks.cs, ElderTennisBuilder.cs, ElderTennisChecks.cs, ForgottenVillagePolish.cs, VillageBuilder.cs
+  Assets/TheForgottenVillage/Scripts/Hardware — HardwareConsole.cs, ObjectRecognitionClient.cs
+  Assets/TheForgottenVillage/Scripts/PlaneDream — AlchemistDreamHouse.cs, PlaneDreamRun.cs
+  Assets/TheForgottenVillage/Scripts/Player — VillagePlayer.cs
+  Assets/TheForgottenVillage/Scripts/PowerGrid — PlanetaryDefenceRun.cs, PowerGridHouse.cs
+  Assets/TheForgottenVillage/Scripts/TableTennis — ElderTennis.cs, TennisBall.cs
+  Assets/TheForgottenVillage/Scripts/UI — VillageUI.cs
+  Assets/TheForgottenVillage/Tests/Editor — ClockSixBellTests.cs, TennisTests.cs
+  . — CLOCK_RHYTHM.md, RASPBERRY_PI_SETUP_AND_PLAY_GUIDE.md
+
+Git 紀錄（基準 7c9294e）
+  01  18d1105 clock: require thirty successful bell strikes
+  02  65531fb clock: slow the three phrases to 64 BPM
+  03  6cfb349 clock: extend the visual approach and scoring windows
+  04  5243ed3 clock: show repairs against the thirty-hit goal
+  05  e56088c clock: set back the controller play position
+  06  cf60533 clock: allow more clearance around the controller when striking
+  07  3db2388 clock: verify the revised pass threshold and count-in
+  08  f7b681f clock: audit the widened judgement boundaries
+  09  7254e74 docs: update the clock repair player guide
+  10  70a2295 clock: lower the high bells and raise the low bells with their mounts
+  11  69b5961 clock: keep the scoreboard above the sightline to the upper timing marks
+  12  877b453 clock: place the desktop viewpoint behind the full console
+  13  5bec7ee android: permit the configured LAN camera HTTP transport
+  14  79b34c7 camera: begin cell phone verification when the planet is defended
+  15  40f3d0a camera: share automatic investigation entry without restarting active requests
+  16  72d3ff8 camera: verify the Elder keyboard after inspecting the photograph
+  17  8bd0b2c camera: start laptop recognition at the recovered dream record
+  18  3e4ddb6 camera: start mouse recognition after the Carpenter memory
+  19  814a118 camera: start the clock scan after the shared memory
+  20  afa61c5 camera: keep the pending camera instruction visible during polling
+  21  b0f5029 camera: return from connection settings to the pending investigation
+  22  2a2dc8b audio: activate one listener on the selected player camera
+  23  6dab3d3 audio: route shared effects and loops through persistent stereo sources
+  24  709a787 audio: play village music and switch it at additive room boundaries
+  25  54755c7 audio: carry wind outdoors and quiet room tone indoors
+  26  92e4061 audio: play a wooden door cue on room transitions
+  27  ddc7ce0 audio: give resident conversations a distinct greeting
+  28  514f838 tennis: bind paddle and bounce recordings and sound floor contacts
+  29  9371813 tennis: distinguish successful returns and lost chances
+  30  6cc5f3a tennis: sound the match result when play ends
+  31  fe81052 dream: switch to the nocturne during the sky sequence
+  32  ad0cbc3 dream: run the aircraft motor only during active flight
+  33  c78e03d dream: sound the obstacle impact and failed flight
+  34  9f03b5a dream: play the success cue when the aircraft reaches the horizon
+  35  86d8c1b workshop: sound the first tool contact on paired targets
+  36  500d17c technician: power up the defence console at session start
+  37  cbac51e camera: signal the start of a live verification request
+  38  c16a523 camera: sound verified and rejected evidence outcomes
+  39  270b34e clock: distinguish on-beat and off-beat strikes behind the pitched bell
+  40  675a471 journal: give newly awarded clues their own sound
+  41  750f362 laboratory: play Moonlight Sonata inside the abandoned house
+  42  b895261 laboratory: sound the evidence station when a record is opened
+  43  056cf26 ending: sound the archive latch on the first release
+  44  4335137 investigation: enforce each house's story stage on every camera entry point
+  45  2f5c749 camera: retrieve a cached terminal result when the headset resumes
+  46  5ba631b clock: keep the quest tracker out of the playing field during repair
+  47  a239d14 tests: verify the photograph starts a scan before clue collection
+  48  343d079 editor: restore all gameplay audio bindings when rebuilding scenes
+  49  811f461 docs: describe automatic camera handoffs and updated bell difficulty
+  50  docs: record village difficulty, camera and audio changes（本報告）
