@@ -24,8 +24,20 @@ namespace ForgottenVillage {
         public List<string> inventory = new List<string>();
         public bool ObjectVerified(int id) => id >= 0 && id < 5 && objects != null &&
             objects.Length == 5 && objects[id] != null && objects[id].simulated == simulation && objects[id].ValidFor(id);
-        public bool CanClaim(int id) => elder && id >= 0 && id < 5 && puzzleSolved != null &&
-            puzzleSolved.Length == 5 && puzzleSolved[id] && ObjectVerified(id) && (id == 0 ? elderTennisWon && elderMemoryRecovered && photograph : id == 1 ? alchemistDreamWon && alchemistMemoryRecovered && alchemistEvidenceInspected : id == 2 ? carpenterArcadeWon && carpenterMemoryRecovered && ObjectVerified(id) : id == 3 ? technicianGridWon && technicianMemoryRecovered && ObjectVerified(id) : id == 4 && clockRhythmWon && clockMemoryRecovered && ObjectVerified(id));
+        public bool CanInvestigate(int id) {
+            if (!elder || puzzleSolved == null || id < 0 || id >= 5 ||
+                id >= puzzleSolved.Length || !puzzleSolved[id]) return false;
+            switch (id) {
+                case 0: return elderTennisWon && elderMemoryRecovered && photograph;
+                case 1: return alchemistDreamWon && alchemistMemoryRecovered && alchemistEvidenceInspected;
+                case 2: return carpenterArcadeWon && carpenterMemoryRecovered;
+                case 3: return technicianGridWon;
+                case 4: return clockRhythmWon && clockMemoryRecovered;
+                default: return false;
+            }
+        }
+        public bool CanClaim(int id) => CanInvestigate(id) && ObjectVerified(id) &&
+            (id != 3 || technicianMemoryRecovered);
         public bool Unlocked => clues != null && clues.Length == 5 &&
             Enumerable.Range(0, 5).All(i => clues[i] && CanClaim(i));
         public bool Authorized => Unlocked && faultyTest && fixedTest && evidence != null &&

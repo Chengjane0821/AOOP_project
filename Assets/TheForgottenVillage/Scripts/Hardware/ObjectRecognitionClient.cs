@@ -73,8 +73,8 @@ namespace ForgottenVillage {
         }
         public void Begin(int house) {
             if (Waiting) { status = "Verification already running. Cancel before restarting."; return; }
-            if (!game || !game.playing || !game.state.elder || house < 0 || house >= 5 || !game.state.puzzleSolved[house]) {
-                status = "Complete this house's mini-game first."; return;
+            if (!game || !game.playing || !game.state.CanInvestigate(house)) {
+                status = "Finish the challenge and investigate the resident's evidence first."; return;
             }
             if (game.state.ObjectVerified(house)) { status = "Object already verified; collect the clue."; return; }
             if (!simulation && !Configured()) return;
@@ -96,7 +96,7 @@ namespace ForgottenVillage {
         public bool Receive(RecognitionResult result) {
             if (!game || !game.playing || !ObjectQuests.Accept(result, ActiveQuest, RequestId, simulation)) return false;
             int house = ActiveQuest;
-            if (!game.state.elder || !game.state.puzzleSolved[house] || game.state.simulation != simulation) return false;
+            if (!game.state.CanInvestigate(house) || game.state.simulation != simulation) return false;
             game.state.objects[house] = result.ToEvidence(); game.Commit();
             ActiveQuest = -1; RequestId = null;
             status = (result.simulated ? "MOCK" : "Camera") + " verified " + result.objectName + ". Collect your clue.";
