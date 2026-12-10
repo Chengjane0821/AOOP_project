@@ -48,7 +48,10 @@ public class PlaneDreamRun : MonoBehaviour {
   foreach(var part in scenery){var p=part.localPosition;p.z-=distance;if(p.z< -sceneryLength)p.z+=sceneryLength*scenery.Length;part.localPosition=p;}
   state.Advance(active);if(state.phase==PlaneRunState.Phase.Succeeded&&!reported){reported=true;obstacles.Clear();house.CompleteDream();}Refresh();
  }
- public void Crash(){if(state.phase!=PlaneRunState.Phase.Flying)return;state.Crash();reported=true;house.game.ui.Show("Dream Failed","The airplane struck a barrier. Take a moment, then try a fresh 60-second flight.");house.game.ui.Button("Retry",Begin);house.game.ui.Button("Return to house",()=>house.ReturnFromDream(false));Refresh();}
+ public void Crash(){if(state.phase!=PlaneRunState.Phase.Flying)return;state.Crash();reported=true;
+  var audio=house.game.audioFeedback;
+  if(audio){audio.Play(audio.crash);audio.Play(audio.negative,.65f);}
+  house.game.ui.Show("Dream Failed","The airplane struck a barrier. Take a moment, then try a fresh 60-second flight.");house.game.ui.Button("Retry",Begin);house.game.ui.Button("Return to house",()=>house.ReturnFromDream(false));Refresh();}
  public void PauseMenu(){if(!InDream)return;if(state.phase==PlaneRunState.Phase.Failed){CrashMenu();return;}if(state.phase==PlaneRunState.Phase.Succeeded||state.phase==PlaneRunState.Phase.Returning)return;
   state.Pause();var g=house.game;g.ui.Show("Dream paused",input.Status+"\n\nThe timer and obstacles are stopped. Recalibrate after tracking loss or changing your neutral position.");g.ui.Button("Resume",Resume);g.ui.Button("Recalibrate",Recalibrate);g.ui.Button("Retry",Begin);g.ui.Button("Return to house",()=>house.ReturnFromDream(false));g.ui.Button(input.controllerMode?"Body controls":"Seated controls",()=>{input.controllerMode=!input.controllerMode;Recalibrate();});
  }
