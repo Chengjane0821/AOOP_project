@@ -50,7 +50,9 @@ namespace ForgottenVillage {
             if (!AcceptsInput || lane < 0 || lane >= ClockChart.LaneCount || Elapsed - lastStrike[lane] < tuning.strikeCooldown) return;
             lastStrike[lane] = Elapsed;
             var judgement = Session.Strike(lane, Elapsed - tuning.inputOffsetSeconds);
-            sound.Bell(lane, tuning.volume); ClockBell.Haptic(judgement != ClockHit.Miss);
+            sound.Bell(lane, tuning.volume);
+            var audio = house.game.audioFeedback;
+            if (audio) audio.Play(judgement == ClockHit.Miss ? audio.negative : audio.positive, .28f); ClockBell.Haptic(judgement != ClockHit.Miss);
             view.Feedback(judgement == ClockHit.Perfect ? "PERFECT!" : judgement == ClockHit.Good ? "GOOD" : "OFF BEAT");
             view.Pulse(lane,judgement);
         }

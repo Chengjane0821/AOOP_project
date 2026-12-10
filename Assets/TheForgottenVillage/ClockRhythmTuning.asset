@@ -13,7 +13,7 @@ MonoBehaviour:
   m_Name: ClockRhythmTuning
   m_EditorClassIdentifier: 
   strikeCooldown: 0.18
-  volume: 0.18
+  volume: 0.32
   inputOffsetSeconds: 0
   idle: {r: 0.15, g: 0.3, b: 0.35, a: 1}
   incoming: {r: 0.18, g: 0.8, b: 0.68, a: 1}

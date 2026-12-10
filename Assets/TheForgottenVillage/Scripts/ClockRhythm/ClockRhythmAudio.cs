@@ -22,7 +22,7 @@ namespace ForgottenVillage {
             }
             var clip = AudioClip.Create(name, count, 1, 44100, false); clip.SetData(samples, 0); return clip;
         }
-        public void Tick(float volume) { if (source && tick) source.PlayOneShot(tick, volume * .35f); }
+        public void Tick(float volume) { if (source && tick) source.PlayOneShot(tick, volume * .5f); }
         public void Bell(int lane, float volume) { if (source && lane >= 0 && lane < bells.Length) source.PlayOneShot(bells[lane], volume); }
         public void Silence() { if (source) source.Stop(); }
         void OnDestroy() { foreach (var clip in bells) if (clip) Destroy(clip); if (tick) Destroy(tick); }
