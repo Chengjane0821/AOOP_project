@@ -16,6 +16,7 @@ namespace ForgottenVillage {
         public AudioClip scan;
         public AudioClip clue;
         public AudioClip labReader;
+        public AudioClip ending;
         public AudioClip clickAsset, successAsset;
         AudioSource music;
 
