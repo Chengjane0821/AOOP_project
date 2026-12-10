@@ -46,6 +46,8 @@ public static class ElderTennisBuilder {
   match.elderPaddle=Paddle("Elder paddle",false,match,new Vector3(0,1.1f,1.48f));
   var ai=activity.AddComponent<TennisOpponent>();ai.match=match;ai.resident=resident.transform;
   match.feel=activity.AddComponent<TennisFeedback>();match.feel.match=match;
+  match.feel.hitClip=ForgottenVillagePolish.LoadClip("SFX_Impact_Plastic");
+  match.feel.bounceClip=ForgottenVillagePolish.LoadClip("SFX_Impact_Ball_1");
   match.scoreboard=Text("Scoreboard",activity.transform,new Vector3(0,2.25f,2.5f),new Vector2(2.8f,1.15f),.17f);
   match.instructions=Text("Match instructions",activity.transform,new Vector3(-2,1.6f,.9f),new Vector2(1.2f,1.4f),.105f);
   match.instructions.text="Return 10 shots across 3 chances. Swing after one bounce. Desktop: move the mouse and press F to swing.";

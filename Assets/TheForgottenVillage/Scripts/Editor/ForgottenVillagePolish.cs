@@ -22,7 +22,7 @@ namespace ForgottenVillage.Editor {
  }
  static void PolishVillage(Scene scene,List<string> report){var game=scene.GetRootGameObjects().SelectMany(x=>x.GetComponentsInChildren<VillageGame>(true)).FirstOrDefault();if(!game)throw new Exception("VillageGame not found in main village");
   RenderSettings.fog=true;RenderSettings.fogMode=FogMode.ExponentialSquared;RenderSettings.fogColor=new Color(.61f,.69f,.72f);RenderSettings.fogDensity=.0032f;
-  var audio=game.audioFeedback;if(audio){audio.clickAsset=LoadClip("SFX_UI_Click_1");audio.successAsset=LoadClip("SFX_Game_Success");}
+  if(game.audioFeedback)BindAudio(game.audioFeedback);
   var old=scene.GetRootGameObjects().FirstOrDefault(x=>x.name=="Village Wayfinding & Birds");if(old)UnityEngine.Object.DestroyImmediate(old);var root=new GameObject("Village Wayfinding & Birds");if(game.transitions)game.transitions.outdoorRoots=(game.transitions.outdoorRoots??Array.Empty<GameObject>()).Where(x=>x).Concat(new[]{root}).Distinct().ToArray();var birdObject=new GameObject("Distant mountain birds");birdObject.transform.SetParent(root.transform,false);birdObject.transform.position=game.villageSpawn.position+new Vector3(-9,5,13);var src=birdObject.AddComponent<AudioSource>();src.playOnAwake=false;src.spatialBlend=1;src.volume=.22f;src.minDistance=6;src.maxDistance=34;src.dopplerLevel=0;src.rolloffMode=AudioRolloffMode.Logarithmic;var birds=birdObject.AddComponent<BirdCallAmbience>();birds.game=game;birds.source=src;birds.calls=new[]{LoadClip("SFX_Bird_1"),LoadClip("SFX_Bird_2"),LoadClip("SFX_Bird_3")}.Where(c=>c).ToArray();
   var entranceActions=scene.GetRootGameObjects().SelectMany(x=>x.GetComponentsInChildren<VillageAction>(true)).Where(a=>a.kind=="enter").OrderBy(a=>a.index).ToArray();if(entranceActions.Length!=6)throw new Exception("Expected six village entrance actions");
   for(int i=0;i<entranceActions.Length;i++){var action=entranceActions[i];var label=scene.GetRootGameObjects().SelectMany(x=>x.GetComponentsInChildren<TextMeshPro>(true)).FirstOrDefault(t=>t.text.StartsWith(VillageGame.Houses[i],StringComparison.Ordinal));if(label){label.text=VillageGame.Houses[i].ToUpperInvariant()+"\nE  ?? INVESTIGATE";label.font=font;label.fontStyle=FontStyles.Bold;label.fontSize=1.05f;label.color=i==5?new Color(1,.53f,.35f):new Color(1,.82f,.48f);label.characterSpacing=2;label.fontSharedMaterial=signFontMaterial;label.textWrappingMode=TextWrappingModes.Normal;}
@@ -72,7 +72,28 @@ namespace ForgottenVillage.Editor {
  static void AddDust(Transform parent){var go=new GameObject("Slow suspended lab dust");go.transform.SetParent(parent,false);go.transform.localPosition=new Vector3(0,1.3f,.4f);var ps=go.AddComponent<ParticleSystem>();var main=ps.main;main.loop=true;main.startLifetime=12;main.startSpeed=.025f;main.startSize=.018f;main.startColor=new Color(.45f,.59f,.72f,.24f);main.maxParticles=30;var emission=ps.emission;emission.rateOverTime=2;var shape=ps.shape;shape.shapeType=ParticleSystemShapeType.Box;shape.scale=new Vector3(4,2.2f,2.6f);var renderer=ps.GetComponent<ParticleSystemRenderer>();renderer.renderMode=ParticleSystemRenderMode.Billboard;renderer.sharedMaterial=dustMaterial;}
  
   static GameObject Prop(string relative,Transform parent,Vector3 p,float scale,Quaternion rotation){string path="Assets/_Course Library/_Prefabs/"+relative+".prefab";var prefab=AssetDatabase.LoadAssetAtPath<GameObject>(path);if(!prefab)return null;var o=(GameObject)PrefabUtility.InstantiatePrefab(prefab);o.name=prefab.name+" room dressing";o.transform.SetParent(parent,false);o.transform.localPosition=p;o.transform.localRotation=rotation;o.transform.localScale=Vector3.one*scale;var renderers=o.GetComponentsInChildren<Renderer>(true);if(renderers.Length>0){Bounds b=renderers[0].bounds;foreach(var r in renderers)b.Encapsulate(r.bounds);float max=Mathf.Max(b.size.x,Mathf.Max(b.size.y,b.size.z));if(max>.001f)o.transform.localScale*=TargetSize(relative)/max;}return o;}
- static AudioClip LoadClip(string name){string[] ids=AssetDatabase.FindAssets(name+" t:AudioClip",new[]{"Assets/_Course Library/Audio"});foreach(var id in ids){var p=AssetDatabase.GUIDToAssetPath(id);if(Path.GetFileNameWithoutExtension(p)==name)return AssetDatabase.LoadAssetAtPath<AudioClip>(p);}return null;}
+ internal static void BindAudio(VillageAudio audio){
+  audio.clickAsset=LoadClip("SFX_UI_Click_1");
+  audio.successAsset=LoadClip("SFX_Game_Success");
+  audio.villageMusic=LoadClip("Music_Classical_Bach_Goldberg-Variations");
+  audio.laboratoryMusic=LoadClip("Music_Classical_Beethoven_Moonlight-Sonata");
+  audio.dreamMusic=LoadClip("Music_Classical_Chopin_Nocturne-no-2");
+  audio.engine=LoadClip("SFX_Loop_Machine");
+  audio.wind=LoadClip("SFX_Loop_Wind");
+  audio.roomTone=LoadClip("SFX_Loop_Fire");
+  audio.door=LoadClip("SFX_Impact_Log02");
+  audio.greeting=LoadClip("SFX_UI_Quick_2");
+  audio.positive=LoadClip("SFX_UI_Game_Positive");
+  audio.negative=LoadClip("SFX_UI_Game_Negative");
+  audio.crash=LoadClip("SFX_Impact_Heavy_2");
+  audio.woodTap=LoadClip("SFX_Impact_Log03");
+  audio.powerUp=LoadClip("SFX_Machine_Powerup");
+  audio.scan=LoadClip("SFX_UI_SciFi_Forward");
+  audio.clue=LoadClip("GetPickup");
+  audio.labReader=LoadClip("SFX_Polaroid_Print");
+  audio.ending=LoadClip("SFX_Machine_Stamp");
+ }
+ internal static AudioClip LoadClip(string name){string[] ids=AssetDatabase.FindAssets(name+" t:AudioClip",new[]{"Assets/_Course Library/Audio","Assets/PlanetaryDefence/Audio"});foreach(var id in ids){var p=AssetDatabase.GUIDToAssetPath(id);if(Path.GetFileNameWithoutExtension(p)==name)return AssetDatabase.LoadAssetAtPath<AudioClip>(p);}return null;}
  static GameObject Cube(string name,Vector3 p,Vector3 size,Material material,Transform parent){var o=GameObject.CreatePrimitive(PrimitiveType.Cube);o.name=name;o.transform.SetParent(parent,false);o.transform.localPosition=p;o.transform.localScale=size;if(material)o.GetComponent<Renderer>().sharedMaterial=material;var collider=o.GetComponent<Collider>();if(collider)collider.enabled=false;return o;}
  static TextMeshPro Text(string text,Vector3 p,float width,float height,Transform parent){var go=new GameObject("Field signage ??"+text.Split('\n')[0],typeof(TextMeshPro));go.transform.SetParent(parent,false);go.transform.localPosition=p;var t=go.GetComponent<TextMeshPro>();t.font=font;t.text=text;t.fontSize=.32f;t.fontSizeMin=.1f;t.fontSizeMax=.32f;t.enableAutoSizing=true;t.alignment=TextAlignmentOptions.Center;t.color=new Color(1,.86f,.62f);t.fontSharedMaterial=signFontMaterial;t.rectTransform.sizeDelta=new Vector2(width,height);return t;}
 }
