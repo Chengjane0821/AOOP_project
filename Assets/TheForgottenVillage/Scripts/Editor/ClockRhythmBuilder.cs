@@ -65,7 +65,7 @@ namespace ForgottenVillage.Editor {
             var point = new GameObject("Stationary clock playing point"); point.transform.SetParent(arena.transform, false);
             point.transform.localPosition = new Vector3(.2f, .15f, -1.65f); run.playingPoint = point.transform;
             var vrPoint = new GameObject("Reachable six bell VR playing point"); vrPoint.transform.SetParent(arena.transform,false);
-            vrPoint.transform.localPosition = new Vector3(.2f,.15f,.03f); run.vrPlayingPoint = vrPoint.transform;
+            vrPoint.transform.localPosition = new Vector3(.2f,.15f,-.18f); run.vrPlayingPoint = vrPoint.transform;
             ClearDisplaySpace(house);
             var wood=WorkshopArt.Mat("Clock open stand walnut",new Color(.29f,.19f,.12f),0,.20f);
             var navy=WorkshopArt.Mat("Clock arcade navy",new Color(.025f,.043f,.075f),0,.12f);
