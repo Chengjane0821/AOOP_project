@@ -312,17 +312,17 @@ Unity 已設 Application.runInBackground=true，但頭盔作業系統仍可能�
 
 ## 12. 五間房屋完整流程
 
-每間的共通步驟：完成小遊戲 → 聽 NPC 恢復記憶 → 打開 Journal 的 Object quest（或居民的 Investigate record）→ Start verification → 展示實物 → 等 Camera verified → **Collect clue** → Journal 顯示已取得 → 走出口返回村莊。
+完成小遊戲並與居民互動後，調查頁會自動要求辨識。Technician 在防衛成功時就送出請求，可在閱讀診斷記憶時展示手機。收到 Camera verified 後回到調查頁，按 **Collect clue**。若缺少連線設定，請在該頁開啟 Camera settings，輸入服務 URL 與 token 並套用。辨識失敗時可按 Start verification 重試。
 成功掃描先保存物件證據，不會自動跳過 Collect clue。相同物件或同線索重複掃描不會增加另一條線索。
 現有額外敘事條件仍保留：Elder 檢視照片、Alchemist 檢視夢境紀錄；另外三屋完成恢復記憶對話。
 
 | 房屋／場景 | 玩家動作與通關 | 真實物件／線索 |
 |---|---|---|
-| Elder / EldersHouse | 控制球拍回擊，贏得三戰兩勝，聽恢復記憶對話並檢視解鎖照片；照片頁可按 Verify keyboard | 鍵盤完整平放於相機前；clue_1：The Forgotten Person / Scratched Photograph |
+| Elder / EldersHouse | 三次機會內回擊十球，聽恢復記憶對話並檢視照片，觸發鍵盤辨識 | 鍵盤完整平放於相機前；clue_1：The Forgotten Person / Scratched Photograph |
 | Alchemist / AlchemistsHouse | 飛機避障生存 60 有效秒；可用控制器模式（左搖桿與升降）或現有身體追蹤模式；結束夢境後對話並檢視紀錄 | 打開筆電讓螢幕與鍵盤都清楚可見；clue_2：Memory Signal Filtering Record |
 | Carpenter / CarpentersHouse | Quick Hands 60 秒達 900 分；打發光標靶、0.4 秒內雙手配對、躲避工具，完成恢復記憶 | 滑鼠放亮色或對比背景，別被手蓋住；clue_3：**Analog Front-End Records** |
 | Technician / TechniciansHouse | Planetary Defence：瞄準／Select 20 艘敵艦，5 HP 至少剩 1；完成 NPC 記憶對話 | 手機占足夠畫面，減少反光；clue_4：Safety Controller Software Record |
-| Clockmaker / ClockmakersHouse | Rhythm Repair：六鐘兩排，48 音至少 34 命中、最多 12 額外敲擊；命中黃金標記並完成對話 | 清楚錶面的時鐘；clue_5：Timing Analysis Record |
+| Clockmaker / ClockmakersHouse | Rhythm Repair：六鐘兩排，48 音至少 30 命中、最多 12 額外敲擊；命中黃金標記並完成對話 | 清楚錶面的時鐘；clue_5：Timing Analysis Record |
 
 在相機前先拿開其他類似物件，保持目標穩定數秒；每秒速度依 Pi 與模型而異，三影格不是固定三秒。
 failed 表示看到不符物件，timeout 常是沒看見、信心不足或動得太快；任何失敗都不發線索。
@@ -446,7 +446,7 @@ git pull --ff-only origin main
 4. **Pi raspberry_pi 目錄**：`bash scripts/health.sh`；必須 ready=true，否則修相機／模型，不進 Demo。
 5. Windows 開 Unity 6000.0.80f1 → `Assets/Scenes/rpgpp_lt_scene_1.0.unity` → Play。
 6. Settings → Camera settings → Camera URL、Access token → Apply connection → Test connection，看到 LIVE passed。
-7. Start Game → 與 Elder 介紹 → 進任一屋完成遊戲／記憶／紀錄 → Start verification。
+7. Start Game → 與 Elder 介紹 → 進任一屋完成遊戲／記憶／紀錄 → 展示指定實物；需要重試時按 Start verification。
 8. 拿下頭盔，展示該屋實物，戴回後確認 Camera verified → Collect clue → 返回村莊。
 9. 重複五屋，Objects 5/5、Clues 5/5 → Abandoned House → 調查與最終信件。
 10. 若現場硬體無法排除，返回村莊明確切 **MOCK MODE** 使用獨立測試存檔，對觀眾說明是模擬；不得宣稱 YOLO 實測成功。
