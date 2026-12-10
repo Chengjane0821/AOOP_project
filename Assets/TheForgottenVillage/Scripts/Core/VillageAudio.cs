@@ -4,7 +4,7 @@ namespace ForgottenVillage {
     [DisallowMultipleComponent]
     public class VillageAudio : MonoBehaviour {
         public AudioSource effects, ambient;
-        public AudioClip dreamMusic;
+        public AudioClip dreamMusic, engine;
         public AudioClip villageMusic, wind, roomTone;
         public AudioClip door;
         public AudioClip greeting;
@@ -40,6 +40,8 @@ namespace ForgottenVillage {
         }
 
         void Start() => SetRoom(-1);
+
+        public void FlightMotor(bool flying) => Loop(ambient, flying ? engine : roomTone);
 
         public void EnterDream() => Loop(music, dreamMusic);
 

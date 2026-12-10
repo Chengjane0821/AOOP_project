@@ -27,6 +27,7 @@ public class PlaneDreamRun : MonoBehaviour {
   if((state.phase==PlaneRunState.Phase.Flying||state.phase==PlaneRunState.Phase.Countdown)&&g.ui.IsOpen)state.Pause();
   if(state.phase==PlaneRunState.Phase.Paused&&!g.ui.IsOpen)Resume();
   if(!g.player.IsVR&&Keyboard.current?.rKey.wasPressedThisFrame==true){if(state.phase==PlaneRunState.Phase.Failed)Begin();else Recalibrate();}
+  g.audioFeedback?.FlightMotor(state.phase==PlaneRunState.Phase.Flying);
   Refresh();
  }
  void FixedUpdate(){if(!InDream||house.game.ui.IsOpen)return;
