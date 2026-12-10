@@ -13,6 +13,7 @@ namespace ForgottenVillage {
         public AudioClip woodTap;
         public AudioClip powerUp;
         public AudioClip scan;
+        public AudioClip clue;
         public AudioClip clickAsset, successAsset;
         AudioSource music;
 
