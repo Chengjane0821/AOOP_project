@@ -40075,6 +40075,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   effects: {fileID: 0}
   ambient: {fileID: 0}
+  positive: {fileID: 8300000, guid: a6e6cb127e7044a3eaa8772d8a314706, type: 3}
+  negative: {fileID: 8300000, guid: a6d54794b4ce94de1b7b1587af379192, type: 3}
   greeting: {fileID: 8300000, guid: eb6747799fac14af58d8c4fc5410fc1e, type: 3}
   door: {fileID: 8300000, guid: 5fa2a1e03047f4f37a8f475c272636e7, type: 3}
   wind: {fileID: 8300000, guid: ac26011162cb54a1e8e5281a89bd5282, type: 3}

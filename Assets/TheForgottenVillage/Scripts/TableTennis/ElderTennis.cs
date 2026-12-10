@@ -52,7 +52,7 @@ public class ElderTennis : MonoBehaviour {
   if(rules.phase==TennisRules.Phase.Won){FinishChallenge();return true;}
   lastPlayer=player;landed=false;bounces=0;rallyTime=0;
   ball.Strike(transform.TransformDirection(Vector3.ClampMagnitude(outgoing,tuning.maximumBallSpeed)));
-  if(player)Feedback("Nice Hit!",1.4f);
+  if(player){Feedback("Nice Hit!",1.4f);game.audioFeedback?.Play(game.audioFeedback.positive,.45f);}
   return true;
  }
  public TennisFeedback feel;
@@ -65,7 +65,10 @@ public class ElderTennis : MonoBehaviour {
  public void BallOut(){if(RallyActive)EndRally(landed?lastPlayer:!lastPlayer);}
  void EndRally(bool playerWon){if(!RallyActive)return;rules.EndRally(!playerWon);ball.Park(ball.Body.position);timer=3;
   if(rules.phase==TennisRules.Phase.Lost)FinishChallenge();
-  else Feedback(playerWon?"Elder missed!":"Miss!",3);
+  else {
+   if(!playerWon)game.audioFeedback?.Play(game.audioFeedback.negative,.7f);
+   Feedback(playerWon?"Elder missed!":"Miss!",3);
+  }
   RefreshScore();
  }
  void FinishChallenge(){
