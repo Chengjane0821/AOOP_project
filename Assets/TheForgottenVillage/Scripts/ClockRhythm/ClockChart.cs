@@ -10,7 +10,7 @@ namespace ForgottenVillage {
         public const int CountIn = 4;
         public const int LaneCount = 6;
         public const int NoteCount = 48;
-        public const int RequiredHits = (NoteCount * 7 + 9) / 10;
+        public const int RequiredHits = 30;
         public const int MaxStrays = NoteCount / 4;
         // Three phrases alternate between the two rows, then build to a finale.
         // Single notes and at least one beat between notes retain one-hand play.

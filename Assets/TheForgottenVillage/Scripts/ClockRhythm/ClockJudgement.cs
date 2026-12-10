@@ -13,6 +13,6 @@ namespace ForgottenVillage {
             return distance <= PerfectWindow ? ClockHit.Perfect :
                 distance <= GoodWindow ? ClockHit.Good : ClockHit.Miss;
         }
-        public static bool Passed(int hits, int total) => total > 0 && hits * 10 >= total * 7;
+        public static bool Passed(int hits, int total) => total >= ClockChart.RequiredHits && hits >= ClockChart.RequiredHits;
     }
 }

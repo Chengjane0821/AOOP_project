@@ -11,7 +11,7 @@ namespace ForgottenVillage {
         public int BestCombo { get; private set; }
         public int Strays { get; private set; }
         public int Resolved => Hits + Misses;
-        public int RequiredHits => (Notes.Length * 7 + 9) / 10;
+        public int RequiredHits => ClockChart.RequiredHits;
         public int MaxStrays => Notes.Length / 4;
         public bool Finished => Resolved == Notes.Length;
         public bool Passed => Finished && ClockJudgement.Passed(Hits, Notes.Length) && Strays <= MaxStrays;
