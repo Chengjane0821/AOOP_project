@@ -59,7 +59,7 @@ public class VillageUI : MonoBehaviour {
  // TMP pagination retains the full dialogue at its readable font size, including callers
  // that adjust body.fontSize after Show. It never changes the Canvas or panel pose.
  void LateUpdate(){
-  if(tracker)tracker.gameObject.SetActive(!IsOpen);
+  if(tracker)tracker.gameObject.SetActive(!IsOpen && !(game.house==4 && game.player && game.player.ActivityConsumesJournalKey));
   if(prompt)prompt.gameObject.SetActive(!IsOpen);
   if(!IsOpen||!body||!textPages)return;
   if(body.havePropertiesChanged)body.ForceMeshUpdate();
