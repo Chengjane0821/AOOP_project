@@ -43,7 +43,7 @@ namespace ForgottenVillage {
         public void SampleContact(int hand, Vector3 position, bool acceptInput) {
             if (hand < 0 || hand >= inside.Length) return;
             if (targets == null) targets = GetComponentsInChildren<ClockBell>();
-            int contact = -1; float nearest = .055f * .055f;
+            int contact = -1; float nearest = .085f * .085f;
             foreach (var bell in targets) {
                 if (!bell || !bell.gameObject.activeInHierarchy) continue;
                 var collider = bell.GetComponent<Collider>(); if (!collider || !collider.enabled) continue;
