@@ -63,7 +63,7 @@ namespace ForgottenVillage.Editor {
             arena.AddComponent<ClockRhythmInput>().run = run;
             run.view = arena.AddComponent<ClockRhythmView>();
             var point = new GameObject("Stationary clock playing point"); point.transform.SetParent(arena.transform, false);
-            point.transform.localPosition = new Vector3(.2f, .15f, -1.65f); run.playingPoint = point.transform;
+            point.transform.localPosition = new Vector3(.2f, .15f, -3.25f); run.playingPoint = point.transform;
             var vrPoint = new GameObject("Reachable six bell VR playing point"); vrPoint.transform.SetParent(arena.transform,false);
             vrPoint.transform.localPosition = new Vector3(.2f,.15f,-.18f); run.vrPlayingPoint = vrPoint.transform;
             ClearDisplaySpace(house);
