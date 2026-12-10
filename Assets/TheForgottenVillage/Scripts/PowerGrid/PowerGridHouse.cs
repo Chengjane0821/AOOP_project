@@ -27,11 +27,12 @@ namespace ForgottenVillage {
             if(defence){if(defence.Session==null||!defence.Session.Won)return;}
             else if(!run||run.Session==null||!run.Session.Won)return;
             game.state.technicianGridWon=true;game.state.puzzleSolved[3]=true;game.Commit();
+            if (!game.state.ObjectVerified(3) && !game.recognition.Waiting) game.recognition.Begin(3);
             if(game.audioFeedback)game.audioFeedback.Success();Recovery();
         }
         public void Recovery(){
             if(!game||game.house!=3||!game.state.technicianGridWon)return;
-            game.ui.Show("Technician / I remember","The machines... you brought them back. We repaired this workshop together.\nThe restored controller log records unsafe=true, yet the old software said RUN.\nA repaired reference-based controller correctly says STOP. I can recover both tests for you.");
+            game.ui.Show("Technician / I remember","The machines... you brought them back. We repaired this workshop together.\nThe restored controller log records unsafe=true, yet the old software said RUN.\nA repaired reference-based controller correctly says STOP. I can recover both tests for you. Show a cell phone to the camera to verify the record.");
             game.ui.Button("Recover diagnostic log",()=>{
                 game.state.faultyTest=Engineering.ControllerAllowsRun(false,true);
                 game.state.fixedTest=!Engineering.ControllerAllowsRun(true,true);
