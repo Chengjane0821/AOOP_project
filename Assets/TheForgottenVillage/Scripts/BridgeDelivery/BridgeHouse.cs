@@ -29,7 +29,7 @@ namespace ForgottenVillage {
             game.ui.Show("Carpenter / I remember", "Those little wheels... we built these bridges together. You always tested the load before trusting a design.\nI kept the analog front-end record from your experiment. Its common-source stage inverted the signal; transconductance and the drain load set its gain.\nLet us recover the record together.");
             game.ui.Button("Remember together", () => {
                 if (!game || game.house != 2 || !game.state.carpenterBridgeWon) return;
-                game.state.carpenterMemoryRecovered = true; game.Commit(); game.ui.ObjectQuest(2);
+                game.state.carpenterMemoryRecovered = true; game.Commit(); game.ui.InvestigateObject(2);
             });
         }
         void OnDisable() { if (run) run.Stop(); }

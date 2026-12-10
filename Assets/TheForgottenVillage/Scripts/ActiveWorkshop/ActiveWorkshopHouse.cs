@@ -26,7 +26,7 @@ namespace ForgottenVillage {
             game.ui.Show("Carpenter / I remember", "We used to play this game after working in the shop. You always tried to beat my score.\nI remember your experiment now. I kept its analog front-end record: the common-source stage inverted the signal, and transconductance with the drain load set its gain.");
             game.ui.Button("Remember together", () => {
                 if (!game || game.house != 2 || !game.state.carpenterArcadeWon) return;
-                game.state.carpenterMemoryRecovered = true; game.Commit(); game.ui.ObjectQuest(2);
+                game.state.carpenterMemoryRecovered = true; game.Commit(); game.ui.InvestigateObject(2);
             });
         }
         void OnDisable() { if (run) run.Stop(); }
