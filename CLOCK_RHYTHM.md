@@ -7,7 +7,7 @@ selectable bells. No camera movement is required.
 
 The run has a four-beat count-in and three increasingly varied 16-note phrases. Notes
 approach visibly before their beat; shape, lane numbers and sound supplement
-colour. A successful run needs 70% of notes hit. Misses break the combo, and a
+colour. A successful run needs 30 of 48 notes hit. Misses break the combo, and a
 failed run can be retried immediately. Pausing freezes musical time.
 
 Success restores the clocks and unlocks the Clockmaker's short memory. The
@@ -30,10 +30,10 @@ and input-offset calibration. I opens inventory and also freezes musical time.
 During the challenge J is reserved for bell 4; it opens the journal normally
 again after leaving the activity.
 
-At 90 BPM the 48-note run lasts about 42 seconds, plus menu time. Its three
+At 64 BPM the 48-note run lasts about 60 seconds, plus menu time. Its three
 phrases explore both rows, alternate between them, and build to a faster finale.
 All notes remain single strikes with at least one beat between them, retaining
-one-hand play. Perfect is within 90 ms; Good within 200 ms. At least 34 hits and
+one-hand play. Perfect is within 160 ms; Good within 340 ms. At least 30 hits and
 at most 12 extra strikes
 are required. A missed note or off-beat strike breaks the combo. Lit rings,
 numbers, hand positions, text feedback and distinct sounds communicate timing.
