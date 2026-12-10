@@ -5,7 +5,7 @@ namespace ForgottenVillage {
         public ClockNote(int lane, double time) { Lane = lane; Time = time; }
     }
     public static class ClockChart {
-        public const int BeatsPerMinute = 90;
+        public const int BeatsPerMinute = 64;
         public const double Beat = 60.0 / BeatsPerMinute;
         public const int CountIn = 4;
         public const int LaneCount = 6;
