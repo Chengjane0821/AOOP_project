@@ -31,7 +31,10 @@ public class TennisBall : MonoBehaviour {
  void OnCollisionEnter(Collision collision){if(!match||!match.RallyActive)return;var surface=collision.collider.GetComponent<TennisSurface>();
   if(surface&&surface.kind==TennisSurface.Kind.Table){if(collision.contactCount>0&&collision.GetContact(0).normal.y>.5f&&match.transform.InverseTransformPoint(Body.position).y>=.75f)match.TableBounce(Body.position);else match.BallOut();}
   else if(surface&&surface.kind==TennisSurface.Kind.Net)match.NetFault();
-  else match.BallOut();
+  else {
+   if(surface && surface.kind==TennisSurface.Kind.Floor && match.feel)match.feel.Bounce();
+   match.BallOut();
+  }
  }
  public void Strike(Vector3 outgoing){Body.AddForce((outgoing-Body.linearVelocity)*Body.mass,ForceMode.Impulse);}
 }

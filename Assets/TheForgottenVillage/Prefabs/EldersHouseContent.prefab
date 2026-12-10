@@ -1746,8 +1746,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   match: {fileID: 4758394240018269772}
   audioSource: {fileID: 0}
-  hitClip: {fileID: 0}
-  bounceClip: {fileID: 0}
+  hitClip: {fileID: 8300000, guid: de71552a2aee34906aaf9ec2749b888f, type: 3}
+  bounceClip: {fileID: 8300000, guid: 4469071d9ffe04738b4c4992bda32cf2, type: 3}
 --- !u!1 &2223205947494051532
 GameObject:
   m_ObjectHideFlags: 0
