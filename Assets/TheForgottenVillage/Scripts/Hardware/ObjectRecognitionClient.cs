@@ -101,6 +101,7 @@ namespace ForgottenVillage {
             ActiveQuest = -1; RequestId = null;
             status = (result.simulated ? "MOCK" : "Camera") + " verified " + result.objectName + ". Collect your clue.";
             if (game.ui) { game.ui.Toast(status); game.ui.RefreshObjectQuest(house); }
+            game.audioFeedback?.Play(game.audioFeedback.positive);
             VerificationSucceeded?.Invoke(result);
             return true;
         }
@@ -156,6 +157,7 @@ namespace ForgottenVillage {
             int house = ActiveQuest;
             ActiveQuest = -1; RequestId = null; polling = null; status = message;
             if (game && game.ui) { game.ui.Toast(message); game.ui.RefreshObjectQuest(house); }
+            if(game && game.audioFeedback)game.audioFeedback.Play(game.audioFeedback.negative);
             VerificationFailed?.Invoke(message);
         }
     }
