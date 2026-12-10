@@ -75,8 +75,10 @@ public class ElderTennis : MonoBehaviour {
   Running=false;game.player.ActivityLocksMovement=false;playerPaddle.gameObject.SetActive(false);
   ball.Park(ball.Body.position);
   if(rules.phase==TennisRules.Phase.Won){
+   game.audioFeedback?.Success();
    Feedback("Challenge Complete!",3);game.state.elderTennisWon=true;game.state.puzzleSolved[0]=true;game.Commit();Memory();
   }else{
+   game.audioFeedback?.Play(game.audioFeedback.negative);
    Feedback("Challenge Failed — Try Again",3);game.ui.Show("Challenge Failed — Try Again","Return ten shots across three chances.");game.ui.Button("Retry match",StartMatch);game.ui.Button("Maybe later",game.ui.Close);
   }
   RefreshScore();
