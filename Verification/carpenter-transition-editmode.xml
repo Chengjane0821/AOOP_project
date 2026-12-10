@@ -1,0 +1,99 @@
+<?xml version="1.0" encoding="utf-8"?>
+<test-run id="2" testcasecount="12" result="Passed" total="12" passed="12" failed="0" inconclusive="0" skipped="0" asserts="0" engine-version="3.5.0.0" clr-version="4.0.30319.42000" start-time="2026-12-07 08:43:11Z" end-time="2026-12-07 08:43:11Z" duration="0.6236894">
+  <test-suite type="TestSuite" id="1000" name="Modern Room" fullname="Modern Room" runstate="Runnable" testcasecount="141" result="Passed" start-time="2026-12-07 08:43:11Z" end-time="2026-12-07 08:43:11Z" duration="0.623689" total="12" passed="12" failed="0" inconclusive="0" skipped="0" asserts="0">
+    <properties>
+      <property name="platform" value="EditMode" />
+    </properties>
+    <test-suite type="Assembly" id="1164" name="Assembly-CSharp-Editor.dll" fullname="C:/Users/User/Desktop/雞米范/大三上/AOOP/Final_proj/AOOP_project/Library/ScriptAssemblies/Assembly-CSharp-Editor.dll" runstate="Runnable" testcasecount="141" result="Passed" start-time="2026-12-07 08:43:11Z" end-time="2026-12-07 08:43:11Z" duration="0.499674" total="12" passed="12" failed="0" inconclusive="0" skipped="0" asserts="0">
+      <properties>
+        <property name="_PID" value="60268" />
+        <property name="_APPDOMAIN" value="Unity Child Domain" />
+        <property name="platform" value="EditMode" />
+        <property name="EditorOnly" value="True" />
+      </properties>
+      <test-suite type="TestSuite" id="1165" name="ForgottenVillage" fullname="ForgottenVillage" runstate="Runnable" testcasecount="141" result="Passed" start-time="2026-12-07 08:43:11Z" end-time="2026-12-07 08:43:11Z" duration="0.426053" total="12" passed="12" failed="0" inconclusive="0" skipped="0" asserts="0">
+        <properties />
+        <test-suite type="TestSuite" id="1166" name="Tests" fullname="ForgottenVillage.Tests" runstate="Runnable" testcasecount="141" result="Passed" start-time="2026-12-07 08:43:11Z" end-time="2026-12-07 08:43:11Z" duration="0.328142" total="12" passed="12" failed="0" inconclusive="0" skipped="0" asserts="0">
+          <properties />
+          <test-suite type="TestFixture" id="1147" name="VillagePlayerLocomotionTests" fullname="ForgottenVillage.Tests.VillagePlayerLocomotionTests" classname="ForgottenVillage.Tests.VillagePlayerLocomotionTests" runstate="Runnable" testcasecount="12" result="Passed" start-time="2026-12-07 08:43:11Z" end-time="2026-12-07 08:43:11Z" duration="0.227246" total="12" passed="12" failed="0" inconclusive="0" skipped="0" asserts="0">
+            <properties />
+            <test-case id="1148" name="ActivityLockStopsGravityAndManualLocomotion" fullname="ForgottenVillage.Tests.VillagePlayerLocomotionTests.ActivityLockStopsGravityAndManualLocomotion" methodname="ActivityLockStopsGravityAndManualLocomotion" classname="ForgottenVillage.Tests.VillagePlayerLocomotionTests" runstate="Runnable" seed="1050883570" result="Passed" start-time="2026-12-07 08:43:11Z" end-time="2026-12-07 08:43:11Z" duration="0.062118" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1151" name="BeforeGameplayStopsGravityAndManualLocomotion" fullname="ForgottenVillage.Tests.VillagePlayerLocomotionTests.BeforeGameplayStopsGravityAndManualLocomotion" methodname="BeforeGameplayStopsGravityAndManualLocomotion" classname="ForgottenVillage.Tests.VillagePlayerLocomotionTests" runstate="Runnable" seed="1971877827" result="Passed" start-time="2026-12-07 08:43:11Z" end-time="2026-12-07 08:43:11Z" duration="0.001454" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1150" name="BusyTransitionStopsGravityAndManualLocomotion" fullname="ForgottenVillage.Tests.VillagePlayerLocomotionTests.BusyTransitionStopsGravityAndManualLocomotion" methodname="BusyTransitionStopsGravityAndManualLocomotion" classname="ForgottenVillage.Tests.VillagePlayerLocomotionTests" runstate="Runnable" seed="1062050954" result="Passed" start-time="2026-12-07 08:43:11Z" end-time="2026-12-07 08:43:11Z" duration="0.001657" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1152" name="ClearingLastMovementLockRestoresLocomotion" fullname="ForgottenVillage.Tests.VillagePlayerLocomotionTests.ClearingLastMovementLockRestoresLocomotion" methodname="ClearingLastMovementLockRestoresLocomotion" classname="ForgottenVillage.Tests.VillagePlayerLocomotionTests" runstate="Runnable" seed="1885793301" result="Passed" start-time="2026-12-07 08:43:11Z" end-time="2026-12-07 08:43:11Z" duration="0.003308" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1153" name="DesktopRefreshLeavesInactiveXrConfigurationUntouched" fullname="ForgottenVillage.Tests.VillagePlayerLocomotionTests.DesktopRefreshLeavesInactiveXrConfigurationUntouched" methodname="DesktopRefreshLeavesInactiveXrConfigurationUntouched" classname="ForgottenVillage.Tests.VillagePlayerLocomotionTests" runstate="Runnable" seed="531870304" result="Passed" start-time="2026-12-07 08:43:11Z" end-time="2026-12-07 08:43:11Z" duration="0.005253" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1154" name="MovementLockClearsFallVelocityAndPreviouslyQueuedGravity" fullname="ForgottenVillage.Tests.VillagePlayerLocomotionTests.MovementLockClearsFallVelocityAndPreviouslyQueuedGravity" methodname="MovementLockClearsFallVelocityAndPreviouslyQueuedGravity" classname="ForgottenVillage.Tests.VillagePlayerLocomotionTests" runstate="Runnable" seed="2053877211" result="Passed" start-time="2026-12-07 08:43:11Z" end-time="2026-12-07 08:43:11Z" duration="0.006844" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1149" name="OpenMenuStopsGravityAndManualLocomotion" fullname="ForgottenVillage.Tests.VillagePlayerLocomotionTests.OpenMenuStopsGravityAndManualLocomotion" methodname="OpenMenuStopsGravityAndManualLocomotion" classname="ForgottenVillage.Tests.VillagePlayerLocomotionTests" runstate="Runnable" seed="1757872153" result="Passed" start-time="2026-12-07 08:43:11Z" end-time="2026-12-07 08:43:11Z" duration="0.002153" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1155" name="TeleportClearsFallVelocityAndPreviouslyQueuedGravity" fullname="ForgottenVillage.Tests.VillagePlayerLocomotionTests.TeleportClearsFallVelocityAndPreviouslyQueuedGravity" methodname="TeleportClearsFallVelocityAndPreviouslyQueuedGravity" classname="ForgottenVillage.Tests.VillagePlayerLocomotionTests" runstate="Runnable" seed="1591814585" result="Passed" start-time="2026-12-07 08:43:11Z" end-time="2026-12-07 08:43:11Z" duration="0.008211" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1156" name="TeleportHonoursActivityLockBeforeTheNextUpdate" fullname="ForgottenVillage.Tests.VillagePlayerLocomotionTests.TeleportHonoursActivityLockBeforeTheNextUpdate" methodname="TeleportHonoursActivityLockBeforeTheNextUpdate" classname="ForgottenVillage.Tests.VillagePlayerLocomotionTests" runstate="Runnable" seed="1659912091" result="Passed" start-time="2026-12-07 08:43:11Z" end-time="2026-12-07 08:43:11Z" duration="0.001879" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1159" name="VrTeleportPreservesDisabledCharacterController" fullname="ForgottenVillage.Tests.VillagePlayerLocomotionTests.VrTeleportPreservesDisabledCharacterController" methodname="VrTeleportPreservesDisabledCharacterController" classname="ForgottenVillage.Tests.VillagePlayerLocomotionTests" runstate="Runnable" seed="997429309" result="Passed" start-time="2026-12-07 08:43:11Z" end-time="2026-12-07 08:43:11Z" duration="0.001757" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1157" name="VrTeleportPreservesTrackedHeightAndHorizontalCameraOffset" fullname="ForgottenVillage.Tests.VillagePlayerLocomotionTests.VrTeleportPreservesTrackedHeightAndHorizontalCameraOffset" methodname="VrTeleportPreservesTrackedHeightAndHorizontalCameraOffset" classname="ForgottenVillage.Tests.VillagePlayerLocomotionTests" runstate="Runnable" seed="274402520" result="Passed" start-time="2026-12-07 08:43:11Z" end-time="2026-12-07 08:43:11Z" duration="0.009327" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1158" name="VrTeleportRestoresEnabledCharacterController" fullname="ForgottenVillage.Tests.VillagePlayerLocomotionTests.VrTeleportRestoresEnabledCharacterController" methodname="VrTeleportRestoresEnabledCharacterController" classname="ForgottenVillage.Tests.VillagePlayerLocomotionTests" runstate="Runnable" seed="42605584" result="Passed" start-time="2026-12-07 08:43:11Z" end-time="2026-12-07 08:43:11Z" duration="0.001327" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+              <output><![CDATA[Saving results to: C:/Users/User/AppData/LocalLow/Unity/Modern Room\TestResults.xml
+]]></output>
+            </test-case>
+          </test-suite>
+        </test-suite>
+      </test-suite>
+    </test-suite>
+  </test-suite>
+</test-run>
