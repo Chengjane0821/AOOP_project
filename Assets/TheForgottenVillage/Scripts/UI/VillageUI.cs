@@ -65,7 +65,7 @@ public class VillageUI : MonoBehaviour {
   if(body.havePropertiesChanged)body.ForceMeshUpdate();
   RefreshTextPages();
  }
- int objectPage=-1;
+ int objectPage=-1, cameraReturnPage=-1;
  public void Show(string title,string text){objectPage=-1;EnsurePresentation();LayoutContent();BeginPresentation();heading.text=title;heading.fontStyle=FontStyles.Bold;heading.characterSpacing=1;heading.enableAutoSizing=true;heading.fontSizeMin=30;heading.fontSizeMax=42;heading.margin=new Vector4(12,4,12,4);heading.color=new Color(1,.79f,.47f);body.enableAutoSizing=false;body.fontSize=28;body.alignment=TextAlignmentOptions.TopLeft;body.margin=new Vector4(24,14,24,14);body.lineSpacing=4;body.paragraphSpacing=8;body.textWrappingMode=TextWrappingModes.Normal;body.overflowMode=TextOverflowModes.Page;body.pageToDisplay=1;body.text=text;EnsureTextPages();textPages.anchoredPosition=new Vector2(0,-132);textPages.gameObject.SetActive(false);dossier.text=title.Contains("Engineering")?"ENGINEERING NOTE   /   LIVE MEASUREMENT":title.Contains("Journal")||title.Contains("CASE NOTE")?"INVESTIGATION JOURNAL   /   EVIDENCE LEDGER":"FIELD DOSSIER   /   MEMORY INTERFACE CONTROLLER";foreach(Transform t in buttons){t.gameObject.SetActive(false);Destroy(t.gameObject);}}
  System.Collections.IEnumerator PanelIn(){float t=0;while(t<1){t=Mathf.Min(1,t+Time.unscaledDeltaTime/.16f);float e=1-Mathf.Pow(1-t,3);panel.localScale=Vector3.one*Mathf.Lerp(.975f,1,e);yield return null;}panel.localScale=Vector3.one;panelMotion=null;}
  bool Place(){if(!game.player||!game.player.View)return false;var cam=game.player.View.transform;var forward=game.player.IsVR?Vector3.ProjectOnPlane(cam.forward,Vector3.up).normalized:cam.forward;if(forward.sqrMagnitude<.1f)forward=Vector3.forward;transform.position=cam.position+forward*2.4f;transform.rotation=game.player.IsVR?Quaternion.LookRotation(forward):cam.rotation;canvas.worldCamera=game.player.View;return true;}
@@ -157,6 +157,10 @@ public class VillageUI : MonoBehaviour {
   Button("Camera settings",CameraSettings);Button("Close",()=>{game.recognition.Cancel();Close();});
  }
  public void CameraSettings(){
+  cameraReturnPage=objectPage;
+  DrawCameraSettings();
+ }
+ void DrawCameraSettings(){
   game.recognition.Cancel();
   Show("Object camera connection","Mode: "+(game.recognition.simulation?"SIMULATION - no camera evidence":"LIVE Raspberry Pi camera")+"\nEnter the Pi service URL and its access token. The token is kept only for this session. Switch modes in the village.\n"+game.recognition.status+"");
   // Reserve separate bands for explanatory text, text paging, and both input fields.
@@ -164,10 +168,10 @@ public class VillageUI : MonoBehaviour {
   textPages.anchoredPosition=new Vector2(0,14);
   var address=ConnectionField("Camera URL",game.recognition.endpoint,-44,false);
   var token=ConnectionField("Access token",game.recognition.accessToken,-108,true);
-  Button("Apply connection",()=>{game.recognition.endpoint=address.text.Trim().TrimEnd('/');game.recognition.accessToken=token.text;Settings();});
-  Button("Simulation / Live",()=>{game.recognition.endpoint=address.text.Trim().TrimEnd('/');game.recognition.accessToken=token.text;game.recognition.SetSimulation(!game.recognition.simulation);CameraSettings();});
+  Button("Apply connection",()=>{game.recognition.endpoint=address.text.Trim().TrimEnd('/');game.recognition.accessToken=token.text;if(cameraReturnPage>=0)InvestigateObject(cameraReturnPage);else Settings();});
+  Button("Simulation / Live",()=>{game.recognition.endpoint=address.text.Trim().TrimEnd('/');game.recognition.accessToken=token.text;game.recognition.SetSimulation(!game.recognition.simulation);DrawCameraSettings();});
   Button("Test connection",()=>{game.recognition.endpoint=address.text.Trim().TrimEnd('/');game.recognition.accessToken=token.text;game.recognition.TestConnection();});
-  Button("Back",Settings);
+  Button("Back",()=>{if(cameraReturnPage>=0)ObjectQuest(cameraReturnPage);else Settings();});
  }
  TMP_InputField ConnectionField(string name,string value,float y,bool secret){
   var rect=Rect(name,buttons,new Vector2(880,48),new Vector2(0,y-buttons.anchoredPosition.y));
