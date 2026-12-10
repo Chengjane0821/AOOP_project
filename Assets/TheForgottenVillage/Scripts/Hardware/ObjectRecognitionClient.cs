@@ -98,7 +98,7 @@ namespace ForgottenVillage {
             int house = ActiveQuest;
             if (!game.state.CanInvestigate(house) || game.state.simulation != simulation) return false;
             game.state.objects[house] = result.ToEvidence(); game.Commit();
-            ActiveQuest = -1; RequestId = null;
+            ActiveQuest = -1; RequestId = null; polling = null;
             status = (result.simulated ? "MOCK" : "Camera") + " verified " + result.objectName + ". Collect your clue.";
             if (game.ui) { game.ui.Toast(status); game.ui.RefreshObjectQuest(house); }
             game.audioFeedback?.Play(game.audioFeedback.positive);
@@ -126,7 +126,7 @@ namespace ForgottenVillage {
             status = "Show a " + ObjectQuests.Categories[house] + " to the camera, then return to VR.";
             if (game.ui) game.ui.RefreshObjectQuest(house);
             int failures = 0;
-            while (Waiting && RequestId == id && Time.realtimeSinceStartup < deadline) {
+            while (Waiting && RequestId == id) {
                 yield return new WaitForSecondsRealtime(.75f);
                 current = UnityWebRequest.Get(endpoint.TrimEnd('/') + "/verify/" + id); Configure(current);
                 yield return current.SendWebRequest();
@@ -145,6 +145,7 @@ namespace ForgottenVillage {
                     if (!Receive(result)) Fail("Camera evidence failed confidence, object or frame validation.");
                     yield break;
                 }
+                if (result.status == "pending" && Time.realtimeSinceStartup >= deadline) break;
                 if (result.status != "pending") { Fail("Camera " + result.status + ": " + result.message); yield break; }
             }
             if (Waiting && RequestId == id) Fail("Verification timed out. No clue awarded; retry when ready.");
