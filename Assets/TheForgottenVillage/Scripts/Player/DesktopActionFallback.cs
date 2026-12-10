@@ -24,7 +24,7 @@ namespace ForgottenVillage {
         void Update() {
             if (!player) player = FindFirstObjectByType<VillagePlayer>();
             if (!player || player.IsVR || !player.game || !player.game.playing ||
-                player.game.ui.IsOpen || Keyboard.current == null) return;
+                player.game.EndingLocksInput || player.game.ui.IsOpen || Keyboard.current == null) return;
 
             if (!Physics.Raycast(player.View.transform.position, player.View.transform.forward, out var hit, 4f)) return;
             if (hit.collider.GetComponentInParent<VillageInteractable>()) return;

@@ -1,4 +1,5 @@
 using System.Linq;
+using System.Collections;
 using UnityEngine;
 using UnityEngine.SceneManagement;
 using UnityEngine.XR.Interaction.Toolkit;
@@ -6,6 +7,24 @@ using UnityEngine.XR.Interaction.Toolkit.Interactables;
 namespace ForgottenVillage {
 public class HouseSceneRoot : MonoBehaviour {
  public int houseIndex;public Transform arrival;public Transform safetyGate;public GameObject[] copiedRoots;
+ public Transform archiveChest;
+ bool archiveOpened;
+ internal void RevealArchive(){
+  if(archiveOpened||!archiveChest)return;
+  archiveOpened=true;
+  var lid=archiveChest.Find("Chest_Traditional_Lid");
+  if(lid)StartCoroutine(OpenLid(lid));
+ }
+ IEnumerator OpenLid(Transform lid){
+  Quaternion closed=lid.localRotation;
+  Quaternion opened=closed*Quaternion.Euler(-74,0,0);
+  const float duration=.42f;
+  for(float time=0;time<duration;time+=Time.unscaledDeltaTime){
+   lid.localRotation=Quaternion.Slerp(closed,opened,Mathf.SmoothStep(0,1,time/duration));
+   yield return null;
+  }
+  lid.localRotation=opened;
+ }
  public void PrepareForUnload(){
   var alchemist=GetComponent<AlchemistDreamHouse>();if(alchemist)alchemist.LeaveHouse();
   var workshop=GetComponent<ActiveWorkshopHouse>();if(workshop&&workshop.run)workshop.run.Stop();
@@ -36,6 +55,17 @@ public class HouseSceneRoot : MonoBehaviour {
   var grid=GetComponent<PowerGridHouse>();if(grid)grid.Bind(game);
   var workshop=GetComponent<ActiveWorkshopHouse>();if(workshop)workshop.Bind(game);
   game.gate=safetyGate;if(game.gate&&game.state.ended)game.gate.localRotation=Quaternion.Euler(0,0,80);
+  if(archiveChest&&!archiveChest.GetComponent<VillageInteractable>()){
+   var chest=archiveChest.gameObject;
+   var target=chest.AddComponent<BoxCollider>();
+   target.center=new Vector3(0,.24f,0);
+   target.size=new Vector3(.86f,.48f,.46f);
+   var xr=chest.AddComponent<XRSimpleInteractable>();
+   xr.interactionManager=game.interactionManager;
+   var interaction=chest.AddComponent<VillageInteractable>();
+   interaction.prompt="Inspect the archive chest";
+   interaction.action.AddListener(()=>{if(!game.EndingLocksInput)game.ui.OpenArchive();});
+  }
  }
 }
 }

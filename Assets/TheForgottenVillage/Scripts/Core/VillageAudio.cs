@@ -53,6 +53,11 @@ namespace ForgottenVillage {
 
         public void EnterDream() => Loop(music, dreamMusic);
 
+        public void EnterBedroom() {
+            Loop(ambient, null);
+            Loop(music, null);
+        }
+
         public void SetRoom(int house) {
             Loop(ambient, house < 0 ? wind : roomTone);
             Loop(music, house < 0 ? villageMusic : house == 5 ? laboratoryMusic : null);

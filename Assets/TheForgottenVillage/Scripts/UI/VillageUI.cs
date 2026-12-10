@@ -30,6 +30,12 @@ public class VillageUI : MonoBehaviour {
  }
  // Keep content geometry independent of the world-space placement session.
  void LayoutContent(){
+  if(endingLayout){
+   panel.sizeDelta=previousPanelSize;
+   panel.anchoredPosition=previousPanelPosition;
+   SetDossierDecorations(true);
+   endingLayout=false;
+  }
   buttons.sizeDelta=new Vector2(930,176);buttons.anchoredPosition=new Vector2(0,-232);
   heading.rectTransform.sizeDelta=new Vector2(920,76);
   heading.rectTransform.anchoredPosition=new Vector2(0,282);
@@ -59,14 +65,14 @@ public class VillageUI : MonoBehaviour {
  // TMP pagination retains the full dialogue at its readable font size, including callers
  // that adjust body.fontSize after Show. It never changes the Canvas or panel pose.
  void LateUpdate(){
-  if(tracker)tracker.gameObject.SetActive(!IsOpen && !(game.house==4 && game.player && game.player.ActivityConsumesJournalKey));
-  if(prompt)prompt.gameObject.SetActive(!IsOpen);
+  if(tracker)tracker.gameObject.SetActive(!game.EndingLocksInput && !IsOpen && !(game.house==4 && game.player && game.player.ActivityConsumesJournalKey));
+  if(prompt)prompt.gameObject.SetActive(!game.EndingLocksInput && !IsOpen);
   if(!IsOpen||!body||!textPages)return;
   if(body.havePropertiesChanged)body.ForceMeshUpdate();
   RefreshTextPages();
  }
  int objectPage=-1, cameraReturnPage=-1;
- public void Show(string title,string text){objectPage=-1;EnsurePresentation();LayoutContent();BeginPresentation();heading.text=title;heading.fontStyle=FontStyles.Bold;heading.characterSpacing=1;heading.enableAutoSizing=true;heading.fontSizeMin=30;heading.fontSizeMax=42;heading.margin=new Vector4(12,4,12,4);heading.color=new Color(1,.79f,.47f);body.enableAutoSizing=false;body.fontSize=28;body.alignment=TextAlignmentOptions.TopLeft;body.margin=new Vector4(24,14,24,14);body.lineSpacing=4;body.paragraphSpacing=8;body.textWrappingMode=TextWrappingModes.Normal;body.overflowMode=TextOverflowModes.Page;body.pageToDisplay=1;body.text=text;EnsureTextPages();textPages.anchoredPosition=new Vector2(0,-132);textPages.gameObject.SetActive(false);dossier.text=title.Contains("Engineering")?"ENGINEERING NOTE   /   LIVE MEASUREMENT":title.Contains("Journal")||title.Contains("CASE NOTE")?"INVESTIGATION JOURNAL   /   EVIDENCE LEDGER":"FIELD DOSSIER   /   MEMORY INTERFACE CONTROLLER";foreach(Transform t in buttons){t.gameObject.SetActive(false);Destroy(t.gameObject);}}
+ public void Show(string title,string text){objectPage=-1;EnsurePresentation();LayoutContent();BeginPresentation();heading.text=title;heading.fontStyle=FontStyles.Bold;heading.characterSpacing=1;heading.enableAutoSizing=true;heading.fontSizeMin=30;heading.fontSizeMax=42;heading.margin=new Vector4(12,4,12,4);heading.color=new Color(1,.79f,.47f);body.enableAutoSizing=false;body.fontSize=28;body.fontStyle=FontStyles.Normal;body.color=new Color(.95f,.92f,.84f);body.alignment=TextAlignmentOptions.TopLeft;body.margin=new Vector4(24,14,24,14);body.lineSpacing=4;body.paragraphSpacing=8;body.textWrappingMode=TextWrappingModes.Normal;body.overflowMode=TextOverflowModes.Page;body.pageToDisplay=1;body.text=text;EnsureTextPages();textPages.anchoredPosition=new Vector2(0,-132);textPages.gameObject.SetActive(false);dossier.text=title.Contains("Engineering")?"ENGINEERING NOTE   /   LIVE MEASUREMENT":title.Contains("Journal")||title.Contains("CASE NOTE")?"INVESTIGATION JOURNAL   /   EVIDENCE LEDGER":"FIELD DOSSIER   /   MEMORY INTERFACE CONTROLLER";foreach(Transform t in buttons){t.gameObject.SetActive(false);Destroy(t.gameObject);}}
  System.Collections.IEnumerator PanelIn(){float t=0;while(t<1){t=Mathf.Min(1,t+Time.unscaledDeltaTime/.16f);float e=1-Mathf.Pow(1-t,3);panel.localScale=Vector3.one*Mathf.Lerp(.975f,1,e);yield return null;}panel.localScale=Vector3.one;panelMotion=null;}
  bool Place(){if(!game.player||!game.player.View)return false;var cam=game.player.View.transform;var forward=game.player.IsVR?Vector3.ProjectOnPlane(cam.forward,Vector3.up).normalized:cam.forward;if(forward.sqrMagnitude<.1f)forward=Vector3.forward;transform.position=cam.position+forward*2.4f;transform.rotation=game.player.IsVR?Quaternion.LookRotation(forward):cam.rotation;canvas.worldCamera=game.player.View;return true;}
  public void Button(string label,Action action){
@@ -82,12 +88,13 @@ public class VillageUI : MonoBehaviour {
   text.margin=new Vector4(4,2,4,2);text.enableAutoSizing=true;text.fontSizeMin=20;text.fontSizeMax=fontSize;
   return b;
  }
+ public void HideForEnding(){StopPanelMotion();panel.gameObject.SetActive(false);InvalidatePlacement();notice.text="";prompt.text="";}
  public void Close(){if(game.recognition.Waiting)return;objectPage=-1;if(!game.playing){Menu();return;}StopPanelMotion();panel.gameObject.SetActive(false);InvalidatePlacement();Place();}
  public void Message(string title,string text){Show(title,text);Button("Continue",Close);}
  public void Toast(string text){notice.text=text;toastUntil=Time.unscaledTime+7;}
  public void Prompt(string text){prompt.text=text;}
  public void RefreshTracker(){if(tracker)tracker.text="THE MISSING RESEARCHER  |  "+game.Objective;}
- void Update(){if(notice&&Time.unscaledTime>toastUntil)notice.text="";if(!IsOpen&&game.player&&game.player.View){var cam=game.player.View.transform;transform.position=cam.position+cam.forward*2.4f;transform.rotation=cam.rotation;}if(!IsOpen&&UnityEngine.InputSystem.Keyboard.current?.tabKey.wasPressedThisFrame==true)Pause();}
+ void Update(){if(notice&&Time.unscaledTime>toastUntil)notice.text="";if(!IsOpen&&game.player&&game.player.View){var cam=game.player.View.transform;transform.position=cam.position+cam.forward*2.4f;transform.rotation=cam.rotation;}if(!IsOpen&&!game.EndingLocksInput&&UnityEngine.InputSystem.Keyboard.current?.tabKey.wasPressedThisFrame==true)Pause();}
  public void Menu(){game.recognition.Cancel();notice.text="";prompt.text="";game.playing=false;Show("THE FORGOTTEN VILLAGE","A VR mystery RPG\n\nFive village clues. One missing researcher.\nFive mini-games and five real-world objects. One sealed archive chest.");Button("Start Game",game.NewGame);Button("Continue",game.Continue);Button("Settings",Settings);Button("Quit",()=>Application.Quit());}
  public void Pause(){var workshop=FindFirstObjectByType<ActiveWorkshopRun>();if(workshop&&workshop.Running){workshop.PauseMenu();return;}var defence=FindFirstObjectByType<PlanetaryDefenceRun>();if(defence&&defence.Running){defence.PauseMenu();return;}var grid=FindFirstObjectByType<PowerGridRun>();if(grid&&grid.Running){grid.PauseMenu();return;}var clock=FindFirstObjectByType<ClockRhythmRun>();if(clock&&clock.Running){clock.PauseMenu();return;}var flight=FindFirstObjectByType<PlaneDreamRun>();if(flight&&flight.InDream){flight.PauseMenu();return;}Show("Field journal / Pause",game.Objective+"\n\n"+game.hardware.status);Button("Resume",Close);var tennis=FindFirstObjectByType<ElderTennis>();if(tennis&&tennis.Running){Button("Restart match",tennis.StartMatch);Button("Leave table",tennis.StopMatch);}Button("Journal",Journal);Button("Inventory",Inventory);Button("Settings",Settings);Button("Save & Menu",()=>{game.Commit();Menu();});Button("Reset Progress",()=>{Show("Reset progress?","This starts a new investigation.");Button("New Game",game.NewGame);Button("Cancel",Pause);});}
  public void Settings(){Show("Settings / Safety console","VR: controller movement, snap turn and rays"+"\n"+game.hardware.status+"\nSerial: "+game.hardware.portName+" @ "+game.hardware.baud+"\nAudio: "+Mathf.RoundToInt(AudioListener.volume*100)+"%");Button("Simulation / USB",()=>{game.hardware.simulation=!game.hardware.simulation;game.hardware.Connect();Settings();});Button("Next COM port",()=>{int.TryParse(game.hardware.portName.Replace("COM",""),out int p);game.hardware.portName="COM"+(p%20+1);Settings();});Button("Connect",()=>{game.hardware.Connect();Settings();});Button("Volume -",()=>{AudioListener.volume=Mathf.Clamp01(AudioListener.volume-.1f);Settings();});Button("Volume +",()=>{AudioListener.volume=Mathf.Clamp01(AudioListener.volume+.1f);Settings();});Button("Camera settings",CameraSettings);Button("Back",()=>{if(game.playing)Pause();else Menu();});}
@@ -183,7 +190,57 @@ public class VillageUI : MonoBehaviour {
   rect.gameObject.AddComponent<UnityEngine.UI.RectMask2D>();input.lineType=TMP_InputField.LineType.SingleLine;input.textViewport=rect;input.textComponent=label;input.contentType=secret?TMP_InputField.ContentType.Password:TMP_InputField.ContentType.Standard;input.characterLimit=256;input.text=value;
   return input;
  }
- public void Ending(){Show("THE FORGOTTEN VILLAGE   /   REMEMBERED","The researcher who disappeared was never a stranger.\n\nThe missing researcher... was you.\n\nA letter in your handwriting reads: \"If I forget, follow the five records back here. I built the Memory Interface Controller. I am the missing researcher.\"\n\nYour student ID and signed letter in the archive chest identify you as the missing researcher. Deployed software and runtime logs confirm the object-slicing failure. Negative setup slack remains a separate engineering risk.\n\n"+game.hardware.status);Button("Return to Menu",Menu);Button("Replay",game.NewGame);Button("Retry chest latch",()=>{game.hardware.RequestGate(game.state);Ending();});}
+ public void OpenArchive(){
+  if(game.state.Authorized){
+   Show("The archive chest","The latch is ready to release. A sealed letter lies inside.");
+   Button("Read sealed letter",()=>game.Finish());
+   Button("Close",Close);
+   return;
+  }
+  string instruction=game.state.evidence.All(read=>read)
+   ?"The records are complete. Recover the controller diagnostics from the Technician to release the latch."
+   :"Review the laboratory records to release the latch and read the sealed letter.";
+  Show("The archive chest",instruction);
+  string[] records={"Recovered records","Software and runtime","Timing analysis","Incident sequence"};
+  for(int i=0;i<records.Length;i++){
+   int record=i;
+   Button(records[i]+(game.state.evidence[i]?" (read)":""),()=>game.Review(record,OpenArchive));
+  }
+  Button("Close",Close);
+ }
+ public void LetterPage(string text,int page){
+  Show("A letter in your handwriting",text);
+  dossier.text=$"SEALED LETTER   /   PAGE {page} OF 2";
+  body.fontStyle=FontStyles.Italic;
+  body.color=new Color(1f,.94f,.81f);
+ }
+ bool endingLayout;
+ Vector2 previousPanelSize,previousPanelPosition;
+ void SetDossierDecorations(bool visible){
+  dossier.gameObject.SetActive(visible);
+  foreach(Transform child in panel)
+   if(child.name=="Brass dossier rule")child.gameObject.SetActive(visible);
+ }
+ public void Ending(){
+  Show("The End","");
+  endingLayout=true;
+  previousPanelSize=panel.sizeDelta;
+  previousPanelPosition=panel.anchoredPosition;
+  panel.sizeDelta=new Vector2(980,208);
+  panel.anchoredPosition=new Vector2(0,-190);
+  SetDossierDecorations(false);
+  heading.rectTransform.anchoredPosition=new Vector2(0,62);
+  body.rectTransform.anchoredPosition=new Vector2(0,4);
+  body.rectTransform.sizeDelta=new Vector2(920,46);
+  body.alignment=TextAlignmentOptions.Center;
+  body.margin=Vector4.zero;
+  body.fontSize=21;
+  body.overflowMode=TextOverflowModes.Ellipsis;
+  buttons.anchoredPosition=new Vector2(0,-105);
+  Button("Return to Menu",game.ReturnFromEnding);
+  Button("Replay",game.NewGame);
+  Button("Retry chest latch",()=>{game.hardware.RequestGate(game.state);body.text=game.hardware.status;});
+ }
 }
 }
 

@@ -3285,6 +3285,7 @@ MonoBehaviour:
   houseIndex: 5
   arrival: {fileID: 355133502}
   safetyGate: {fileID: 0}
+  archiveChest: {fileID: 437934455}
   copiedRoots:
   - {fileID: 1076063249}
   - {fileID: 102026406}

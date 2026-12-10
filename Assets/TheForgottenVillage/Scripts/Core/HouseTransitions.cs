@@ -35,7 +35,28 @@ public class HouseTransitions : MonoBehaviour {
   game.player.Teleport(Current.arrival.position,Current.arrival.eulerAngles.y);Physics.SyncTransforms();game.Commit();Busy=false;game.ui.Close();game.ui.Toast(VillageGame.Houses[index]);if(index==0){var tennis=Current.GetComponentInChildren<ElderTennis>();if(tennis)tennis.Offer();}
  }
  public void Exit(){if(Busy||!Current)return;StartCoroutine(Return(false));}
- public void ReturnToStart(){if(Busy)return;if(Current)StartCoroutine(Return(true));else game.player.Teleport(game.villageSpawn.position,game.villageSpawn.eulerAngles.y);}
+ public void ReturnToStart(){
+  if(Busy)return;
+  if(Current){StartCoroutine(Return(true));return;}
+  SceneManager.SetActiveScene(villageScene);
+  RestoreOutdoors();
+  game.house=-1;
+  game.audioFeedback?.SetRoom(-1);
+  game.player.Teleport(game.villageSpawn.position,game.villageSpawn.eulerAngles.y);
+ }
+ internal IEnumerator LeaveForEnding(){
+  Busy=true;
+  if(Current){
+   var scene=Current.gameObject.scene;
+   Current.PrepareForUnload();
+   Current=null;
+   game.gate=null;
+   SceneManager.SetActiveScene(villageScene);
+   yield return SceneManager.UnloadSceneAsync(scene);
+  }else HideOutdoors();
+  game.house=-1;
+  Busy=false;
+ }
  IEnumerator Return(bool start){
   game.audioFeedback?.Play(game.audioFeedback.door);game.recognition.Cancel();Busy=true;int index=Current.houseIndex;var scene=Current.gameObject.scene;
   // Finish activity cleanup before moving the persistent player or unloading its references.

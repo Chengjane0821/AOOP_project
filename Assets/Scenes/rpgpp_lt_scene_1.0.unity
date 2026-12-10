@@ -39977,6 +39977,7 @@ MonoBehaviour:
   - {fileID: 1662183014}
   - {fileID: 141498987}
   gate: {fileID: 0}
+  endingBedroom: {fileID: 1652278861068767800, guid: 37dc3980646e14f53930b06433f2fabd, type: 3}
   state:
     version: 1
     simulation: 0
