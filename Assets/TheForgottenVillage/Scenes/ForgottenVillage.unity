@@ -37757,6 +37757,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   effects: {fileID: 0}
   ambient: {fileID: 0}
+  wind: {fileID: 8300000, guid: ac26011162cb54a1e8e5281a89bd5282, type: 3}
+  roomTone: {fileID: 8300000, guid: ef77e9bee03ff4bb5a41dbb472fc6e09, type: 3}
   villageMusic: {fileID: 8300000, guid: 1378d79df88a34b6caeb0271791f3baf, type: 3}
   clickAsset: {fileID: 8300000, guid: 8436c8cf5779f4fbda9ea5a4acee8d73, type: 3}
   successAsset: {fileID: 8300000, guid: ffa67130b8bb74c7f8bc2b3ce9149daf, type: 3}
