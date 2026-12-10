@@ -12527,7 +12527,7 @@ MonoBehaviour:
   ActivityLocksMovement: 0
   ActivityUsesPointer: 0
   ActivityConsumesJournalKey: 0
-  ActivityPrompt: ''
+  ActivityPrompt: 
 --- !u!143 &594147039
 CharacterController:
   m_ObjectHideFlags: 0
@@ -40075,23 +40075,23 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   effects: {fileID: 0}
   ambient: {fileID: 0}
-  ending: {fileID: 8300000, guid: f3c16f48623484a42b8624861a87ca11, type: 3}
-  labReader: {fileID: 8300000, guid: c8da34f5308f447e8a07706592954d21, type: 3}
   laboratoryMusic: {fileID: 8300000, guid: 17e53586d00594414b8cb9c4bf7cfd7e, type: 3}
-  clue: {fileID: 8300000, guid: 7e7ef77d64994df4db2c4a2fe6e2c252, type: 3}
-  scan: {fileID: 8300000, guid: 8514acdb166b1499a9ee49941ff691f0, type: 3}
-  powerUp: {fileID: 8300000, guid: 4f5cb06e8f78048c7aeff58324ede3b2, type: 3}
-  woodTap: {fileID: 8300000, guid: 4b46ca6f5e8964dc3922f6ce5f6f1705, type: 3}
-  crash: {fileID: 8300000, guid: aaeef2550b2824023ab39ed30e14bb88, type: 3}
-  engine: {fileID: 8300000, guid: f3d02eed8de884b8f8e2df103802faf5, type: 3}
   dreamMusic: {fileID: 8300000, guid: 2417726d8117f426e9776b1fc62f2be4, type: 3}
-  positive: {fileID: 8300000, guid: a6e6cb127e7044a3eaa8772d8a314706, type: 3}
-  negative: {fileID: 8300000, guid: a6d54794b4ce94de1b7b1587af379192, type: 3}
-  greeting: {fileID: 8300000, guid: eb6747799fac14af58d8c4fc5410fc1e, type: 3}
-  door: {fileID: 8300000, guid: 5fa2a1e03047f4f37a8f475c272636e7, type: 3}
+  engine: {fileID: 8300000, guid: f3d02eed8de884b8f8e2df103802faf5, type: 3}
+  villageMusic: {fileID: 8300000, guid: 1378d79df88a34b6caeb0271791f3baf, type: 3}
   wind: {fileID: 8300000, guid: ac26011162cb54a1e8e5281a89bd5282, type: 3}
   roomTone: {fileID: 8300000, guid: ef77e9bee03ff4bb5a41dbb472fc6e09, type: 3}
-  villageMusic: {fileID: 8300000, guid: 1378d79df88a34b6caeb0271791f3baf, type: 3}
+  door: {fileID: 8300000, guid: 5fa2a1e03047f4f37a8f475c272636e7, type: 3}
+  greeting: {fileID: 8300000, guid: eb6747799fac14af58d8c4fc5410fc1e, type: 3}
+  positive: {fileID: 8300000, guid: a6e6cb127e7044a3eaa8772d8a314706, type: 3}
+  negative: {fileID: 8300000, guid: a6d54794b4ce94de1b7b1587af379192, type: 3}
+  crash: {fileID: 8300000, guid: aaeef2550b2824023ab39ed30e14bb88, type: 3}
+  woodTap: {fileID: 8300000, guid: 4b46ca6f5e8964dc3922f6ce5f6f1705, type: 3}
+  powerUp: {fileID: 8300000, guid: 4f5cb06e8f78048c7aeff58324ede3b2, type: 3}
+  scan: {fileID: 8300000, guid: 8514acdb166b1499a9ee49941ff691f0, type: 3}
+  clue: {fileID: 8300000, guid: 7e7ef77d64994df4db2c4a2fe6e2c252, type: 3}
+  labReader: {fileID: 8300000, guid: c8da34f5308f447e8a07706592954d21, type: 3}
+  ending: {fileID: 8300000, guid: f3c16f48623484a42b8624861a87ca11, type: 3}
   clickAsset: {fileID: 8300000, guid: 8436c8cf5779f4fbda9ea5a4acee8d73, type: 3}
   successAsset: {fileID: 8300000, guid: ffa67130b8bb74c7f8bc2b3ce9149daf, type: 3}
 --- !u!4 &1977585042
@@ -40171,8 +40171,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   game: {fileID: 1977585039}
   simulation: 0
-  endpoint: http://raspberrypi.local:8765
-  accessToken: 
+  endpoint: http://172.20.10.5:8765
+  accessToken: 8fca1762b199dbdc15182a692a60802f4df27e9c7840ff3c6966a6c656445abd
   status: LIVE camera - connection not tested
   requestTimeout: 5
   verificationTimeout: 120

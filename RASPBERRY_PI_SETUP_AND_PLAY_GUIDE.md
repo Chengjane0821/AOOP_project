@@ -4,6 +4,18 @@
 **軟體自動化測試已執行；未連接 Raspberry Pi／實體 Camera／VR 做本次硬體驗收。**
 請不要把測試中的假相機結果當成真實 YOLO 成功。完整結果見 `Verification/recognition-validation.md`。
 
+## 助教現場 Demo：技師屋辨識手機
+
+準備一支手機與一份尚未驗證技師屋手機的 Live 進度。第一次架設 Pi 請先完成第 5–8 節。展示時讓助教能同時看到 Unity 的 Game 視窗與 Pi 相機前的實物。
+
+1. 在 Pi 的 `raspberry_pi` 目錄啟動服務（已由 systemd 啟動時可直接使用），執行 `bash scripts/health.sh`，確認 protocol 為 1、ready、camera、model 均為 true。
+2. 在 Unity 開啟 `Assets/Scenes/rpgpp_lt_scene_1.0.unity`。Hierarchy 中的 **The Forgotten Village — Systems** 已掛上 **Object Recognition Client**。按 Play，在 **Settings → Camera settings** 保持 **LIVE Raspberry Pi camera**，輸入 `http://<Pi 的區網 IP>:8765` 和 Pi 的 `ACCESS_TOKEN`。按 **Test connection**，看到 **LIVE connection passed: camera and model ready**，再按 **Apply connection**。
+3. 進入遊戲，完成村莊 Elder 的介紹，從村內進入 **Technician's House**。和技師交談或選 **PLAY DEFENCE**，按 **Defend planet**。桌面用滑鼠點敵艦，VR 用 Select。20 艘敵艦處理完時，星球至少保留 1 HP 即通關。
+4. **通關時就把手機放到 Pi 相機前。** `PowerGridHouse.Win()` 會呼叫 `ObjectRecognitionClient.Begin(3)`，送出 `POST /verify`，房屋是 `technician`，物件是 `cell phone`。Unity 用同一個 request ID 輪詢結果。讓手機穩定留在畫面中，並在技師對話按 **Recover diagnostic log** 進入物件任務頁。等待時保持該頁開啟。
+5. 出現 **CAMERA VERIFIED** 後，按 **Collect clue**，打開 Journal 的 **CASE NOTE 04 / 05** 確認已顯示 **Record recovered.** 與技師的 RUN／STOP 診斷紀錄。若需展示影像，可在 Pi 的 `raspberry_pi/evidence/` 找到以該次 request ID 命名的 JPEG。若逾時，調整手機位置後在任務頁按 **Start verification** 重試。
+
+程式對照：[API 規格](raspberry_pi/API.md) · [Unity HTTP 用戶端](Assets/TheForgottenVillage/Scripts/Hardware/ObjectRecognitionClient.cs) · [技師屋通關與診斷紀錄](Assets/TheForgottenVillage/Scripts/PowerGrid/PowerGridHouse.cs) · [相機與領取線索介面](Assets/TheForgottenVillage/Scripts/UI/VillageUI.cs)。
+
 ## 1. 專題系統架構
 
 故事：玩家調查失蹤研究員，任意順序拜訪五間房屋。每間先完成遊戲，再取實物到 Pi 相機前辨識，領取一條線索。五條線索解鎖廢棄屋，最終信件揭露研究員就是玩家。
