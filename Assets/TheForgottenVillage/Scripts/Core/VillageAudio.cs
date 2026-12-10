@@ -12,6 +12,7 @@ namespace ForgottenVillage {
         public AudioClip crash;
         public AudioClip woodTap;
         public AudioClip powerUp;
+        public AudioClip scan;
         public AudioClip clickAsset, successAsset;
         AudioSource music;
 

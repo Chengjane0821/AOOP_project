@@ -80,7 +80,10 @@ namespace ForgottenVillage {
             if (!simulation && !Configured()) return;
             ActiveQuest = house; RequestId = Guid.NewGuid().ToString("N");
             status = simulation ? "MOCK: choose a simulated outcome; no camera is connected." : "Connecting to the camera...";
-            if (!simulation) polling = StartCoroutine(Poll(house, RequestId));
+            if (!simulation) {
+                game.audioFeedback?.Play(game.audioFeedback.scan);
+                polling = StartCoroutine(Poll(house, RequestId));
+            }
         }
         public bool SimulateDetection(string category) {
             if (!simulation || !Waiting) return false;

@@ -37757,6 +37757,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   effects: {fileID: 0}
   ambient: {fileID: 0}
+  scan: {fileID: 8300000, guid: 8514acdb166b1499a9ee49941ff691f0, type: 3}
   powerUp: {fileID: 8300000, guid: 4f5cb06e8f78048c7aeff58324ede3b2, type: 3}
   woodTap: {fileID: 8300000, guid: 4b46ca6f5e8964dc3922f6ce5f6f1705, type: 3}
   crash: {fileID: 8300000, guid: aaeef2550b2824023ab39ed30e14bb88, type: 3}
