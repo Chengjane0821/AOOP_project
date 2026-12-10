@@ -50,11 +50,11 @@ namespace ForgottenVillage.Editor {
         public static void Run() {
             report = new StringBuilder();
             try {
-                Check(ClockJudgement.Judge(0) == ClockHit.Perfect && ClockJudgement.Judge(-.09) == ClockHit.Perfect, "Perfect timing boundary");
-                Check(ClockJudgement.Judge(.2) == ClockHit.Good && ClockJudgement.Judge(-.201) == ClockHit.Miss, "Good and miss timing boundaries");
-                Check(ClockJudgement.Passed(ClockChart.RequiredHits,ClockChart.NoteCount) && !ClockJudgement.Passed(ClockChart.RequiredHits-1,ClockChart.NoteCount) && !ClockJudgement.Passed(0,0), "70 percent threshold requires 34 of 48 notes");
+                Check(ClockJudgement.Judge(0) == ClockHit.Perfect && ClockJudgement.Judge(-.16) == ClockHit.Perfect, "Perfect timing boundary");
+                Check(ClockJudgement.Judge(.34) == ClockHit.Good && ClockJudgement.Judge(-.341) == ClockHit.Miss, "Good and miss timing boundaries");
+                Check(ClockJudgement.Passed(ClockChart.RequiredHits,ClockChart.NoteCount) && !ClockJudgement.Passed(ClockChart.RequiredHits-1,ClockChart.NoteCount) && !ClockJudgement.Passed(0,0), "Pass threshold requires 30 of 48 notes");
                 var boundary = new ClockSession(new[]{new ClockNote(0,0)});
-                Check(boundary.Strike(0,.2000005)==ClockHit.Miss&&boundary.Hits==0, "A strike beyond the good boundary never increments hits");
+                Check(boundary.Strike(0,.3400005)==ClockHit.Miss&&boundary.Hits==0, "A strike beyond the good boundary never increments hits");
                 var notes = ClockChart.Create();
                 Check(notes.Length == ClockChart.NoteCount && notes.All(n=>n.Lane>=0&&n.Lane<ClockChart.LaneCount) && notes.Select(n=>n.Lane).Distinct().Count()==ClockChart.LaneCount, "Chart has 48 notes across all six bells");
                 Check(notes.Zip(notes.Skip(1),(a,b)=>b.Time>a.Time).All(x=>x), "Chart notes are strictly chronological");
