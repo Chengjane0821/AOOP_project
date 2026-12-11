@@ -26,8 +26,9 @@ namespace ForgottenVillage {
             if (!string.IsNullOrWhiteSpace(configured)) endpoint = configured;
             accessToken = Environment.GetEnvironmentVariable("FV_CAMERA_TOKEN") ?? accessToken;
             // Live is the startup default even if an old scene serialized simulation=true.
-            simulation = false;
-            VillageStorage.Simulation = false;
+            simulation = EndingDemoLauncher.Active;
+            VillageStorage.Simulation = simulation;
+            if (simulation) status = "DEMO MODE: no camera connected";
             Application.runInBackground = true;
         }
         public void SetSimulation(bool value) {

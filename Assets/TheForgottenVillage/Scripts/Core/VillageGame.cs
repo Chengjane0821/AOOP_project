@@ -7,6 +7,7 @@ namespace ForgottenVillage {
 public static class VillageStorage {
  public static bool Simulation; public static string overridePath; public static string PathName=>overridePath??Path.Combine(Application.persistentDataPath,Simulation?"forgotten-village-mock-v1.json":"forgotten-village-v1.json");
  public static void Save(VillageSave s){
+  if(EndingDemoLauncher.Active)return;
   string path=PathName,tmp=path+".tmp";File.WriteAllText(tmp,JsonUtility.ToJson(s,true));
   for(int attempt=0;;attempt++){
    try{if(File.Exists(path))File.Replace(tmp,path,path+".bak");else File.Move(tmp,path);return;}
@@ -19,7 +20,7 @@ public static class VillageStorage {
    }
   }
  }
- public static VillageSave Load(){foreach(var p in new[]{PathName,PathName+".bak"}){try{if(File.Exists(p)){var s=JsonUtility.FromJson<VillageSave>(File.ReadAllText(p));if(s!=null&&s.version>=1&&s.version<=VillageSave.CurrentVersion){s.Normalize();if(s.simulation==Simulation)return s;}}}catch(Exception e){Debug.LogWarning("Save recovery: "+e.Message);}}return new VillageSave { simulation=Simulation };}
+ public static VillageSave Load(){if(EndingDemoLauncher.Active)return EndingDemoLauncher.CreateProgress();foreach(var p in new[]{PathName,PathName+".bak"}){try{if(File.Exists(p)){var s=JsonUtility.FromJson<VillageSave>(File.ReadAllText(p));if(s!=null&&s.version>=1&&s.version<=VillageSave.CurrentVersion){s.Normalize();if(s.simulation==Simulation)return s;}}}catch(Exception e){Debug.LogWarning("Save recovery: "+e.Message);}}return new VillageSave { simulation=Simulation };}
 }
 public class VillageGame : MonoBehaviour {
  public HouseTransitions transitions;public UnityEngine.XR.Interaction.Toolkit.XRInteractionManager interactionManager; public VillageAudio audioFeedback; public VillagePlayer player; public VillageUI ui; public HardwareConsole hardware; public Transform villageSpawn; public Transform[] interiors, entrances; public Transform gate;
@@ -35,9 +36,9 @@ public class VillageGame : MonoBehaviour {
  public static readonly string[] Houses={"Elder's House","Alchemist's House","Carpenter's House","Technician's House","Clockmaker's House","Abandoned House"};
  public static readonly string[] Clues={"The Forgotten Person / Scratched Photograph","Memory Signal Filtering Record","Analog Front-End Records","Safety Controller Software Record","Timing Analysis Record"};
  public static readonly string[] Notes={"A table tennis match restored the Elder's memory of a missing friend who investigated memories and strange experiments. The scratched photograph hides a sixth villager.","The Alchemist's endless airplane dream was a recurring memory experiment. After reaching the horizon, she recovered a record linking the dream to the Memory Interface Controller.","The analog front end uses an inverting common-source stage. The small-signal gain depends on transconductance and the parallel drain load.","Deployed pass-by-value code slices the derived safety controller. The unsafe test logs RUN; the reference fix correctly returns STOP.","The original path has negative setup slack. This is a potential timing violation, not proof that it caused the incident."};
- void Start(){player.Teleport(villageSpawn.position, villageSpawn.eulerAngles.y);ui.Menu();}
- public void NewGame(){if(!CanChangeRun)return;recognition.Cancel();state=new VillageSave { simulation=recognition.simulation };if(gate)gate.localRotation=Quaternion.identity;hardware.ResetSession();foreach(var a in FindObjectsByType<VillageAction>(FindObjectsInactive.Include,FindObjectsSortMode.None))if(a.kind=="pickup")a.gameObject.SetActive(true);foreach(var station in FindObjectsByType<EngineeringStation>(FindObjectsSortMode.None))station.ResetValues();Commit();Begin();}
- public void Continue(){if(!CanChangeRun)return;recognition.Cancel();state=VillageStorage.Load();hardware.ResetSession();Begin();}
+ void Start(){player.Teleport(villageSpawn.position, villageSpawn.eulerAngles.y);if(EndingDemoLauncher.Active)NewGame();else ui.Menu();}
+ public void NewGame(){if(!CanChangeRun)return;recognition.Cancel();state=EndingDemoLauncher.Active?EndingDemoLauncher.CreateProgress():new VillageSave { simulation=recognition.simulation };if(gate)gate.localRotation=Quaternion.identity;hardware.ResetSession();foreach(var a in FindObjectsByType<VillageAction>(FindObjectsInactive.Include,FindObjectsSortMode.None))if(a.kind=="pickup")a.gameObject.SetActive(true);foreach(var station in FindObjectsByType<EngineeringStation>(FindObjectsSortMode.None))station.ResetValues();Commit();Begin();}
+ public void Continue(){if(EndingDemoLauncher.Active){NewGame();return;}if(!CanChangeRun)return;recognition.Cancel();state=VillageStorage.Load();hardware.ResetSession();Begin();}
  void Begin(){changingRun=true;playing=true;StartCoroutine(BeginAfterReturn());}
  System.Collections.IEnumerator BeginAfterReturn(){
   // Keep the synchronous startup path used by the title screen and scene fixtures.
@@ -46,6 +47,7 @@ public class VillageGame : MonoBehaviour {
   else {player.Teleport(villageSpawn.position,villageSpawn.eulerAngles.y);audioFeedback?.SetRoom(-1);}
   house=-1;ui.RefreshTracker();
   changingRun=false;
+  if(EndingDemoLauncher.Active){Enter(5);yield break;}
   if(state.ended){PlayEnding(true);yield break;}
   ui.Message("The Missing Researcher",state.elder?"Your investigation is restored. Complete each house challenge, verify its physical object at the camera, and collect all five clues.":"You arrive at a quiet village surrounded by mountains. Something feels wrong.\n\nSpeak to the Village Elder beside the amber sign.");
  }

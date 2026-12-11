@@ -32,7 +32,15 @@ public class HouseTransitions : MonoBehaviour {
   var scene=SceneManager.GetSceneByName(SceneNames[index]);foreach(var root in scene.GetRootGameObjects()){var candidate=root.GetComponent<HouseSceneRoot>();if(candidate){Current=candidate;break;}}
   if(!Current){yield return SceneManager.UnloadSceneAsync(scene);Busy=false;game.ui.Message("Room unavailable","No configured house root was found.");yield break;}
   Current.Bind(game);game.house=index;game.audioFeedback?.SetRoom(index);SceneManager.SetActiveScene(scene);HideOutdoors();
-  game.player.Teleport(Current.arrival.position,Current.arrival.eulerAngles.y);Physics.SyncTransforms();game.Commit();Busy=false;game.ui.Close();game.ui.Toast(VillageGame.Houses[index]);if(index==0){var tennis=Current.GetComponentInChildren<ElderTennis>();if(tennis)tennis.Offer();}
+  var arrival=Current.arrival;
+  float yaw=arrival.eulerAngles.y;
+  if(EndingDemoLauncher.Active&&index==5&&Current.archiveChest){
+   var towardChest=Vector3.ProjectOnPlane(Current.archiveChest.position-arrival.position,Vector3.up);
+   if(towardChest.sqrMagnitude>.001f)yaw=Quaternion.LookRotation(towardChest).eulerAngles.y;
+  }
+  game.player.Teleport(arrival.position,yaw);Physics.SyncTransforms();game.Commit();Busy=false;game.ui.Close();
+  if(EndingDemoLauncher.Active&&index==5&&Current.archiveChest){game.ui.OpenArchive();yield break;}
+  game.ui.Toast(VillageGame.Houses[index]);if(index==0){var tennis=Current.GetComponentInChildren<ElderTennis>();if(tennis)tennis.Offer();}
  }
  public void Exit(){if(Busy||!Current)return;StartCoroutine(Return(false));}
  public void ReturnToStart(){

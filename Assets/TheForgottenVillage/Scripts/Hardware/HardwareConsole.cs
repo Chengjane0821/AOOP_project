@@ -39,7 +39,7 @@ public class HardwareConsole : MonoBehaviour {
   }catch(Exception e){input.Enqueue("STATUS:Disconnected: "+(e.InnerException?.Message??e.Message));}
   finally{running=false;connected=false;if(port is IDisposable d)d.Dispose();}
  }
- void Start(){Connect();}
+ void Start(){if(EndingDemoLauncher.Active)simulation=true;Connect();}
  void Update(){
   while(input.TryDequeue(out var line)){if(line.StartsWith("STATUS:")){status=line.Substring(7);continue;}Receive(line);}
   if(waiting&&Time.unscaledTime-sentAt>3){waiting=false;status="Gate ACK timed out. Inspect hardware, then explicitly retry.";}
