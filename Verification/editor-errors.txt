@@ -77706,3 +77706,21 @@ UnityEditor.Android.GradleWrapper.Run (UnityEditor.Android.AndroidJavaTools java
 UnityEditor.Android.GradleWrapper.CleanupGradle () (at /home/bokken/build/output/unity/unity/PlatformDependent/AndroidPlayer/Editor/Managed/Android/Gradle.cs:191)
 UnityEditor.EditorApplication.Internal_EditorApplicationQuit () (at <15bb73cbe4984c7e86e71673213f0881>:0)
 
+2026-12-10T15:22:42 Error Could not open file C:/Users/User/Desktop/雞米范/大三上/AOOP/Final_proj/AOOP_project/UserSettings/AI.Generators/DragAndDropCache.asset for read
+UnityEngine.StackTraceUtility:ExtractStackTrace ()
+UnityEditorInternal.InternalEditorUtility:SaveToSerializedFileAndForgetInternal (string,UnityEngine.Object[],bool)
+UnityEditorInternal.InternalEditorUtility:SaveToSerializedFileAndForget (UnityEngine.Object[],string,bool)
+UnityEditor.ScriptableSingleton`1<Unity.AI.Generators.UI.Utilities.DragAndDropCache>:Save (bool)
+Unity.AI.Generators.UI.Utilities.DragAndDropCache:EnsureSaved () (at ./Library/PackageCache/com.unity.ai.assistant@890548b66362/Modules/Unity.AI.Generators.UI/Utilities/DragAndDropCache.cs:17)
+Unity.AI.Generators.UI.Utilities.ExternalFileDragDrop:Init () (at ./Library/PackageCache/com.unity.ai.assistant@890548b66362/Modules/Unity.AI.Generators.UI/Utilities/ExternalFileDragDrop.cs:53)
+UnityEditor.EditorAssemblies:ProcessInitializeOnLoadMethodAttributes ()
+
+2026-12-10T15:22:42 Error Unknown error occurred while loading 'UserSettings/AI.Generators/DragAndDropCache.asset'.
+UnityEngine.StackTraceUtility:ExtractStackTrace ()
+UnityEditorInternal.InternalEditorUtility:SaveToSerializedFileAndForgetInternal (string,UnityEngine.Object[],bool)
+UnityEditorInternal.InternalEditorUtility:SaveToSerializedFileAndForget (UnityEngine.Object[],string,bool)
+UnityEditor.ScriptableSingleton`1<Unity.AI.Generators.UI.Utilities.DragAndDropCache>:Save (bool)
+Unity.AI.Generators.UI.Utilities.DragAndDropCache:EnsureSaved () (at ./Library/PackageCache/com.unity.ai.assistant@890548b66362/Modules/Unity.AI.Generators.UI/Utilities/DragAndDropCache.cs:17)
+Unity.AI.Generators.UI.Utilities.ExternalFileDragDrop:Init () (at ./Library/PackageCache/com.unity.ai.assistant@890548b66362/Modules/Unity.AI.Generators.UI/Utilities/ExternalFileDragDrop.cs:53)
+UnityEditor.EditorAssemblies:ProcessInitializeOnLoadMethodAttributes ()
+
