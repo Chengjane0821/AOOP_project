@@ -5,25 +5,25 @@ EditorBuildSettings:
   m_ObjectHideFlags: 0
   serializedVersion: 2
   m_Scenes:
-  - enabled: 1
+  - enabled: 0
     path: Assets/TheForgottenVillage/Scenes/EndingDemo.unity
     guid: fda8374b833b4a43abbe0e275cd45226
-  - enabled: 1
+  - enabled: 0
     path: Assets/Scenes/rpgpp_lt_scene_1.0.unity
     guid: d2809ab9b90eea7419d8d90d4c505d35
-  - enabled: 1
+  - enabled: 0
     path: Assets/TheForgottenVillage/Scenes/EldersHouse.unity
     guid: 933b7640bb65ec148841bd0bba907e7d
-  - enabled: 1
+  - enabled: 0
     path: Assets/TheForgottenVillage/Scenes/AlchemistsHouse.unity
     guid: b66ee2d3e455eaf4a8185dd184b0aa4c
-  - enabled: 1
+  - enabled: 0
     path: Assets/TheForgottenVillage/Scenes/CarpentersHouse.unity
     guid: 1b646f318dafc3549a216c49621f6914
-  - enabled: 1
+  - enabled: 0
     path: Assets/TheForgottenVillage/Scenes/TechniciansHouse.unity
     guid: a8a098469b8d09049bcd62f89fc13aee
-  - enabled: 1
+  - enabled: 0
     path: Assets/TheForgottenVillage/Scenes/ClockmakersHouse.unity
     guid: a22639fb16fad6b438acff89973e4369
   - enabled: 1

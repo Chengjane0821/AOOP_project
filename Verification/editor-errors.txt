@@ -77724,3 +77724,11 @@ Unity.AI.Generators.UI.Utilities.DragAndDropCache:EnsureSaved () (at ./Library/P
 Unity.AI.Generators.UI.Utilities.ExternalFileDragDrop:Init () (at ./Library/PackageCache/com.unity.ai.assistant@890548b66362/Modules/Unity.AI.Generators.UI/Utilities/ExternalFileDragDrop.cs:53)
 UnityEditor.EditorAssemblies:ProcessInitializeOnLoadMethodAttributes ()
 
+2026-12-11T19:18:25 Exception Exception: Quest build failed.
+ForgottenVillage.Editor.QuestBuildAutomation.Build () (at Assets/TheForgottenVillage/Scripts/Editor/QuestBuildAutomation.cs:33)
+
+2026-12-11T20:28:46 Error Scene 'rpgpp_lt_scene_1.0' couldn't be loaded because it has not been added to the active build profile or shared scene list or the AssetBundle has not been loaded.
+To add a scene to the active build profile or shared scene list use the menu File->Build Profiles
+UnityEngine.SceneManagement.SceneManager:LoadSceneAsync (string,UnityEngine.SceneManagement.LoadSceneMode)
+ForgottenVillage.EndingDemoLauncher:Awake () (at Assets/TheForgottenVillage/Scripts/Core/EndingDemoLauncher.cs:17)
+
