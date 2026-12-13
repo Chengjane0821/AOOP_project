@@ -168,3 +168,6 @@ raspberry_pi/models/*.local
 __pycache__/
 .pytest_cache/
 /Verification/recognition-tests.request
+
+# macOS Finder metadata in the Unity asset tree
+/Assets/**/.DS_Store
