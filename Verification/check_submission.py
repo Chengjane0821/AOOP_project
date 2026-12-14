@@ -65,3 +65,13 @@ for path in tracked:
     if path.startswith("Verification/"):
         require(not path.endswith(("-progress.txt", ".status", ".bak"))
                 and "test-save.json" not in path, f"Test state tracked: {path}")
+
+for guide in ("README.md", "Verification/README.md"):
+    for link in re.findall(r"\]\(([^)]+)\)", read(guide)):
+        if "://" in link or link.startswith("#"):
+            continue
+        target = Path(guide).parent / link.split("#")[0]
+        require((ROOT / target).exists(), f"{guide}: missing {link}")
+        prefix = target.as_posix()
+        require(prefix in tracked or any(p.startswith(prefix + "/") for p in tracked),
+                f"{guide}: untracked link {link}")
