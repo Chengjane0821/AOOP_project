@@ -15,3 +15,4 @@
 | 電網挑戰 | [power-grid-editmode.xml](power-grid-editmode.xml)、[power-grid-playmode.txt](power-grid-playmode.txt)、[power-grid-overload-preview.png](power-grid-overload-preview.png) |
 | 時鐘節奏 | [clock-rhythm-editmode.xml](clock-rhythm-editmode.xml)、[clock-rhythm-playmode.txt](clock-rhythm-playmode.txt)、[clock-rhythm-play-preview.png](clock-rhythm-play-preview.png) |
 | 物件辨識 | [recognition-validation.md](recognition-validation.md)、[recognition-editmode.xml](recognition-editmode.xml)、[recognition-python.xml](recognition-python.xml) |
+| 實體相機驗收 | [raspberry-pi-integration-audit.md](raspberry-pi-integration-audit.md)、[raspberry-pi-hardware-acceptance.md](raspberry-pi-hardware-acceptance.md) |
