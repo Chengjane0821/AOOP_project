@@ -42,3 +42,6 @@ require(not missing, f"Disabled or missing destinations: {missing}")
 
 names = [Path(path).stem.casefold() for path in enabled]
 require(len(names) == len(set(names)), "Ambiguous scene names in build")
+
+for _, path, guid in scenes:
+    require((ROOT / path).is_file(), f"Scene does not exist: {path}")
