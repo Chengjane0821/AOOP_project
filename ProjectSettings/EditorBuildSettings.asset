@@ -36,9 +36,6 @@ EditorBuildSettings:
     path: Assets/_Course Library/Source Files/Sample Scenes/ModernRoom_Sample.unity
     guid: bbae9a62884d5c744bb7fed2e671b6a4
   - enabled: 0
-    path: Assets/X_Demo_Room/04_Education/Education.unity
-    guid: 00000000000000000000000000000000
-  - enabled: 0
     path: Assets/Scenes/Aaron S VR Room - 1.5.unity
     guid: 00000000000000000000000000000000
   - enabled: 0
