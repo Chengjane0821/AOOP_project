@@ -23,3 +23,10 @@ manifest = json.loads(read("Packages/manifest.json"))
 locked = json.loads(read("Packages/packages-lock.json"))
 missing = set(manifest["dependencies"]) - set(locked["dependencies"])
 require(not missing, f"Missing from Unity package lock: {missing}")
+
+settings = read("ProjectSettings/EditorBuildSettings.asset")
+scenes = re.findall(
+    r"^  - enabled: ([01])\n    path: (.+)\n    guid: ([a-f0-9]{32})$",
+    settings, re.MULTILINE,
+)
+require(scenes and len(scenes) == settings.count("- enabled:"), "Check build scene format")
