@@ -63,3 +63,11 @@ bash scripts/start_server.sh
 ## 驗證方式
 
 在 Windows 上用 Unity 匯入專案後，可從根目錄執行 `powershell -File .\Verification\Compile.ps1` 檢查 C# 編譯。場景連接請在 Unity Test Runner 的 Edit Mode 執行 [RecognitionSceneTests](Assets/TheForgottenVillage/Tests/Editor/RecognitionSceneTests.cs)。
+
+在已啟用的 Python 虛擬環境中，從專案根目錄執行以下指令。
+
+```bash
+cd raspberry_pi
+python -m pip install -r requirements-dev.txt
+python -m pytest tests -q
+```
