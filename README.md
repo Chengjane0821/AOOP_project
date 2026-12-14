@@ -71,3 +71,5 @@ cd raspberry_pi
 python -m pip install -r requirements-dev.txt
 python -m pytest tests -q
 ```
+
+自動測試無法確認實體相機、頭戴裝置或整段遊戲流程。展示前請依[硬體驗收清單](Verification/raspberry-pi-hardware-acceptance.md)實測。既有結果整理在[驗證紀錄索引](Verification/README.md)。
