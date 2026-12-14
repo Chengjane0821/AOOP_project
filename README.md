@@ -49,3 +49,7 @@ bash scripts/download_model.sh
 bash scripts/check_camera.sh
 bash scripts/start_server.sh
 ```
+
+在遊戲的 **Camera settings** 填入 Pi 的服務網址和相同的 token。若無法連線，先確認相機測試能拍照，再檢查網段與設定。請勿提交 `.env`、權重或相機影像。
+
+詳見[服務說明](raspberry_pi/README.md)、[API 協定](raspberry_pi/API.md)與[模型設定](raspberry_pi/models/README.md)。
