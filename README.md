@@ -5,3 +5,7 @@ Open the repository root in Unity Hub with Unity **6000.0.80f1**. Allow the firs
 ## Full game
 
 Open `Assets/Scenes/rpgpp_lt_scene_1.0.unity` and press Play. For a player build, keep this scene first among enabled scenes, followed by all six houses. The village and house transitions depend on this list.
+
+## Ending demo
+
+In Unity, select **Forgotten Village → Play Abandoned House demo**. This shortcut seeds simulated progress for the ending. Use the village scene for a fresh playthrough.
