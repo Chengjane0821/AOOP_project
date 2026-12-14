@@ -35,3 +35,5 @@ VR 模式使用控制器移動、轉向及射線選取。若執行獨立 APK，�
 | Carpenter | 在 Quick Hands 擊中標靶並躲避工具 | 滑鼠 |
 | Technician | 在 [Planetary Defence](PLANETARY_DEFENCE.md) 保護星球 | 手機 |
 | Clockmaker | 在 [Rhythm Repair](CLOCK_RHYTHM.md) 跟著節奏敲鐘 | 時鐘 |
+
+完成挑戰與相關對話後，將指定物件穩定放在相機前。看到 **Camera verified** 後，回調查頁按 **Collect clue** 才會取得線索。若逾時，按 **Start verification** 重試。集齊五條線索後前往廢屋。
