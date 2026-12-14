@@ -57,3 +57,5 @@ for _, path, _ in scenes:
 for path in tracked:
     require(path != "raspberry_pi/.env" and not path.startswith("raspberry_pi/evidence/"),
             f"Local Pi file tracked: {path}")
+    if path.startswith("raspberry_pi/models/"):
+        require(not path.endswith((".pt", ".onnx")), f"Model weight tracked: {path}")
