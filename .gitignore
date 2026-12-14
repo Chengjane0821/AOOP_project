@@ -182,3 +182,5 @@ Thumbs.db
 [Dd]esktop.ini
 /.venv/
 *.py[co]
+/raspberry_pi/.coverage
+/raspberry_pi/htmlcov/
