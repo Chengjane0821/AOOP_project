@@ -1,1 +1,2 @@
 raspberry_pi/scripts/*.sh text eol=lf
+raspberry_pi/systemd/*.service text eol=lf
