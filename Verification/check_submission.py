@@ -59,3 +59,9 @@ for path in tracked:
             f"Local Pi file tracked: {path}")
     if path.startswith("raspberry_pi/models/"):
         require(not path.endswith((".pt", ".onnx")), f"Model weight tracked: {path}")
+    require(Path(path).name not in {".DS_Store", "Thumbs.db"}
+            and not Path(path).name.startswith("~$")
+            and "/.mayaSwatches/" not in path, f"Local artifact tracked: {path}")
+    if path.startswith("Verification/"):
+        require(not path.endswith(("-progress.txt", ".status", ".bak"))
+                and "test-save.json" not in path, f"Test state tracked: {path}")
