@@ -17,3 +17,6 @@
 | 物件辨識 | [recognition-validation.md](recognition-validation.md)、[recognition-editmode.xml](recognition-editmode.xml)、[recognition-python.xml](recognition-python.xml) |
 | 實體相機驗收 | [raspberry-pi-integration-audit.md](raspberry-pi-integration-audit.md)、[raspberry-pi-hardware-acceptance.md](raspberry-pi-hardware-acceptance.md) |
 | Quest 建置與診斷 | [quest-build-result.txt](quest-build-result.txt)、[quest-elder-diagnosis.md](quest-elder-diagnosis.md) |
+| VR 場景生命週期 | [vr-lifecycle-compile.txt](vr-lifecycle-compile.txt)、[vr-lifecycle-playmode.txt](vr-lifecycle-playmode.txt)、[vr-scene-script-audit.txt](vr-scene-script-audit.txt) |
+
+在專案根目錄執行 `python Verification/check_submission.py`，可檢查建置場景、版本控制中的暫存檔、Pi 腳本換行與文件連結。需要 Python 3 和 Git，不會啟動 Unity。
