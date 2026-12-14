@@ -176,3 +176,4 @@ __pycache__/
 ~$*
 .mayaSwatches/
 /Verification/house-test-save.json*
+/Verification/*-progress.txt
