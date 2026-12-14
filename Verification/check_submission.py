@@ -39,3 +39,6 @@ houses = {"EldersHouse", "AlchemistsHouse", "CarpentersHouse",
           "TechniciansHouse", "ClockmakersHouse", "AbandonedHouse"}
 missing = houses - {Path(scene).stem for scene in enabled}
 require(not missing, f"Disabled or missing destinations: {missing}")
+
+names = [Path(path).stem.casefold() for path in enabled]
+require(len(names) == len(set(names)), "Ambiguous scene names in build")
