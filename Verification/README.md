@@ -1,0 +1,7 @@
+# 驗證紀錄索引
+
+這些檔案來自不同開發階段，部分保留修正前的失敗紀錄。請以各報告內的版本與時間為準。重跑方式見[專案說明](../README.md)。
+
+| 項目 | 相關紀錄 |
+| --- | --- |
+| 場景切換 | [house-transition-geometry.txt](house-transition-geometry.txt)、[house-transition-playmode.txt](house-transition-playmode.txt)、[house-transition-xr-casts.txt](house-transition-xr-casts.txt) |
