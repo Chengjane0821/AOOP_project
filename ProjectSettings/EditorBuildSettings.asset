@@ -36,9 +36,6 @@ EditorBuildSettings:
     path: Assets/Challenges/02_3DPainting/Scenes/3DPainting_Prototype_Fixed.unity
     guid: f081cf7bfb0349a458dc3ac57389b1d4
   - enabled: 0
-    path: Assets/Personal Project/Scenes/Unit3.unity
-    guid: 00000000000000000000000000000000
-  - enabled: 0
     path: Assets/Scenes/Aaron S VR Room - 3.0 - Final Features.unity
     guid: 00000000000000000000000000000000
   - enabled: 0
