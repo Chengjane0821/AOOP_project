@@ -18,3 +18,8 @@ def read(path):
 
 version = read("ProjectSettings/ProjectVersion.txt").splitlines()[0].split()[-1]
 require(version in read("README.md"), "Update the documented Unity version")
+
+manifest = json.loads(read("Packages/manifest.json"))
+locked = json.loads(read("Packages/packages-lock.json"))
+missing = set(manifest["dependencies"]) - set(locked["dependencies"])
+require(not missing, f"Missing from Unity package lock: {missing}")
