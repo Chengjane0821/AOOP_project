@@ -12,3 +12,4 @@
 | 工坊挑戰 | [active-workshop-editmode.xml](active-workshop-editmode.xml)、[active-workshop-playmode.txt](active-workshop-playmode.txt)、[active-workshop-dodge-preview.png](active-workshop-dodge-preview.png) |
 | 橋梁運送 | [bridge-delivery-editmode.xml](bridge-delivery-editmode.xml)、[bridge-delivery-playmode.txt](bridge-delivery-playmode.txt)、[bridge-delivery-play-preview.png](bridge-delivery-play-preview.png) |
 | 星球防衛 | [planetary-defence-build.txt](planetary-defence-build.txt)、[planetary-defence-play-preview.png](planetary-defence-play-preview.png) |
+| 電網挑戰 | [power-grid-editmode.xml](power-grid-editmode.xml)、[power-grid-playmode.txt](power-grid-playmode.txt)、[power-grid-overload-preview.png](power-grid-overload-preview.png) |
