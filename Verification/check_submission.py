@@ -34,3 +34,8 @@ require(scenes and len(scenes) == settings.count("- enabled:"), "Check build sce
 enabled = [path for flag, path, guid in scenes if flag == "1"]
 require(enabled and enabled[0] == "Assets/Scenes/rpgpp_lt_scene_1.0.unity",
         "Expected the village as the startup scene")
+
+houses = {"EldersHouse", "AlchemistsHouse", "CarpentersHouse",
+          "TechniciansHouse", "ClockmakersHouse", "AbandonedHouse"}
+missing = houses - {Path(scene).stem for scene in enabled}
+require(not missing, f"Disabled or missing destinations: {missing}")
