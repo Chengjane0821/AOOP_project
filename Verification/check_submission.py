@@ -45,3 +45,5 @@ require(len(names) == len(set(names)), "Ambiguous scene names in build")
 
 for _, path, guid in scenes:
     require((ROOT / path).is_file(), f"Scene does not exist: {path}")
+    require(f"guid: {guid}" in read(path + ".meta").splitlines(),
+            f"Incorrect GUID for {path}")
