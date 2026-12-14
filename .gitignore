@@ -174,3 +174,4 @@ __pycache__/
 
 # Local caches and transient test output
 ~$*
+.mayaSwatches/
