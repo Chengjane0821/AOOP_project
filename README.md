@@ -13,3 +13,9 @@ In Unity, select **Forgotten Village → Play Abandoned House demo**. This short
 ## Raspberry Pi
 
 Follow the [setup and play guide](RASPBERRY_PI_SETUP_AND_PLAY_GUIDE.md) for hardware setup. The [service README](raspberry_pi/README.md) and [API reference](raspberry_pi/API.md) describe the recognition server.
+
+## Verification
+
+After Unity imports the project on Windows, run **Verification/Compile.ps1** in PowerShell to check C# compilation. In Unity Test Runner, run the Edit Mode test **StartupSceneHasLiveCameraAndAllSixBuildDestinations** to check scene wiring.
+
+From the **raspberry_pi** directory, install dependencies with **python -m pip install -r requirements-dev.txt**, then run **python -m pytest tests -q**.
