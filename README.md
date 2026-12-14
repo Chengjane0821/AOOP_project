@@ -25,3 +25,13 @@
 | WASD | 滑鼠 | E | J | I | Esc |
 
 VR 模式使用控制器移動、轉向及射線選取。若執行獨立 APK，請讓頭戴裝置本身連上能存取 Pi 的網路。
+
+## 五條線索
+
+| 居民 | 挑戰與調查 | 給相機看的物件 |
+| --- | --- | --- |
+| Elder | 回擊十球，對話後檢視照片 | 鍵盤 |
+| Alchemist | 駕駛飛機避障，醒來後檢視夢境紀錄 | 打開的筆電 |
+| Carpenter | 在 Quick Hands 擊中標靶並躲避工具 | 滑鼠 |
+| Technician | 在 [Planetary Defence](PLANETARY_DEFENCE.md) 保護星球 | 手機 |
+| Clockmaker | 在 [Rhythm Repair](CLOCK_RHYTHM.md) 跟著節奏敲鐘 | 時鐘 |
