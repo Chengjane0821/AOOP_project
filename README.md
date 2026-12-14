@@ -11,3 +11,9 @@
 | 查看主選單、探索村莊 | Unity Hub、Unity **6000.0.80f1**、鍵盤與滑鼠 |
 | 完成實物辨識 | Raspberry Pi 4 或 5、64 位元 Raspberry Pi OS Bookworm、CSI 或 USB 相機、同一區域網路 |
 | 在 Quest 上執行獨立版 | 另需 Unity Android Build Support、頭戴裝置與控制器 |
+
+## 從 Unity 開始
+
+1. 在 Unity Hub 加入包含 `Assets`、`Packages`、`ProjectSettings` 的專案根目錄，等待第一次匯入完成。
+2. 開啟 [村莊入口場景](Assets/Scenes/rpgpp_lt_scene_1.0.unity)，按 **Play**。建置時也請讓這個場景排在啟用清單首位，並保留六間房屋。
+3. 開始遊戲後，先在村莊和 Elder 完成開場對話。接下來五間房屋可以自由選擇順序。
