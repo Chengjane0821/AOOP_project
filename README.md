@@ -9,3 +9,7 @@ Open `Assets/Scenes/rpgpp_lt_scene_1.0.unity` and press Play. For a player build
 ## Ending demo
 
 In Unity, select **Forgotten Village → Play Abandoned House demo**. This shortcut seeds simulated progress for the ending. Use the village scene for a fresh playthrough.
+
+## Raspberry Pi
+
+Follow the [setup and play guide](RASPBERRY_PI_SETUP_AND_PLAY_GUIDE.md) for hardware setup. The [service README](raspberry_pi/README.md) and [API reference](raspberry_pi/API.md) describe the recognition server.
