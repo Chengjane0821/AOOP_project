@@ -19,3 +19,9 @@ Follow the [setup and play guide](RASPBERRY_PI_SETUP_AND_PLAY_GUIDE.md) for hard
 After Unity imports the project on Windows, run **Verification/Compile.ps1** in PowerShell to check C# compilation. In Unity Test Runner, run the Edit Mode test **StartupSceneHasLiveCameraAndAllSixBuildDestinations** to check scene wiring.
 
 From the **raspberry_pi** directory, install dependencies with **python -m pip install -r requirements-dev.txt**, then run **python -m pytest tests -q**.
+
+## Submission materials
+
+- [Final presentation](Final_Presentation/Mechatronics_Final_Presentation.pptx) and [PDF preview](Final_Presentation/Presentation_Preview.pdf)
+- [Game script](Game_Script.md), [class diagrams](The_Forgotten_Village_Class_Diagrams_Exact_Format.md) and [team roles](team_division.md)
+- [Technical verification](Final_Presentation/Technical_Verification.md) records the earlier demo configuration. The current build starts in the village.
