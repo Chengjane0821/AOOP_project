@@ -72,6 +72,12 @@ for guide in ("README.md", "Verification/README.md"):
             continue
         target = Path(guide).parent / link.split("#")[0]
         require((ROOT / target).exists(), f"{guide}: missing {link}")
-        prefix = target.as_posix()
+        prefix = (ROOT / target).resolve().relative_to(ROOT).as_posix()
         require(prefix in tracked or any(p.startswith(prefix + "/") for p in tracked),
                 f"{guide}: untracked link {link}")
+
+for path in tracked:
+    if path.startswith("raspberry_pi/") and path.endswith((".sh", ".service")):
+        require(b"\r" not in (ROOT / path).read_bytes(), f"Expected LF in {path}")
+
+print(f"Submission checks passed for Unity {version}, {len(enabled)} enabled scenes.")
