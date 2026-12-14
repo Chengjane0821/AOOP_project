@@ -53,3 +53,9 @@ bash scripts/start_server.sh
 在遊戲的 **Camera settings** 填入 Pi 的服務網址和相同的 token。若無法連線，先確認相機測試能拍照，再檢查網段與設定。請勿提交 `.env`、權重或相機影像。
 
 詳見[服務說明](raspberry_pi/README.md)、[API 協定](raspberry_pi/API.md)與[模型設定](raspberry_pi/models/README.md)。
+
+## 專案導覽
+
+- [Unity 腳本](Assets/TheForgottenVillage/Scripts)涵蓋遊戲進度、房屋切換、小遊戲、UI 與硬體通訊。可從 [HouseTransitions.cs](Assets/TheForgottenVillage/Scripts/Core/HouseTransitions.cs) 查看六間房屋的載入順序。
+- [Python 服務](raspberry_pi/app)負責相機、推論與辨識結果。[物件清單](raspberry_pi/app/catalog.py)列出模型需要支援的類別。
+- 設計與分工請見[劇本](Game_Script.md)、[類別圖](The_Forgotten_Village_Class_Diagrams_Exact_Format.md)與[團隊分工](team_division.md)。
