@@ -47,3 +47,9 @@ for _, path, guid in scenes:
     require((ROOT / path).is_file(), f"Scene does not exist: {path}")
     require(f"guid: {guid}" in read(path + ".meta").splitlines(),
             f"Incorrect GUID for {path}")
+
+tracked = set(subprocess.check_output(
+    ["git", "ls-files", "-z"], cwd=ROOT
+).decode("utf-8").split("\0"))
+for _, path, _ in scenes:
+    require({path, path + ".meta"} <= tracked, f"Untracked scene or metadata: {path}")
