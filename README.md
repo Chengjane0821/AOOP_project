@@ -59,3 +59,7 @@ bash scripts/start_server.sh
 - [Unity 腳本](Assets/TheForgottenVillage/Scripts)涵蓋遊戲進度、房屋切換、小遊戲、UI 與硬體通訊。可從 [HouseTransitions.cs](Assets/TheForgottenVillage/Scripts/Core/HouseTransitions.cs) 查看六間房屋的載入順序。
 - [Python 服務](raspberry_pi/app)負責相機、推論與辨識結果。[物件清單](raspberry_pi/app/catalog.py)列出模型需要支援的類別。
 - 設計與分工請見[劇本](Game_Script.md)、[類別圖](The_Forgotten_Village_Class_Diagrams_Exact_Format.md)與[團隊分工](team_division.md)。
+
+## 驗證方式
+
+在 Windows 上用 Unity 匯入專案後，可從根目錄執行 `powershell -File .\Verification\Compile.ps1` 檢查 C# 編譯。場景連接請在 Unity Test Runner 的 Edit Mode 執行 [RecognitionSceneTests](Assets/TheForgottenVillage/Tests/Editor/RecognitionSceneTests.cs)。
