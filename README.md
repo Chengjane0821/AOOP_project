@@ -37,3 +37,15 @@ VR 模式使用控制器移動、轉向及射線選取。若執行獨立 APK，�
 | Clockmaker | 在 [Rhythm Repair](CLOCK_RHYTHM.md) 跟著節奏敲鐘 | 時鐘 |
 
 完成挑戰與相關對話後，將指定物件穩定放在相機前。看到 **Camera verified** 後，回調查頁按 **Collect clue** 才會取得線索。若逾時，按 **Start verification** 重試。集齊五條線索後前往廢屋。
+
+## 啟動相機服務
+
+先依[完整安裝與遊玩指南](RASPBERRY_PI_SETUP_AND_PLAY_GUIDE.md)準備相機及本機 `.env`。在 Pi 的專案根目錄依序執行以下指令，每一步成功後再繼續。
+
+```bash
+cd raspberry_pi
+bash scripts/install.sh
+bash scripts/download_model.sh
+bash scripts/check_camera.sh
+bash scripts/start_server.sh
+```
