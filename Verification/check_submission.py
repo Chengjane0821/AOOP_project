@@ -53,3 +53,7 @@ tracked = set(subprocess.check_output(
 ).decode("utf-8").split("\0"))
 for _, path, _ in scenes:
     require({path, path + ".meta"} <= tracked, f"Untracked scene or metadata: {path}")
+
+for path in tracked:
+    require(path != "raspberry_pi/.env" and not path.startswith("raspberry_pi/evidence/"),
+            f"Local Pi file tracked: {path}")
