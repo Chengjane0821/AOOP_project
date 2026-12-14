@@ -168,3 +168,11 @@ raspberry_pi/models/*.local
 __pycache__/
 .pytest_cache/
 /Verification/recognition-tests.request
+
+# Local desktop, content editor and verification artifacts
+.DS_Store
+.mayaSwatches/
+~$*
+/Verification/house-test-save.json*
+/Verification/*-progress.txt
+/Verification/imported-mini-games.status
