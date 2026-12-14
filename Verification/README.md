@@ -11,3 +11,4 @@
 | 飛行夢境 | [plane-dream-editmode.xml](plane-dream-editmode.xml)、[plane-dream-playmode.txt](plane-dream-playmode.txt)、[plane-dream-play-preview.png](plane-dream-play-preview.png) |
 | 工坊挑戰 | [active-workshop-editmode.xml](active-workshop-editmode.xml)、[active-workshop-playmode.txt](active-workshop-playmode.txt)、[active-workshop-dodge-preview.png](active-workshop-dodge-preview.png) |
 | 橋梁運送 | [bridge-delivery-editmode.xml](bridge-delivery-editmode.xml)、[bridge-delivery-playmode.txt](bridge-delivery-playmode.txt)、[bridge-delivery-play-preview.png](bridge-delivery-play-preview.png) |
+| 星球防衛 | [planetary-defence-build.txt](planetary-defence-build.txt)、[planetary-defence-play-preview.png](planetary-defence-play-preview.png) |
