@@ -171,3 +171,6 @@ __pycache__/
 
 # macOS Finder metadata in the Unity asset tree
 /Assets/**/.DS_Store
+
+# Local caches and transient test output
+~$*
